@@ -1,24 +1,32 @@
 import './style.css'
-import typescriptLogo from './typescript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.ts'
+import { Router } from './core/router' 
+import { StoryEngine } from './core/memento/storyEngine'
+import { HistoryList } from './core/memento/historyList'
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="${viteLogo}" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://www.typescriptlang.org/" target="_blank">
-      <img src="${typescriptLogo}" class="logo vanilla" alt="TypeScript logo" />
-    </a>
-    <h1>Vite + TypeScript</h1>
-    <div class="card">
-      <button id="counter" type="button"></button>
-    </div>
-    <p class="read-the-docs">
-      Click on the Vite and TypeScript logos to learn more
-    </p>
-  </div>
-`
+// Initialize the core application components
+const storyEngine = new StoryEngine()
+const historyList = new HistoryList()
+const router = new Router()
 
-setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
+// Set up global state
+window.app = {
+  storyEngine,
+  historyList,
+  router
+}
+
+// Initialize the application
+document.addEventListener('DOMContentLoaded', () => {
+  router.init()
+})
+
+// Type declarations for global app state
+declare global {
+  interface Window {
+    app: {
+      storyEngine: StoryEngine
+      historyList: HistoryList
+      router: Router
+    }
+  }
+}
