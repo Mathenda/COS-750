@@ -225,7 +225,6 @@ By completing this project, you will:
 ### TypeScript (`tsconfig.json`)
 - Target: ES2022
 - Strict mode enabled
-- No unused locals/parameters
 - Module resolution: bundler
 
 ### Vite (`vite.config.ts`)
@@ -237,50 +236,12 @@ By completing this project, you will:
 
 This project is ready for deployment to platforms like:
 
-- **Vercel** (Recommended)
-- **Netlify**
-- **GitHub Pages**
-- **Any static hosting service**
-
-### Deploying to Vercel
-
-1. Push your code to GitHub
-2. Import the project in Vercel
-3. Vercel will automatically detect Vite configuration
-4. Deploy! ✨
-
-## 🤝 Contributing
-
-Contributions that enhance the educational experience are welcome!
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+- **Vercel**
 
 ## 📝 License
 
 This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
 
-## 👥 Author
-
-**Mathenda**
-- GitHub: [@Mathenda](https://github.com/Mathenda)
-
-## 🙏 Acknowledgments
-
-- Design pattern concepts based on "Design Patterns: Elements of Reusable Object-Oriented Software"
-- Built as an educational resource for COS-750 course
-- Inspired by interactive learning methodologies
-
-## 📞 Support
-
-If you encounter any issues or have questions:
-
-1. Check existing [Issues](https://github.com/Mathenda/COS-750/issues)
-2. Create a new issue with detailed information
-3. Include screenshots and error messages when applicable
 
 ---
 
