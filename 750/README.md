@@ -1,210 +1,289 @@
-# Memento Pattern Adventure
+# 🎮 Memento Pattern Adventure
 
-An interactive Choose Your Own Adventure game that teaches the Memento design pattern through hands-on experience and practical examples.
+An interactive educational web application that teaches the **Memento Design Pattern** through an engaging Choose Your Own Adventure story. Built with TypeScript, Vite, and Tailwind CSS.
 
-## 🎯 Project Overview
+![Project Banner](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-This educational application demonstrates the Memento pattern through an engaging story-driven interface where students can:
+## 📚 Overview
 
-- Experience the pattern in action through interactive gameplay
-- Learn about proper encapsulation and state management
-- Complete coding challenges and assessments
-- Understand real-world applications of the pattern
+This project demonstrates the **Memento Design Pattern** - a behavioral pattern that allows you to save and restore an object's previous state without revealing its implementation details. Through an interactive story-based interface, students learn:
+
+- How to implement proper encapsulation
+- State capture and restoration mechanisms
+- The roles of Originator, Memento, and Caretaker
+- Real-world applications (undo/redo, save/load, transactions)
+
+## ✨ Features
+
+### 🎯 Interactive Story Mode
+- **Branching narrative** with meaningful choices that affect the story
+- **Inventory system** that tracks items collected throughout the adventure
+- **Save/restore functionality** using multiple checkpoints
+- **Visual state tracking** showing current chapter and choices made
+
+### 📖 Educational Components
+- **Pattern visualization** demonstrating Memento pattern in real-time
+- **Encapsulation examples** showing how private data stays protected
+- **TypeScript implementation** with strict type safety
+- **Event-driven architecture** for reactive UI updates
+
+### 🧪 Assessment Module
+- **Diagnostic questions** testing understanding of encapsulation
+- **Code challenges** requiring pattern implementation
+- **Interactive quizzes** with immediate feedback
+- **Sample solutions** with detailed explanations
 
 ## 🏗️ Architecture
 
-### Core Components
+### Design Pattern Implementation
 
-**Memento Pattern Implementation:**
-- **Originator**: `StoryEngine` - Manages story state (chapter, inventory, choices, player name)
-- **Memento**: `StoryCheckpoint` - Captures state without exposing internals
-- **Caretaker**: `HistoryList` - Stores and manages checkpoints safely
-
-**Application Structure:**
 ```
-src/
-├── core/
-│   ├── memento/
-│   │   ├── storyEngine.ts    # Originator implementation
-│   │   └── historyList.ts    # Caretaker implementation
-│   └── router.ts             # Client-side routing
-├── pages/
-│   ├── home/
-│   │   └── home.ts           # Landing page
-│   ├── story/
-│   │   └── story.ts          # Interactive story interface
-│   └── assessment/
-│       └── assessment.ts     # Learning assessment module
-├── components/
-│   └── shared.ts             # Reusable UI components
-└── main.ts                   # Application entry point
+┌─────────────────┐
+│   StoryEngine   │ ◄─── Originator
+│   (Originator)  │      Manages state and creates checkpoints
+└────────┬────────┘
+         │ creates
+         ▼
+┌─────────────────┐
+│ StoryCheckpoint │ ◄─── Memento
+│   (Memento)     │      Encapsulates state without exposing internals
+└────────┬────────┘
+         │ stored by
+         ▼
+┌─────────────────┐
+│  HistoryList    │ ◄─── Caretaker
+│  (Caretaker)    │      Stores checkpoints without accessing internals
+└─────────────────┘
 ```
 
-## 🚀 Technology Stack
+### Project Structure
 
-- **Frontend**: Vanilla TypeScript, HTML5, CSS3
-- **Styling**: Tailwind CSS v4
-- **Build Tool**: Vite
-- **Deployment**: Vercel
-- **Type Safety**: TypeScript with strict mode
+```
+750/
+├── src/
+│   ├── core/
+│   │   ├── memento/
+│   │   │   ├── storyEngine.ts      # Originator implementation
+│   │   │   └── historyList.ts      # Caretaker implementation
+│   │   └── router.ts                # Client-side routing
+│   ├── pages/
+│   │   ├── home/
+│   │   │   └── home.ts              # Landing page
+│   │   ├── story/
+│   │   │   └── story.ts             # Interactive story interface
+│   │   └── assessment/
+│   │       └── assessment.ts        # Assessment module
+│   ├── components/
+│   │   └── shared.ts                # Reusable UI components
+│   ├── style.css                    # Global styles & Tailwind imports
+│   └── main.ts                      # Application entry point
+├── index.html                       # HTML entry point
+├── vite.config.ts                   # Vite configuration
+├── tsconfig.json                    # TypeScript configuration
+├── package.json                     # Dependencies & scripts
+└── README.md                        # Project documentation
+```
 
-## 🛠️ Setup and Development
+## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+
-- npm or yarn
+
+Ensure you have the following installed:
+- **Node.js** (v18 or higher) - [Download](https://nodejs.org/)
+- **npm** (comes with Node.js) or **yarn**
 
 ### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Mathenda/COS-750.git
+   cd COS-750/750
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+   
+   Or if using yarn:
+   ```bash
+   yarn install
+   ```
+
+### Running the Application
+
+#### Development Mode
+
+Start the development server with hot module replacement (HMR):
+
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd memento-pattern-adventure
-
-# Install dependencies
-npm install
-
-# Start development server
 npm run dev
+```
 
-# Build for production
+The application will be available at:
+```
+http://localhost:5173
+```
+
+The development server features:
+- ⚡ Lightning-fast HMR
+- 🔍 TypeScript type checking
+- 🎨 Instant Tailwind CSS updates
+- 📱 Automatic browser refresh
+
+#### Production Build
+
+Build the application for production:
+
+```bash
 npm run build
+```
 
-# Preview production build
+This will:
+1. Run TypeScript compiler (`tsc`) to check types
+2. Bundle and optimize files with Vite
+3. Output to the `dist/` directory
+
+#### Preview Production Build
+
+Preview the production build locally:
+
+```bash
 npm run preview
 ```
 
-### Development Commands
-```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run preview  # Preview production build
+The preview server will run at:
+```
+http://localhost:4173
 ```
 
-## 🎮 Features
+## 🛠️ Available Scripts
 
-### Interactive Story Mode
-- **Dynamic Narrative**: Branching storylines with meaningful choices
-- **State Management**: Inventory system and choice tracking
-- **Save/Restore**: Multiple checkpoint system for exploring different paths
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start development server on port 5173 |
+| `npm run build` | Build for production (TypeScript + Vite) |
+| `npm run preview` | Preview production build locally |
 
-### Educational Components
-- **Pattern Visualization**: Real-time demonstration of Memento pattern principles
-- **Code Examples**: TypeScript implementation showcasing best practices
-- **Encapsulation Demo**: Clear examples of how private data stays protected
+## 🎨 Technology Stack
 
-### Assessment Module
-- **Diagnostic Questions**: Test understanding of encapsulation principles
-- **Code Challenges**: Hands-on exercises extending the pattern
-- **Interactive Quizzes**: Multiple choice and true/false questions
+| Technology | Purpose |
+|------------|---------|
+| **TypeScript** | Type-safe JavaScript with strict mode enabled |
+| **Vite** | Fast build tool and development server |
+| **Tailwind CSS v4** | Utility-first CSS framework |
+| **@tailwindcss/vite** | Tailwind CSS integration for Vite |
 
-## 🎨 Design Principles
+## 🎓 Learning Objectives
 
-### User Experience
-- **Responsive Design**: Mobile-first approach using Tailwind CSS
-- **Accessibility**: Proper ARIA labels, keyboard navigation, focus management
-- **Performance**: Lazy-loaded modules and optimized bundle size
-- **Dark Theme**: Optimized for extended coding sessions
+By completing this project, you will:
 
-### Code Quality
-- **Type Safety**: Comprehensive TypeScript types and interfaces
-- **Encapsulation**: Proper use of private fields and controlled access
-- **Separation of Concerns**: Clear distinction between UI and business logic
-- **Event-Driven**: Reactive updates using custom events
+1. **Understand the Memento Pattern**
+   - Identify when to use the pattern
+   - Implement the three key roles (Originator, Memento, Caretaker)
+   - Maintain proper encapsulation principles
 
-## 📚 Learning Objectives
+2. **Master TypeScript Concepts**
+   - Private fields and access modifiers
+   - Interfaces vs concrete implementations
+   - Type safety and strict null checks
+   - Event-driven programming
 
-### Pattern Understanding
-Students will learn to:
-- Identify when to use the Memento pattern
-- Implement proper encapsulation in TypeScript
-- Design state capture and restore mechanisms
-- Understand the roles of Originator, Memento, and Caretaker
+3. **Apply Real-World Scenarios**
+   - Undo/Redo functionality
+   - Save/Load state management
+   - Transaction rollback patterns
+   - Version control concepts
 
-### Practical Applications
-- Undo/Redo functionality in applications
-- Save/Load game states
-- Transaction rollback patterns
-- Version control concepts
+## 📖 Usage Guide
 
-## 🌐 Deployment
+### Navigation
 
-### Vercel Deployment
-The application is configured for seamless Vercel deployment:
+- **Home** - Overview of the Memento pattern and learning objectives
+- **Story** - Interactive adventure demonstrating the pattern
+- **Assessment** - Test your understanding with challenges and quizzes
 
-```json
-{
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "framework": "vite",
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
-}
-```
+### Story Mode Features
 
-### Environment Setup
-No environment variables required - the application runs entirely client-side.
+1. **Player Name**: Customize your character's name
+2. **Make Choices**: Select from available options to progress
+3. **Inventory**: Track items collected throughout the story
+4. **Save Checkpoints**: Create manual saves at any point
+5. **Restore**: Return to previous checkpoints to explore different paths
+6. **History**: View all saved checkpoints with timestamps
+
+### Assessment Features
+
+1. **Diagnostic Question**: Explain encapsulation with code examples
+2. **Code Challenge**: Extend the pattern to include player name in checkpoints
+3. **Pattern Understanding**: Multiple choice and true/false questions
 
 ## 🔧 Configuration Files
 
-- **`vite.config.ts`**: Build configuration with Tailwind CSS integration
-- **`tsconfig.json`**: TypeScript configuration with strict type checking
-- **`vercel.json`**: Deployment configuration for SPA routing
-- **`package.json`**: Dependencies and build scripts
+### TypeScript (`tsconfig.json`)
+- Target: ES2022
+- Strict mode enabled
+- No unused locals/parameters
+- Module resolution: bundler
 
-## 🎯 Pattern Implementation Details
+### Vite (`vite.config.ts`)
+- Tailwind CSS integration via plugin
+- Development server configuration
+- Build optimization settings
 
-### Encapsulation Demonstration
-The `ConcreteStoryCheckpoint` class demonstrates proper encapsulation:
-```typescript
-class ConcreteStoryCheckpoint implements StoryCheckpoint {
-  private readonly chapter: number;
-  private readonly playerInventory: string[];
-  // ... other private fields
-  
-  public restore(engine: StoryEngine): void {
-    // Only StoryEngine can access private data
-  }
-}
-```
+## 🚀 Deployment
 
-### State Management
-The `StoryEngine` manages all game state and creates mementos:
-```typescript
-public createCheckpoint(title?: string): StoryCheckpoint {
-  return new ConcreteStoryCheckpoint(
-    this.chapter,
-    this.playerInventory,
-    this.choicesMade,
-    this.playerName,
-    title
-  );
-}
-```
+This project is ready for deployment to platforms like:
+
+- **Vercel** (Recommended)
+- **Netlify**
+- **GitHub Pages**
+- **Any static hosting service**
+
+### Deploying to Vercel
+
+1. Push your code to GitHub
+2. Import the project in Vercel
+3. Vercel will automatically detect Vite configuration
+4. Deploy! ✨
 
 ## 🤝 Contributing
 
-This is an educational project. Contributions that enhance the learning experience are welcome:
+Contributions that enhance the educational experience are welcome!
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## 📄 License
+## 📝 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the [LICENSE](../LICENSE) file for details.
 
-## 🎓 Educational Use
+## 👥 Author
 
-This project is designed for computer science education, specifically for teaching design patterns. It can be used in:
-- Software Engineering courses
-- Object-Oriented Programming classes
-- Design Patterns workshops
-- TypeScript/JavaScript training
+**Mathenda**
+- GitHub: [@Mathenda](https://github.com/Mathenda)
 
-The interactive nature makes it suitable for both self-study and classroom instruction.
+## 🙏 Acknowledgments
+
+- Design pattern concepts based on "Design Patterns: Elements of Reusable Object-Oriented Software"
+- Built as an educational resource for COS-750 course
+- Inspired by interactive learning methodologies
+
+## 📞 Support
+
+If you encounter any issues or have questions:
+
+1. Check existing [Issues](https://github.com/Mathenda/COS-750/issues)
+2. Create a new issue with detailed information
+3. Include screenshots and error messages when applicable
+
+---
+
+**Happy Learning! 🎉**
+
+Built with ❤️ for computer science education
