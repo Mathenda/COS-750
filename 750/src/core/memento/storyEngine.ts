@@ -88,7 +88,7 @@ export class StoryEngine {
   private playerStats: PlayerStats = {
     stealth: 100,
     trust: 50,
-    timeRemaining: 480 // 8 hours in minutes
+    timeRemaining: 480 // minutes (8 hours)
   }
   private timedDecisionActive: boolean = false
   private timedDecisionTimer: number | null = null
@@ -131,8 +131,8 @@ export class StoryEngine {
       title: "UNEXPECTED ENCOUNTER",
       text: "As you navigate through the office, a nervous-looking new hire approaches you. 'Hey, you're new too, right? I'm completely lost here!' he says with an awkward laugh. This could be an opportunity or a complication.",
       choices: [
-        { text: "Be friendly (Will help later)", nextChapter: 5, giveItem: "ALLY_TRUST", statEffects: { trust: 20 } },
-        { text: "Be dismissive (Won't help later)", nextChapter: 5, statEffects: { trust: -10, stealth: 10 } }
+        { text: "Be friendly", nextChapter: 5, giveItem: "ALLY_TRUST", statEffects: { trust: 20 } },
+        { text: "Be dismissive", nextChapter: 42, statEffects: { trust: -10, stealth: 10 } }
       ]
     }],
     
@@ -166,7 +166,7 @@ export class StoryEngine {
         { text: "Talk it out", nextChapter: 9 }
       ],
       timedDecision: {
-        timeLimit: 8,
+        timeLimit: 20,
         defaultOutcome: {
           text: "Frozen by indecision, you fail to react in time. The guard spots you immediately and becomes suspicious.",
           nextChapter: 36, // New chapter for timeout consequence
@@ -186,7 +186,7 @@ export class StoryEngine {
         { text: "Don't risk it", nextChapter: 11, statEffects: { stealth: 10 } }
       ],
       timedDecision: {
-        timeLimit: 6,
+        timeLimit: 15,
         defaultOutcome: {
           text: "While you hesitated, the guard finished his patrol and left. The opportunity to get the keycard is lost.",
           nextChapter: 37, // Timeout consequence chapter
@@ -202,8 +202,8 @@ export class StoryEngine {
       title: "CONFRONTATION",
       text: "The guard notices you immediately. 'Hey! What are you doing in here?' His hand moves toward his radio. You need to think fast and come up with a convincing story.",
       choices: [
-        { text: "\"I'm Lost\" (Default. Leaves you be. Makes him more tentative later)", nextChapter: 11, statEffects: { stealth: -15, trust: 5 } },
-        { text: "\"I was told to meet with one of the technicians here\" (Leaves you be)", nextChapter: 11, statEffects: { stealth: -10, trust: 10 } }
+        { text: "\"I'm Lost\" ", nextChapter: 43, statEffects: { stealth: -15, trust: 5 } },
+        { text: "\"I was told to meet with one of the technicians here\"", nextChapter: 11, statEffects: { stealth: -10, trust: 10 } }
       ]
     }],
     
@@ -213,7 +213,7 @@ export class StoryEngine {
       title: "KEYCARD ACQUIRED",
       text: "You successfully obtain the keycard without detection. This high-level access badge will open doors that were previously inaccessible. The guard completes his patrol and leaves, unaware of what just transpired.",
       choices: [
-        { text: "Go to offices", nextChapter: 12 }
+        { text: "Proceed to the executive wing (with keycard)", nextChapter: 12 }
       ]
     }],
     
@@ -223,7 +223,7 @@ export class StoryEngine {
       title: "MOVING TO EXECUTIVE AREA",
       text: "You make your way to the executive office area. The security here is even tighter, with biometric scanners and smart glass that can turn opaque at the touch of a button. You identify the CTO's office - your primary target.",
       choices: [
-        { text: "Go to offices", nextChapter: 12 }
+        { text: "Proceed to the executive wing (no keycard)", nextChapter: 12 }
       ]
     }],
     
@@ -243,8 +243,8 @@ export class StoryEngine {
       title: "OPPORTUNITY PRESENTS ITSELF",
       text: "You discover an unlocked computer in an adjacent office. The workstation appears to belong to a senior developer with elevated privileges. This could be your gateway to the CTO's systems, or you could use it to create a diversion.",
       choices: [
-        { text: "Send the CTO an email for an urgent discussion", nextChapter: 14 },
-        { text: "Delete the CI/CD pipeline from the branch of their repo", nextChapter: 15 }
+        { text: "Spoof an urgent security email to lure the CTO out", nextChapter: 14 },
+        { text: "Sabotage a CI/CD pipeline to create a diversion (risky)", nextChapter: 15 }
       ]
     }],
     
@@ -284,8 +284,8 @@ export class StoryEngine {
       title: "CREDENTIAL HARVESTING",
       text: "Your script begins extracting stored credentials and admin passwords from the CTO's system. The data you're after is within reach, but the process is taking longer than expected. Each second increases the risk of discovery.",
       choices: [
-        { text: "You hear him coming back (if quick path)", nextChapter: 18 },
-        { text: "You get the key admin details (if slower path)", nextChapter: 20 }
+        { text: "Footsteps in the hall — the CTO may return soon", nextChapter: 18 },
+        { text: "Extraction looks complete — secure what you have and go", nextChapter: 20 }
       ]
     }],
     
@@ -295,11 +295,11 @@ export class StoryEngine {
       title: "IMMINENT RETURN",
       text: "Footsteps echo in the hallway - the CTO is returning sooner than expected! Your script is still running, extracting crucial administrative credentials. You have a split second to decide your next move.",
       choices: [
-        { text: "Keep scanning (Might be something useful)", nextChapter: 19 },
-        { text: "Stop", nextChapter: 21 }
+        { text: "Push the extraction further (risk more but gain more)", nextChapter: 19 },
+        { text: "Abort and disconnect (play it safe)", nextChapter: 21 }
       ],
       timedDecision: {
-        timeLimit: 5,
+        timeLimit: 15,
         defaultOutcome: {
           text: "Paralyzed by indecision, you fail to react in time. The CTO returns to find clear evidence of intrusion.",
           nextChapter: 38, // Timeout consequence chapter
@@ -345,11 +345,11 @@ export class StoryEngine {
       title: "CAUGHT IN THE ACT",
       text: "The CTO enters his office to find you at his computer. 'What the hell are you doing?' he demands, reaching for his phone. You have the credentials you need, but now you're in immediate danger of exposure.",
       choices: [
-        { text: "Incapacitate him", nextChapter: 23, statEffects: { stealth: -50, timeRemaining: -60 } },
-        { text: "Blackmail him if you kept scanning", nextChapter: 23, requiredItem: "ADMIN_CREDENTIALS", statEffects: { trust: 30, stealth: -20 } }
+        { text: "Neutralize him physically", nextChapter: 44, statEffects: { stealth: -50, timeRemaining: -60 } },
+        { text: "Leverage the credentials to blackmail him (if you have admin access)", nextChapter: 23, requiredItem: "ADMIN_CREDENTIALS", statEffects: { trust: 30, stealth: -20 } }
       ],
       timedDecision: {
-        timeLimit: 4,
+        timeLimit: 20,
         defaultOutcome: {
           text: "Paralyzed by shock, you freeze as the CTO immediately calls security. The alarm is raised.",
           nextChapter: 39, // Timeout consequence chapter
@@ -399,7 +399,7 @@ export class StoryEngine {
         { text: "Scuffle with approaching security", nextChapter: 28 }
       ],
       timedDecision: {
-        timeLimit: 6,
+        timeLimit: 15,
         defaultOutcome: {
           text: "Overwhelmed by the chaos, you hesitate too long. Security forces surround the area, making escape much harder.",
           nextChapter: 40, // Timeout consequence chapter
@@ -415,9 +415,19 @@ export class StoryEngine {
       title: "STEALTH EXTRACTION",
       text: "You attempt to blend in with the confused employees and make your way to the exits. Security is checking everyone, but your cover identity might still hold up if you play it right.",
       choices: [
-        { text: "Use special access if available", nextChapter: 29 },
+        { text: "Take special access routes (if you have higher-level clearance)", nextChapter: 41 },
         { text: "Use the guard keycard from earlier", nextChapter: 29, requiredItem: "SECURITY_KEYCARD" },
         { text: "Get help from new hire if you were friendly", nextChapter: 30, requiredItem: "ALLY_TRUST" }
+      ]
+    }],
+
+    // Alternative maintenance/svc corridor route that uses special access
+    [41, {
+      id: 41,
+      title: "MAINTENANCE CORRIDOR",
+      text: "Using your special access, you slip into a dim maintenance corridor away from the main lockdown. The route is narrow and smells of ozone, but it bypasses the main security checkpoints and brings you closer to an emergency exit used for service crews.",
+      choices: [
+        { text: "Move quietly through the corridor to the service exits", nextChapter: 29, statEffects: { stealth: 10, timeRemaining: -10 } }
       ]
     }],
     
@@ -550,6 +560,36 @@ export class StoryEngine {
       text: "Your failure to act quickly during the security breach allowed guards to surround the building. The lockdown is now complete, and all exits are monitored. Escape will be much more difficult.",
       choices: [
         { text: "Try the most dangerous route", nextChapter: 32, statEffects: { stealth: -30 } }
+      ]
+    }],
+
+    // New chapter for being dismissive
+    [42, {
+      id: 42,
+      title: "SOLITARY PATH",
+      text: "You brush off the new hire, who looks dejected and shuffles away. You're here for a mission, not to make friends. The interaction, though brief, reinforces your sense of isolation but sharpens your focus. You proceed alone towards the data room.",
+      choices: [
+        { text: "Continue to the data room", nextChapter: 5 }
+      ]
+    }],
+
+    // New chapter for suspicious guard
+    [43, {
+      id: 43,
+      title: "UNEASY TRUCE",
+      text: "You claim to be lost. The guard seems to buy it, but his eyes narrow. 'Alright, but this is a restricted area. Stick to the main corridors.' He lets you go, but you feel his gaze on your back as you walk away. You've avoided immediate trouble, but you've likely drawn unwanted attention.",
+      choices: [
+        { text: "Proceed to the executive area, but with caution", nextChapter: 11, statEffects: { stealth: -5 } }
+      ]
+    }],
+
+    // New chapter for incapacitating the CTO
+    [44, {
+      id: 44,
+      title: "DESPERATE MEASURES",
+      text: "You physically incapacitate the CTO, leaving him unconscious on the floor. It was a messy, desperate move, and it has cost you precious time and energy. You must now proceed with the knowledge that you've crossed a significant line.",
+      choices: [
+        { text: "Go back to the data room, hoping no one finds him soon", nextChapter: 24 }
       ]
     }]
   ])
