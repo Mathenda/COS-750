@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Story Decision Tree Visualizer</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #050714 0%, #0a0e27 50%, #0d1128 100%);
+      color: #fff;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      text-align: center;
+      color: #00f5ff;
+      text-shadow: 0 0 20px #00f5ff;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+    
+    .legend {
+      background: rgba(10, 14, 39, 0.8);
+      border: 1px solid #00f5ff;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .legend h2 {
+      color: #ff006e;
+      margin-top: 0;
+    }
+    
+    .legend-item {
+      display: inline-block;
+      margin: 5px 15px 5px 0;
+      padding: 5px 15px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .normal { background: #4dabf7; color: #fff; }
+    .timed { background: #ff6b6b; color: #fff; }
+    .timeout { background: #ffd43b; color: #000; }
+    .ending { background: #51cf66; color: #fff; }
+    
+    .diagram-container {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    
+    .stats {
+      background: rgba(10, 14, 39, 0.8);
+      border: 1px solid #b300ff;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 15px;
+      background: rgba(179, 0, 255, 0.1);
+      border-radius: 4px;
+    }
+    
+    .stat-number {
+      font-size: 32px;
+      font-weight: bold;
+      color: #00f5ff;
+    }
+    
+    .stat-label {
+      color: #b300ff;
+      margin-top: 5px;
+    }
+    
+    .controls {
+      text-align: center;
+      margin: 20px 0;
+    }
+    
+    button {
+      background: linear-gradient(135deg, #00f5ff, #b300ff);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 0 10px;
+      transition: transform 0.2s;
+    }
+    
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎮 STORY DECISION TREE VISUALIZER</h1>
+    
+    <div class="legend">
+      <h2>📊 Legend</h2>
+      <div class="legend-item normal">🔵 Normal Chapter</div>
+      <div class="legend-item timed">🔴 Timed Decision</div>
+      <div class="legend-item timeout">🟡 Timeout Consequence</div>
+      <div class="legend-item ending">🟢 Ending</div>
+      <p style="margin-top: 15px; font-size: 14px; color: #ccc;">
+        <strong>Solid lines</strong> = Player choices &nbsp;|&nbsp; <strong>Dotted lines</strong> = Timeout paths
+      </p>
+    </div>
+    
+    <div class="controls">
+      <button onclick="zoomIn()">🔍 Zoom In</button>
+      <button onclick="zoomOut()">🔍 Zoom Out</button>
+      <button onclick="resetZoom()">↺ Reset</button>
+      <button onclick="downloadSVG()">⬇ Download SVG</button>
+    </div>
+    
+    <div class="diagram-container" id="diagram">
+      <div class="mermaid">
+graph TD
+  classDef timedDecision fill:#ff6b6b,stroke:#c92a2a,color:#fff,stroke-width:3px
+  classDef timeout fill:#ffd43b,stroke:#fab005,color:#000,stroke-width:2px
+  classDef ending fill:#51cf66,stroke:#2b8a3e,color:#fff,stroke-width:3px
+  classDef normal fill:#4dabf7,stroke:#1971c2,color:#fff
+
+  N1["1: MISSION BRIEFING"]:::normal
+  N2["2: BUILDING ENTRANCE"]:::normal
+  N3["3: SCANNER HACK IN PROGRESS"]:::normal
+  N4["4: UNEXPECTED ENCOUNTER"]:::normal
+  N5["5: NAVIGATING TO DATA ROOM"]:::normal
+  N6["6: ARCHIVE ACCESS ATTEMPT"]:::normal
+  N7["7: SECURITY BREACH ⏱️"]:::timedDecision
+  N8["8: CONCEALED OBSERVATION ⏱️"]:::timedDecision
+  N9["9: CONFRONTATION"]:::normal
+  N10["10: KEYCARD ACQUIRED"]:::normal
+  N11["11: MOVING TO EXECUTIVE AREA"]:::normal
+  N12["12: EXECUTIVE OFFICES"]:::normal
+  N13["13: OPPORTUNITY PRESENTS ITSELF"]:::normal
+  N14["14: EMAIL DIVERSION SENT"]:::normal
+  N15["15: DEVELOPMENT CHAOS"]:::normal
+  N16["16: CTO'S OFFICE INFILTRATED"]:::normal
+  N17["17: CREDENTIAL HARVESTING"]:::normal
+  N18["18: IMMINENT RETURN ⏱️"]:::timedDecision
+  N19["19: RISKY EXTRACTION"]:::normal
+  N20["20: MISSION CRITICAL DATA ACQUIRED"]:::normal
+  N21["21: CAUTIOUS RETREAT"]:::normal
+  N22["22: CAUGHT IN THE ACT ⏱️"]:::timedDecision
+  N23["23: SITUATION CONTAINED"]:::normal
+  N24["24: FINAL DATA EXTRACTION"]:::normal
+  N25["25: DATA RETRIEVAL COMPLETE"]:::normal
+  N26["26: SECURITY BREACH DETECTED ⏱️"]:::timedDecision
+  N27["27: STEALTH EXTRACTION"]:::normal
+  N28["28: HOSTILE EXTRACTION"]:::normal
+  N29["29: QUIET ESCAPE ROUTE ✅"]:::ending
+  N30["30: UNEXPECTED ALLY ✅"]:::ending
+  N31["31: SECURITY DEFEATED"]:::normal
+  N32["32: FIGHTING RETREAT"]:::normal
+  N33["33: QUIET ESCAPE ENDING ✅"]:::ending
+  N34["34: ROOFTOP EXTRACTION"]:::normal
+  N35["35: LOUD ESCAPE ENDING ✅"]:::ending
+  N36["36: CAUGHT OFF GUARD 💀"]:::timeout
+  N37["37: MISSED OPPORTUNITY 💀"]:::timeout
+  N38["38: EXTRACTION WINDOW CLOSED 💀"]:::timeout
+  N39["39: PANIC RESPONSE 💀"]:::timeout
+  N40["40: INDECISION COSTS TIME 💀"]:::timeout
+
+  %% Chapter connections
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N4 -->|"Be friendly"| N5
+  N4 -->|"Be dismissive"| N5
+  N5 --> N6
+  N6 --> N7
+  N7 -->|"Hide"| N8
+  N7 -->|"Talk it out"| N9
+  N7 -.->|"TIMEOUT 8s"| N36
+  N8 -->|"Pickpocket Keycard"| N10
+  N8 -->|"Don't risk it"| N11
+  N8 -.->|"TIMEOUT 6s"| N37
+  N9 -->|"I'm Lost"| N11
+  N9 -->|"Meet technician"| N11
+  N10 --> N12
+  N11 --> N12
+  N12 --> N13
+  N13 -->|"Email CTO"| N14
+  N13 -->|"Delete pipeline"| N15
+  N14 --> N16
+  N15 --> N16
+  N16 --> N17
+  N17 -->|"He's coming back"| N18
+  N17 -->|"Get admin details"| N20
+  N18 -->|"Keep scanning"| N19
+  N18 -->|"Stop"| N21
+  N18 -.->|"TIMEOUT 5s"| N38
+  N19 --> N22
+  N20 --> N24
+  N21 --> N24
+  N22 -->|"Incapacitate"| N23
+  N22 -->|"Blackmail [ADMIN_CREDENTIALS]"| N23
+  N22 -.->|"TIMEOUT 4s"| N39
+  N23 --> N24
+  N24 --> N25
+  N25 --> N26
+  N26 -->|"Keep cover"| N27
+  N26 -->|"Scuffle"| N28
+  N26 -.->|"TIMEOUT 6s"| N40
+  N27 -->|"Special access"| N29
+  N27 -->|"Use keycard [SECURITY_KEYCARD]"| N29
+  N27 -->|"Get help [ALLY_TRUST]"| N30
+  N28 -->|"Loot keycard"| N31
+  N28 -->|"Get out"| N32
+  N31 --> N32
+  N32 --> N34
+  N34 --> N35
+  
+  %% Timeout consequences
+  N36 -->|"Bluff out"| N9
+  N36 -->|"Distract"| N11
+  N37 --> N12
+  N38 --> N24
+  N39 --> N28
+  N40 --> N32
+      </div>
+    </div>
+    
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number">40</div>
+        <div class="stat-label">Total Chapters</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Timed Decisions</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Timeout Consequences</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Endings</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">~50</div>
+        <div class="stat-label">Decision Points</div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    mermaid.initialize({ 
+      startOnLoad: true,
+      theme: 'default',
+      flowchart: {
+        curve: 'basis',
+        padding: 20
+      }
+    });
+    
+    let currentZoom = 1;
+    
+    function zoomIn() {
+      currentZoom += 0.1;
+      document.querySelector('.mermaid').style.transform = `scale(${currentZoom})`;
+    }
+    
+    function zoomOut() {
+      currentZoom = Math.max(0.5, currentZoom - 0.1);
+      document.querySelector('.mermaid').style.transform = `scale(${currentZoom})`;
+    }
+    
+    function resetZoom() {
+      currentZoom = 1;
+      document.querySelector('.mermaid').style.transform = 'scale(1)';
+    }
+    
+    function downloadSVG() {
+      const svg = document.querySelector('.mermaid svg');
+      if (svg) {
+        const svgData = new XMLSerializer().serializeToString(svg);
+        const blob = new Blob([svgData], { type: 'image/svg+xml' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'story-decision-tree.svg';
+        link.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+  </script>
+</body>
+</html>
