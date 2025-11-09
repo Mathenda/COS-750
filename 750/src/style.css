@@ -861,3 +861,360 @@ code {
   color: var(--cyber-dark);
   text-shadow: none;
 }
+
+/* ========================================
+   RESPONSIVE DESIGN - MOBILE OPTIMIZATIONS
+   ======================================== */
+
+/* Mobile viewport adjustments */
+@media (max-width: 768px) {
+  /* Base font size adjustment */
+  :root {
+    font-size: 14px;
+  }
+
+  /* Reduce particle effects on mobile for performance */
+  #particles-bg::before,
+  #particles-bg::after {
+    display: none;
+  }
+
+  /* Simplify background animations */
+  body::before {
+    animation: none;
+  }
+
+  /* Navigation adjustments */
+  nav .max-w-7xl {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  nav h1 {
+    font-size: 1.1rem !important;
+    letter-spacing: 2px !important;
+  }
+
+  nav .flex.items-center.space-x-6 {
+    gap: 0.5rem !important;
+  }
+
+  nav button {
+    font-size: 11px !important;
+    padding: 6px 10px !important;
+    letter-spacing: 1px !important;
+  }
+
+  /* Hide button text on very small screens, keep icons */
+  @media (max-width: 480px) {
+    nav button span {
+      display: none;
+    }
+    
+    nav button::after {
+      content: attr(data-icon);
+      font-size: 16px;
+    }
+
+    nav h1 {
+      font-size: 0.9rem !important;
+    }
+
+    nav h1 span:first-child {
+      font-size: 1.2rem !important;
+    }
+  }
+
+  /* Hero section mobile adjustments */
+  .text-6xl,
+  .text-7xl {
+    font-size: 2rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: 2px !important;
+  }
+
+  .text-2xl {
+    font-size: 1.3rem !important;
+  }
+
+  .text-xl {
+    font-size: 1rem !important;
+  }
+
+  .text-lg {
+    font-size: 0.95rem !important;
+  }
+
+  /* Hide decorative geometric shapes on mobile */
+  .min-h-\[calc\(100vh-5rem\)\] > div[style*="position: absolute"] {
+    display: none !important;
+  }
+
+  /* Button adjustments */
+  .holo-button {
+    font-size: 14px !important;
+    padding: 12px 20px !important;
+    letter-spacing: 1px !important;
+  }
+
+  /* Stats display */
+  .flex.justify-center.gap-8 {
+    flex-direction: column;
+    gap: 1rem !important;
+    align-items: center;
+  }
+
+  .flex.justify-center.gap-8 > div:not(:first-child) {
+    display: none;
+  }
+
+  /* Mission objectives grid */
+  .grid.md\:grid-cols-2 {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Story page adjustments */
+  .grid.lg\:grid-cols-3 {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  .lg\:col-span-2,
+  .lg\:col-span-1 {
+    grid-column: span 1 !important;
+  }
+
+  /* Sticky sidebar on mobile - make it non-sticky */
+  .sticky.top-8 {
+    position: static !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* Stats panel mobile layout - more compact */
+  .grid.grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+
+  /* Compact stats text */
+  .grid.grid-cols-3 > div {
+    padding: 0.5rem !important;
+  }
+
+  .grid.grid-cols-3 .text-sm {
+    font-size: 10px !important;
+  }
+
+  .grid.grid-cols-3 .text-2xl {
+    font-size: 1.2rem !important;
+  }
+
+  /* Story content spacing */
+  .space-y-6 {
+    gap: 1rem !important;
+  }
+
+  .space-y-8 {
+    gap: 1.5rem !important;
+  }
+
+  /* Compact story text container */
+  #story-content .rounded-lg {
+    padding: 1rem !important;
+  }
+
+  /* Reduce margin between story sections */
+  .mb-16 {
+    margin-bottom: 2rem !important;
+  }
+
+  .mb-12 {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .mb-8 {
+    margin-bottom: 1rem !important;
+  }
+
+  /* Compact choice buttons */
+  #choices-container button {
+    padding: 0.75rem 1rem !important;
+    font-size: 13px !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  /* Terminal text smaller on mobile */
+  .terminal-text,
+  .typing-text {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Compact timer display */
+  #timer-display {
+    font-size: 1rem !important;
+    padding: 0.5rem 1rem !important;
+  }
+
+  /* Assessment page adjustments */
+  .max-w-4xl,
+  .max-w-5xl {
+    max-width: 100% !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  /* Code challenge grid */
+  .grid.md\:grid-cols-2.gap-6 {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* Form inputs */
+  .form-input,
+  .form-textarea {
+    font-size: 14px;
+  }
+
+  /* Reduce padding on cards */
+  .rounded-lg.p-8,
+  .rounded-lg.p-10 {
+    padding: 1.5rem !important;
+  }
+
+  .rounded-lg.p-6 {
+    padding: 1rem !important;
+  }
+
+  /* Cyber corner decorations - smaller on mobile */
+  .cyber-corner::before,
+  .cyber-corner::after {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  /* Scrollbar thinner on mobile */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  /* Touch-friendly spacing */
+  button,
+  input,
+  textarea,
+  select {
+    min-height: 44px;
+  }
+
+  /* Reduce glow effects for performance */
+  .neon-text-cyan,
+  .neon-text-pink {
+    animation: none;
+    text-shadow: 0 0 10px currentColor !important;
+  }
+
+  /* Simplify box shadows */
+  .cyber-border,
+  .cyber-glow,
+  .cyber-glow-pink {
+    box-shadow: 0 0 10px currentColor !important;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+  nav h1 {
+    font-size: 1.5rem !important;
+  }
+
+  nav button {
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+  }
+
+  .text-6xl,
+  .text-7xl {
+    font-size: 3.5rem !important;
+  }
+
+  .holo-button {
+    font-size: 15px !important;
+    padding: 14px 24px !important;
+  }
+}
+
+/* Landscape mobile optimization */
+@media (max-height: 500px) and (orientation: landscape) {
+  nav {
+    height: 60px !important;
+  }
+
+  nav h1 {
+    font-size: 1rem !important;
+  }
+
+  nav button {
+    font-size: 10px !important;
+    padding: 4px 8px !important;
+  }
+
+  .min-h-\[calc\(100vh-5rem\)\] {
+    min-height: auto !important;
+    padding: 2rem 0 !important;
+  }
+
+  .mb-12 {
+    margin-bottom: 1rem !important;
+  }
+
+  .mb-8 {
+    margin-bottom: 0.5rem !important;
+  }
+}
+
+/* High DPI / Retina displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  #particles-bg::before,
+  #particles-bg::after,
+  body::before {
+    animation: none !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  #particles-bg,
+  .holographic-overlay,
+  body::before,
+  body::after,
+  nav {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+}
