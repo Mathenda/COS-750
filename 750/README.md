@@ -127,11 +127,6 @@ The application will be available at:
 http://localhost:5173
 ```
 
-The development server features:
-- ⚡ Lightning-fast HMR
-- 🔍 TypeScript type checking
-- 🎨 Instant Tailwind CSS updates
-- 📱 Automatic browser refresh
 
 #### Production Build
 
