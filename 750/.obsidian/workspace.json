@@ -1,0 +1,177 @@
+{
+  "main": {
+    "id": "73ea0eb27bbdc452",
+    "type": "split",
+    "children": [
+      {
+        "id": "fa2828cbb5fa830c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1b30c96fe2d68b09",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "Story Tree Updated.canvas",
+                "viewState": {
+                  "x": 2607.4188947327134,
+                  "y": -3896.1990015369324,
+                  "zoom": -3.6956536170216534
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Story Tree Updated"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "897e02e07b5c2c73",
+    "type": "split",
+    "children": [
+      {
+        "id": "7b252bc6ec913640",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "cb88d369be4b7509",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "0ee277e9d6f188e8",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "46c0c112c49efc40",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "31f4542ad360d1a3",
+    "type": "split",
+    "children": [
+      {
+        "id": "5533030c98695637",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "323506d8891e4c66",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Story Tree Updated.canvas",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Story Tree Updated"
+            }
+          },
+          {
+            "id": "3378534fe6dfa7a8",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Story Tree Updated.canvas",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Story Tree Updated"
+            }
+          },
+          {
+            "id": "71f339b08f642abf",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "82fe400efdbc3ecb",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Story Tree Updated.canvas",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Story Tree Updated"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "1b30c96fe2d68b09",
+  "lastOpenFiles": []
+}

@@ -242,3 +242,8 @@ This project is licensed under the MIT License - see the [LICENSE](../LICENSE) f
 **Happy Learning! 🎉**
 
 Built with ❤️ for computer science education
+
+
+to run canvas generator
+
+COS-750\750\scripts> node generateQuickCanvas.cjs
