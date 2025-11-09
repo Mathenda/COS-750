@@ -2,50 +2,82 @@ export function renderAssessmentPage(): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
   
   app.innerHTML = `
-    <div class="min-h-screen bg-gray-900 text-white">
+    <div class="min-h-screen relative" style="position: relative; z-index: 2;">
       <!-- Navigation -->
-      <nav class="bg-black/50 backdrop-blur-sm border-b border-gray-700">
+      <nav class="cyber-corner" style="background: rgba(10, 14, 39, 0.95); backdrop-filter: blur(20px); border-bottom: 2px solid #00f5ff; box-shadow: 0 0 30px rgba(0, 245, 255, 0.4), 0 5px 20px rgba(0, 0, 0, 0.5);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex justify-between h-16">
+          <div class="flex justify-between h-20">
             <div class="flex items-center">
-              <h1 class="text-xl font-bold text-white">Assessment Module</h1>
+              <div style="position: relative;">
+                <h1 class="text-2xl font-bold cyber-font neon-text-cyan" style="letter-spacing: 4px; font-family: 'Electrolize', sans-serif;">
+                  <span style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff, 0 0 30px #00f5ff;">⬢</span> 
+                  NEXTECH INFILTRATION 
+                </h1>
+                <div style="position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, #00f5ff, #ff006e); opacity: 0.5;"></div>
+              </div>
             </div>
-            <div class="flex items-center space-x-4">
+            <div class="flex items-center space-x-6">
               <button 
-                class="text-gray-300 hover:text-white transition-colors"
+                class="mono-font transition-all"
+                style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff; font-size: 14px; letter-spacing: 2px; padding: 8px 16px;"
+                onmouseover="this.style.textShadow='0 0 20px #00f5ff'"
+                onmouseout="this.style.textShadow='0 0 10px #00f5ff'"
                 onclick="window.app.router.navigate('/')"
               >
-                Home
+                &gt; HOME_
               </button>
               <button 
-                class="text-gray-300 hover:text-white transition-colors"
+                class="mono-font transition-all"
+                style="color: #b300ff; text-shadow: 0 0 10px #b300ff; font-size: 14px; letter-spacing: 2px; padding: 8px 16px;"
+                onmouseover="this.style.textShadow='0 0 20px #b300ff'"
+                onmouseout="this.style.textShadow='0 0 10px #b300ff'"
                 onclick="window.app.router.navigate('/story')"
               >
-                Story
+                &gt; INFILTRATE_
+              </button>
+              <button 
+                class="mono-font transition-all relative"
+                style="color: #ff006e; text-shadow: 0 0 10px #ff006e; font-size: 14px; letter-spacing: 2px; padding: 8px 16px;"
+                onclick="window.app.router.navigate('/assessment')"
+              >
+                <span style="position: relative; z-index: 1;">&gt; ASSESSMENT_</span>
+                <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #ff006e; transform: scaleX(1); transition: transform 0.3s;"></div>
               </button>
             </div>
           </div>
         </div>
       </nav>
 
-      <div class="max-w-4xl mx-auto px-4 py-8">
+      <div class="max-w-5xl mx-auto px-4 py-12">
         <!-- Header -->
-        <div class="text-center mb-12">
-          <h1 class="text-4xl font-bold mb-4 text-cyan-400">Memento Pattern Assessment</h1>
-          <p class="text-xl text-gray-300">
+        <div class="text-center mb-16 relative">
+          <!-- Status indicator -->
+          <div class="inline-flex items-center gap-2 mb-6 px-6 py-3 rounded-full" style="background: rgba(255, 221, 0, 0.1); border: 1px solid #ffdd00; box-shadow: 0 0 20px rgba(255, 221, 0, 0.3);">
+            <div style="width: 10px; height: 10px; border-radius: 50%; background: #ffdd00; box-shadow: 0 0 10px #ffdd00; animation: pulse 2s infinite;"></div>
+            <span class="mono-font text-sm" style="color: #ffdd00; letter-spacing: 2px;">ASSESSMENT_MODE: ACTIVE</span>
+          </div>
+          
+          <h1 class="text-5xl font-bold mb-6 cyber-font" style="color: #00f5ff; text-shadow: 0 0 30px #00f5ff; letter-spacing: 4px; font-family: 'Orbitron', monospace;">
+            MEMENTO PATTERN
+            <span style="display: block; margin-top: 10px; color: #ff006e; text-shadow: 0 0 30px #ff006e;">ASSESSMENT</span>
+          </h1>
+          
+          <p class="text-xl mono-font" style="color: #cccccc; text-shadow: 0 0 5px rgba(0, 245, 255, 0.3);">
             Test your understanding of the Memento pattern implementation
           </p>
+          
+          <div style="height: 2px; width: 200px; background: linear-gradient(90deg, transparent, #00f5ff, transparent); margin: 20px auto 0;"></div>
         </div>
 
         <!-- Assessment Sections -->
-        <div class="space-y-8">
+        <div class="space-y-10">
           <!-- Diagnostic Question -->
-          <div class="bg-gray-800 rounded-lg p-8 border border-yellow-500">
-            <div class="flex items-center mb-6">
-              <div class="bg-yellow-500 text-black rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">
-                1
-              </div>
-              <h2 class="text-2xl font-bold text-yellow-400">Diagnostic Question</h2>
+          <div class="rounded-lg p-8 cyber-corner relative data-stream" style="background: linear-gradient(135deg, rgba(255, 221, 0, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #ffdd00; border-left: 6px solid #ffdd00; box-shadow: 0 0 30px rgba(255, 221, 0, 0.3), inset 0 0 30px rgba(255, 221, 0, 0.05);">
+            <div style="position: absolute; top: -2px; right: -2px; width: 30px; height: 30px; border-top: 3px solid #00f5ff; border-right: 3px solid #00f5ff;"></div>
+            <div style="position: absolute; bottom: -2px; left: -2px; width: 30px; height: 30px; border-bottom: 3px solid #ff006e; border-left: 3px solid #ff006e;"></div>
+            
+            <div class="flex items-center gap-4 mb-6">
+              <h2 class="text-3xl font-bold cyber-font" style="color: #ffdd00; text-shadow: 0 0 20px #ffdd00; letter-spacing: 2px;">DIAGNOSTIC QUERY</h2>
             </div>
             
             <div class="mb-6">
@@ -69,7 +101,7 @@ export function renderAssessmentPage(): void {
             <div class="bg-yellow-900/20 border border-yellow-600 rounded-lg p-4 mb-4">
               <details>
                 <summary class="text-yellow-400 font-semibold cursor-pointer hover:text-yellow-300">
-                  💡 Hint (Click to expand)
+                  Hint (Click to expand)
                 </summary>
                 <div class="mt-3 text-yellow-200 text-sm">
                   Consider how private fields work in TypeScript classes and how the StoryCheckpoint 
@@ -83,7 +115,7 @@ export function renderAssessmentPage(): void {
             <div class="bg-gray-700 border border-gray-600 rounded-lg p-4">
               <details>
                 <summary class="text-gray-300 font-semibold cursor-pointer hover:text-white">
-                  📝 Sample Answer (Click to reveal)
+                  Sample Answer (Click to reveal)
                 </summary>
                 <div class="mt-3 text-gray-200 text-sm">
                   <p class="mb-3">
@@ -109,12 +141,12 @@ checkpoint.restore(storyEngine);</code></pre>
           </div>
 
           <!-- Code Challenge -->
-          <div class="bg-gray-800 rounded-lg p-8 border border-purple-500">
-            <div class="flex items-center mb-6">
-              <div class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">
-                2
-              </div>
-              <h2 class="text-2xl font-bold text-purple-400">Code Challenge</h2>
+          <div class="rounded-lg p-8 cyber-corner relative data-stream" style="background: linear-gradient(135deg, rgba(179, 0, 255, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #b300ff; border-left: 6px solid #b300ff; box-shadow: 0 0 30px rgba(179, 0, 255, 0.3), inset 0 0 30px rgba(179, 0, 255, 0.05);">
+            <div style="position: absolute; top: -2px; right: -2px; width: 30px; height: 30px; border-top: 3px solid #00f5ff; border-right: 3px solid #00f5ff;"></div>
+            <div style="position: absolute; bottom: -2px; left: -2px; width: 30px; height: 30px; border-bottom: 3px solid #ff006e; border-left: 3px solid #ff006e;"></div>
+            
+            <div class="flex items-center gap-4 mb-6">
+              <h2 class="text-3xl font-bold cyber-font" style="color: #b300ff; text-shadow: 0 0 20px #b300ff; letter-spacing: 2px;">CODE CHALLENGE</h2>
             </div>
             
             <div class="mb-6">
@@ -154,12 +186,15 @@ checkpoint.restore(storyEngine);</code></pre>
             <!-- Validation -->
             <div class="flex justify-between items-center mb-4">
               <button 
-                class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-lg transition-colors"
+                class="holo-button cyber-font"
+                style="background: linear-gradient(135deg, rgba(179, 0, 255, 0.2), rgba(179, 0, 255, 0.1)); color: #b300ff; border: 2px solid #b300ff; padding: 10px 24px; font-size: 14px; letter-spacing: 2px; box-shadow: 0 0 20px rgba(179, 0, 255, 0.4);"
+                onmouseover="this.style.boxShadow='0 0 30px rgba(179, 0, 255, 0.7)'; this.style.transform='translateY(-2px)'"
+                onmouseout="this.style.boxShadow='0 0 20px rgba(179, 0, 255, 0.4)'; this.style.transform='translateY(0)'"
                 onclick="validateCodeChallenge()"
               >
-                Validate Solution
+                VALIDATE_SOLUTION
               </button>
-              <div id="validationResult" class="text-sm">
+              <div id="validationResult" class="text-sm mono-font">
                 <!-- Validation feedback will appear here -->
               </div>
             </div>
@@ -168,7 +203,7 @@ checkpoint.restore(storyEngine);</code></pre>
             <div class="bg-gray-700 border border-gray-600 rounded-lg p-4">
               <details>
                 <summary class="text-gray-300 font-semibold cursor-pointer hover:text-white">
-                  💡 Solution (Click to reveal)
+                  Solution (Click to reveal)
                 </summary>
                 <div class="mt-3 text-gray-200 text-sm">
                   <div class="grid md:grid-cols-2 gap-4">
@@ -218,12 +253,12 @@ public restore(engine: StoryEngine): void {
           </div>
 
           <!-- Pattern Understanding Check -->
-          <div class="bg-gray-800 rounded-lg p-8 border border-green-500">
-            <div class="flex items-center mb-6">
-              <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">
-                3
-              </div>
-              <h2 class="text-2xl font-bold text-green-400">Pattern Understanding</h2>
+          <div class="rounded-lg p-8 cyber-corner relative data-stream" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #00ff88; border-left: 6px solid #00ff88; box-shadow: 0 0 30px rgba(0, 255, 136, 0.3), inset 0 0 30px rgba(0, 255, 136, 0.05);">
+            <div style="position: absolute; top: -2px; right: -2px; width: 30px; height: 30px; border-top: 3px solid #00f5ff; border-right: 3px solid #00f5ff;"></div>
+            <div style="position: absolute; bottom: -2px; left: -2px; width: 30px; height: 30px; border-bottom: 3px solid #ff006e; border-left: 3px solid #ff006e;"></div>
+            
+            <div class="flex items-center gap-4 mb-6">
+              <h2 class="text-3xl font-bold cyber-font" style="color: #00ff88; text-shadow: 0 0 20px #00ff88; letter-spacing: 2px;">PATTERN UNDERSTANDING</h2>
             </div>
             
             <div class="space-y-6">
@@ -276,10 +311,13 @@ public restore(engine: StoryEngine): void {
               </div>
 
               <button 
-                class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg transition-colors"
+                class="holo-button cyber-font"
+                style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 255, 136, 0.1)); color: #00ff88; border: 2px solid #00ff88; padding: 10px 24px; font-size: 14px; letter-spacing: 2px; box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);"
+                onmouseover="this.style.boxShadow='0 0 30px rgba(0, 255, 136, 0.7)'; this.style.transform='translateY(-2px)'"
+                onmouseout="this.style.boxShadow='0 0 20px rgba(0, 255, 136, 0.4)'; this.style.transform='translateY(0)'"
                 onclick="checkAnswers()"
               >
-                Check Answers
+                CHECK_ANSWERS
               </button>
               <div id="quizResults" class="mt-4">
                 <!-- Results will appear here -->
@@ -289,9 +327,15 @@ public restore(engine: StoryEngine): void {
         </div>
 
         <!-- Progress Summary -->
-        <div class="mt-12 bg-gray-800 rounded-lg p-6 border border-blue-500">
-          <h2 class="text-xl font-bold text-blue-400 mb-4">Assessment Progress</h2>
-          <div id="progressSummary" class="text-gray-300">
+        <div class="mt-16 rounded-lg p-8 cyber-corner relative" style="background: linear-gradient(135deg, rgba(0, 153, 255, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #0099ff; box-shadow: 0 0 30px rgba(0, 153, 255, 0.3), inset 0 0 30px rgba(0, 153, 255, 0.05);">
+          <div style="position: absolute; top: -2px; left: -2px; width: 30px; height: 30px; border-top: 3px solid #00f5ff; border-left: 3px solid #00f5ff;"></div>
+          <div style="position: absolute; bottom: -2px; right: -2px; width: 30px; height: 30px; border-bottom: 3px solid #ff006e; border-right: 3px solid #ff006e;"></div>
+          
+          <div class="flex items-center gap-3 mb-4">
+            <div style="width: 10px; height: 10px; border-radius: 50%; background: #0099ff; box-shadow: 0 0 15px #0099ff; animation: pulse 2s infinite;"></div>
+            <h2 class="text-2xl font-bold cyber-font" style="color: #0099ff; text-shadow: 0 0 20px #0099ff; letter-spacing: 2px;">ASSESSMENT PROGRESS</h2>
+          </div>
+          <div id="progressSummary" class="mono-font" style="color: #cccccc;">
             Complete the sections above to see your progress summary.
           </div>
         </div>
