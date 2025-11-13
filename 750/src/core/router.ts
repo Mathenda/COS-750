@@ -9,8 +9,10 @@ export class Router {
 
   private setupRoutes() {
     this.routes.set('/', () => this.loadHomePage())
+    this.routes.set('/dashboard', () => this.loadDashboardPage())
+    this.routes.set('/content', () => this.loadContentPage())
     this.routes.set('/story', () => this.loadStoryPage())
-    this.routes.set('/assessment', () => this.loadAssessmentPage())
+    this.routes.set('/assessment', () => this.loadContentPage()) // Redirect old route to content
   }
 
   private setupEventListeners() {
@@ -43,14 +45,19 @@ export class Router {
     renderHomePage()
   }
 
+  private async loadDashboardPage() {
+    const { renderDashboardPage } = await import('../pages/dashboard/dashboard')
+    renderDashboardPage()
+  }
+
+  private async loadContentPage() {
+    const { renderContentPage } = await import('../pages/content/content')
+    renderContentPage()
+  }
+
   private async loadStoryPage() {
     const { renderStoryPage } = await import('../pages/story/story')
     renderStoryPage()
-  }
-
-  private async loadAssessmentPage() {
-    const { renderAssessmentPage } = await import('../pages/assessment/assessment')
-    renderAssessmentPage()
   }
 
   private loadNotFoundPage() {

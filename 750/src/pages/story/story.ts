@@ -1,3 +1,5 @@
+import { renderNavbar } from '../../components/navbar'
+
 // Typing animation state
 let typingInterval: number | null = null
 let currentTypingText = ''
@@ -64,49 +66,7 @@ export function renderStoryPage(): void {
     
     <div class="min-h-screen relative" style="position: relative; z-index: 2;">
       <!-- Navigation -->
-      <nav class="cyber-corner" style="background: rgba(10, 14, 39, 0.95); backdrop-filter: blur(20px); border-bottom: 2px solid #00f5ff; box-shadow: 0 0 30px rgba(0, 245, 255, 0.4), 0 5px 20px rgba(0, 0, 0, 0.5);">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex justify-between h-20">
-            <div class="flex items-center">
-              <div style="position: relative;">
-                <h1 class="text-2xl font-bold cyber-font neon-text-cyan" style="letter-spacing: 4px; font-family: 'Electrolize', sans-serif;">
-                  <span style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff, 0 0 30px #00f5ff;">⬢</span> 
-                  NEXTECH INFILTRATION 
-                </h1>
-                <div style="position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, #00f5ff, #ff006e); opacity: 0.5;"></div>
-              </div>
-            </div>
-            <div class="flex items-center space-x-6">
-              <button 
-                class="mono-font transition-all"
-                style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff; font-size: 14px; letter-spacing: 2px; padding: 8px 16px;"
-                onmouseover="this.style.textShadow='0 0 20px #00f5ff'"
-                onmouseout="this.style.textShadow='0 0 10px #00f5ff'"
-                onclick="window.app.router.navigate('/')"
-              >
-                &gt; HOME_
-              </button>
-              <button 
-                class="mono-font transition-all relative"
-                style="color: #b300ff; text-shadow: 0 0 10px #b300ff; font-size: 14px; letter-spacing: 2px; padding: 8px 16px;"
-                onclick="window.app.router.navigate('/story')"
-              >
-                <span style="position: relative; z-index: 1;">&gt; INFILTRATE_</span>
-                <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #b300ff; transform: scaleX(1); transition: transform 0.3s;"></div>
-              </button>
-              <button 
-                class="mono-font transition-all"
-                style="color: #ff006e; text-shadow: 0 0 10px #ff006e; font-size: 14px; letter-spacing: 2px; padding: 8px 16px;"
-                onmouseover="this.style.textShadow='0 0 20px #ff006e'"
-                onmouseout="this.style.textShadow='0 0 10px #ff006e'"
-                onclick="window.app.router.navigate('/assessment')"
-              >
-                &gt; ASSESSMENT_
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
+      ${renderNavbar('story')}
 
       <div class="max-w-7xl mx-auto px-4 py-8">
         <div class="grid lg:grid-cols-3 gap-8">
