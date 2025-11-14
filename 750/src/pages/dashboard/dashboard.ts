@@ -85,7 +85,7 @@ export function renderDashboardPage(): void {
                      style="background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #00f5ff; box-shadow: 0 0 20px rgba(0, 245, 255, 0.2); transition: all 0.3s;"
                      onmouseover="this.style.boxShadow='0 0 40px rgba(0, 245, 255, 0.4)'; this.style.transform='translateX(4px)'"
                      onmouseout="this.style.boxShadow='0 0 20px rgba(0, 245, 255, 0.2)'; this.style.transform='translateX(0)'"
-                     onclick="window.app.router.navigate('/content')">
+                     onclick="window.app.router.navigate('/content?module=1')">
                   <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #00f5ff; border-left: 2px solid #00f5ff;"></div>
                   <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #00f5ff; border-right: 2px solid #00f5ff;"></div>
                   
@@ -115,7 +115,7 @@ export function renderDashboardPage(): void {
                      style="background: linear-gradient(135deg, rgba(179, 0, 255, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #b300ff; box-shadow: 0 0 20px rgba(179, 0, 255, 0.2); transition: all 0.3s;"
                      onmouseover="this.style.boxShadow='0 0 40px rgba(179, 0, 255, 0.4)'; this.style.transform='translateX(4px)'"
                      onmouseout="this.style.boxShadow='0 0 20px rgba(179, 0, 255, 0.2)'; this.style.transform='translateX(0)'"
-                     onclick="window.app.router.navigate('/content')">
+                     onclick="window.app.router.navigate('/content?module=2')">
                   <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #b300ff; border-left: 2px solid #b300ff;"></div>
                   <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #b300ff; border-right: 2px solid #b300ff;"></div>
                   
@@ -124,7 +124,7 @@ export function renderDashboardPage(): void {
                     <div class="flex-1">
                       <div class="flex items-center gap-3 mb-2">
                         <h3 class="text-xl font-bold" style="color: #ffffff;">Code Structure</h3>
-                        <span class="text-xs mono-font px-2 py-1 rounded" style="background: rgba(102, 102, 102, 0.2); color: #666; border: 1px solid #666;">NOT_STARTED</span>
+                        <span class="text-xs mono-font px-2 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">AVAILABLE</span>
                       </div>
                       <p class="text-sm mono-font mb-3" style="color: #99ccff;">Implement the pattern with proper encapsulation</p>
                       <div class="flex items-center gap-3">
@@ -145,7 +145,7 @@ export function renderDashboardPage(): void {
                      style="background: linear-gradient(135deg, rgba(255, 221, 0, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #ffdd00; box-shadow: 0 0 20px rgba(255, 221, 0, 0.2); transition: all 0.3s;"
                      onmouseover="this.style.boxShadow='0 0 40px rgba(255, 221, 0, 0.4)'; this.style.transform='translateX(4px)'"
                      onmouseout="this.style.boxShadow='0 0 20px rgba(255, 221, 0, 0.2)'; this.style.transform='translateX(0)'"
-                     onclick="window.app.router.navigate('/content')">
+                     onclick="window.app.router.navigate('/content?module=3')">
                   <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #ffdd00; border-left: 2px solid #ffdd00;"></div>
                   <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #ffdd00; border-right: 2px solid #ffdd00;"></div>
                   
@@ -154,7 +154,7 @@ export function renderDashboardPage(): void {
                     <div class="flex-1">
                       <div class="flex items-center gap-3 mb-2">
                         <h3 class="text-xl font-bold" style="color: #ffffff;">Real-World Use Cases</h3>
-                        <span class="text-xs mono-font px-2 py-1 rounded" style="background: rgba(102, 102, 102, 0.2); color: #666; border: 1px solid #666;">LOCKED</span>
+                        <span class="text-xs mono-font px-2 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">AVAILABLE</span>
                       </div>
                       <p class="text-sm mono-font mb-3" style="color: #99ccff;">Explore practical applications in software development</p>
                       <div class="flex items-center gap-3">
@@ -164,7 +164,7 @@ export function renderDashboardPage(): void {
                           </div>
                           <span class="text-xs mono-font" style="color: #666;">0%</span>
                         </div>
-                        <button class="text-xs mono-font px-3 py-1" style="color: #666; border: 1px solid #666; border-radius: 4px; opacity: 0.5;">🔒 LOCKED</button>
+                        <button class="text-xs mono-font px-3 py-1" style="color: #ffdd00; border: 1px solid #ffdd00; border-radius: 4px;">START &gt;</button>
                       </div>
                     </div>
                   </div>

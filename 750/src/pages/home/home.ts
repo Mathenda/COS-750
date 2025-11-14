@@ -46,8 +46,8 @@ export function renderHomePage(): void {
               <div class="w-48">
                 <div class="text-right">
                   <div class="text-sm mono-font mb-2" style="color: #666;">TODAY</div>
-                  <div class="text-2xl font-bold cyber-font mb-1" style="color: #00f5ff; text-shadow: 0 0 15px #00f5ff;">13 Nov 2025</div>
-                  <div class="text-sm mono-font" style="color: #666;">Friday</div>
+                  <div id="current-date" class="text-2xl font-bold cyber-font mb-1" style="color: #00f5ff; text-shadow: 0 0 15px #00f5ff;"></div>
+                  <div id="current-day" class="text-sm mono-font" style="color: #666;"></div>
                 </div>
               </div>
             </div>
@@ -430,4 +430,25 @@ export function renderHomePage(): void {
   }
 
   addCardHoverEffects()
+  
+  // Update current date dynamically
+  const updateDate = () => {
+    const now = new Date()
+    const dateElement = document.getElementById('current-date')
+    const dayElement = document.getElementById('current-day')
+    
+    if (dateElement && dayElement) {
+      const day = now.getDate()
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      const month = months[now.getMonth()]
+      const year = now.getFullYear()
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+      const dayName = days[now.getDay()]
+      
+      dateElement.textContent = `${day} ${month} ${year}`
+      dayElement.textContent = dayName
+    }
+  }
+  
+  updateDate()
 }

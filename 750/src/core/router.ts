@@ -31,7 +31,10 @@ export class Router {
     }
 
     this.currentPage = path
-    const route = this.routes.get(path)
+    
+    // Extract pathname without query parameters
+    const pathname = path.split('?')[0]
+    const route = this.routes.get(pathname)
     
     if (route) {
       route()
