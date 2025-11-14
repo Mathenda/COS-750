@@ -260,20 +260,174 @@ export function renderHomePage(): void {
               </div>
             </div>
             
-            <!-- Pattern architecture diagram hint -->
-            <div class="mt-8 p-6 rounded-lg" style="background: rgba(255, 221, 0, 0.05); border: 1px dashed #ffdd00; border-radius: 0;">
-              <div class="flex items-center gap-3 mb-3">
-                <span class="cyber-font text-sm" style="color: #ffdd00; text-shadow: 0 0 10px #ffdd00; letter-spacing: 2px;">ARCHITECTURE_PATTERN</span>
+            <!-- Interactive Pattern Architecture Diagram -->
+            <div class="mt-8 p-8 rounded-lg" style="background: rgba(10, 14, 39, 0.6); border: 2px solid #ffdd00; box-shadow: 0 0 30px rgba(255, 221, 0, 0.2);">
+              <div class="flex items-center gap-3 mb-6">
+                <span class="cyber-font text-lg" style="color: #ffdd00; text-shadow: 0 0 10px #ffdd00; letter-spacing: 2px;">ARCHITECTURE_DIAGRAM</span>
+                <span class="text-xs mono-font" style="color: #666;">// Click cards to reveal details</span>
               </div>
-              <p class="text-sm mono-font" style="color: #ffdd00; line-height: 1.8;">
-                <span style="color: #00f5ff;">ORIGINATOR</span> (StoryEngine) creates <span style="color: #ff006e;">MEMENTOS</span> (Checkpoints) → 
-                <span style="color: #b300ff;">CARETAKER</span> (HistoryList) stores them without access to internal data → 
-                Perfect for creating <span style="color: #00ff88;">BACKDOOR ACCESS</span> to "deleted" corporate archives
-              </p>
+              
+              <div class="relative">
+                <!-- Diagram Container -->
+                <div class="flex items-start justify-center gap-8 flex-wrap">
+                  <!-- Originator Card -->
+                  <div class="diagram-card-container" style="perspective: 1000px; min-width: 220px;">
+                    <div class="diagram-card" id="originator-card" onclick="flipCard('originator')" 
+                         style="position: relative; width: 100%; height: 280px; transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer;">
+                      <!-- Front -->
+                      <div class="card-front" style="backface-visibility: hidden; height: 280px; overflow: hidden; background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(0, 245, 255, 0.05)); border: 2px solid #00f5ff; padding: 20px; border-radius: 8px; box-shadow: 0 0 20px rgba(0, 245, 255, 0.3); transition: all 0.3s;">
+                        <div class="text-xs mono-font mb-2" style="color: #666;">«class»</div>
+                        <h4 class="text-xl font-bold cyber-font mb-3" style="color: #00f5ff; text-shadow: 0 0 15px #00f5ff;">ORIGINATOR</h4>
+                        <div class="text-sm mono-font mb-3" style="color: #99ccff;">StoryEngine</div>
+                        <div style="height: 1px; background: rgba(0, 245, 255, 0.3); margin: 12px 0;"></div>
+                        <div class="text-xs mono-font space-y-1" style="color: #cccccc;">
+                          <div>+ createCheckpoint()</div>
+                          <div>+ restoreFromCheckpoint()</div>
+                          <div>- state: GameState</div>
+                        </div>
+                        <div class="text-xs mono-font mt-4 text-center" style="color: #00f5ff; opacity: 0.6;">Click to reveal →</div>
+                      </div>
+                      <!-- Back -->
+                      <div class="card-back" style="backface-visibility: hidden; position: absolute; top: 0; left: 0; width: 100%; height: 280px; overflow-y: auto; transform: rotateY(180deg); background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(0, 245, 255, 0.1)); border: 2px solid #00f5ff; padding: 20px; border-radius: 8px; box-shadow: 0 0 30px rgba(0, 245, 255, 0.5); transition: all 0.3s;">
+                        <h4 class="text-lg font-bold cyber-font mb-3" style="color: #00f5ff; text-shadow: 0 0 15px #00f5ff;">ROLE</h4>
+                        <p class="text-xs mono-font mb-3" style="color: #cccccc; line-height: 1.6;">
+                          The object whose state needs to be saved. Creates snapshots of its internal state and can restore itself from those snapshots.
+                        </p>
+                        <div style="height: 1px; background: rgba(0, 245, 255, 0.3); margin: 12px 0;"></div>
+                        <h5 class="text-sm font-bold cyber-font mb-2" style="color: #00ff88;">In Our System:</h5>
+                        <p class="text-xs mono-font" style="color: #cccccc; line-height: 1.6;">
+                          StoryEngine manages game state and creates checkpoints at key decision points during infiltration.
+                        </p>
+                        <div class="text-xs mono-font mt-4 text-center" style="color: #00f5ff; opacity: 0.6;">← Click to close</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Arrow 1 -->
+                  <div class="flex flex-col items-center justify-center">
+                    <div class="text-2xl" style="color: #ffdd00;">→</div>
+                    <div class="text-xs mono-font mt-1" style="color: #666;">creates</div>
+                  </div>
+                  
+                  <!-- Memento Card -->
+                  <div class="diagram-card-container" style="perspective: 1000px; min-width: 220px;">
+                    <div class="diagram-card" id="memento-card" onclick="flipCard('memento')"
+                         style="position: relative; width: 100%; height: 280px; transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer;">
+                      <!-- Front -->
+                      <div class="card-front" style="backface-visibility: hidden; height: 280px; overflow: hidden; background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(255, 0, 110, 0.05)); border: 2px solid #ff006e; padding: 20px; border-radius: 8px; box-shadow: 0 0 20px rgba(255, 0, 110, 0.3); transition: all 0.3s;">
+                        <div class="text-xs mono-font mb-2" style="color: #666;">«interface»</div>
+                        <h4 class="text-xl font-bold cyber-font mb-3" style="color: #ff006e; text-shadow: 0 0 15px #ff006e;">MEMENTO</h4>
+                        <div class="text-sm mono-font mb-3" style="color: #ff99bb;">StoryCheckpoint</div>
+                        <div style="height: 1px; background: rgba(255, 0, 110, 0.3); margin: 12px 0;"></div>
+                        <div class="text-xs mono-font space-y-1" style="color: #cccccc;">
+                          <div>+ getTimestamp()</div>
+                          <div>+ getTitle()</div>
+                          <div>- encapsulatedState</div>
+                        </div>
+                        <div class="text-xs mono-font mt-4 text-center" style="color: #ff006e; opacity: 0.6;">Click to reveal →</div>
+                      </div>
+                      <!-- Back -->
+                      <div class="card-back" style="backface-visibility: hidden; position: absolute; top: 0; left: 0; width: 100%; height: 280px; overflow-y: auto; transform: rotateY(180deg); background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(255, 0, 110, 0.1)); border: 2px solid #ff006e; padding: 20px; border-radius: 8px; box-shadow: 0 0 30px rgba(255, 0, 110, 0.5); transition: all 0.3s;">
+                        <h4 class="text-lg font-bold cyber-font mb-3" style="color: #ff006e; text-shadow: 0 0 15px #ff006e;">ROLE</h4>
+                        <p class="text-xs mono-font mb-3" style="color: #cccccc; line-height: 1.6;">
+                          Stores the internal state of the Originator. Protects against access by objects other than the Originator.
+                        </p>
+                        <div style="height: 1px; background: rgba(255, 0, 110, 0.3); margin: 12px 0;"></div>
+                        <h5 class="text-sm font-bold cyber-font mb-2" style="color: #00ff88;">Encapsulation:</h5>
+                        <p class="text-xs mono-font" style="color: #cccccc; line-height: 1.6;">
+                          Checkpoint data is encrypted and inaccessible to the Caretaker. Only the Originator can decode it.
+                        </p>
+                        <div class="text-xs mono-font mt-4 text-center" style="color: #ff006e; opacity: 0.6;">← Click to close</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Arrow 2 -->
+                  <div class="flex flex-col items-center justify-center">
+                    <div class="text-2xl" style="color: #ffdd00;">→</div>
+                    <div class="text-xs mono-font mt-1" style="color: #666;">stored by</div>
+                  </div>
+                  
+                  <!-- Caretaker Card -->
+                  <div class="diagram-card-container" style="perspective: 1000px; min-width: 220px;">
+                    <div class="diagram-card" id="caretaker-card" onclick="flipCard('caretaker')"
+                         style="position: relative; width: 100%; height: 280px; transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer;">
+                      <!-- Front -->
+                      <div class="card-front" style="backface-visibility: hidden; height: 280px; overflow: hidden; background: linear-gradient(135deg, rgba(179, 0, 255, 0.1), rgba(179, 0, 255, 0.05)); border: 2px solid #b300ff; padding: 20px; border-radius: 8px; box-shadow: 0 0 20px rgba(179, 0, 255, 0.3); transition: all 0.3s;">
+                        <div class="text-xs mono-font mb-2" style="color: #666;">«class»</div>
+                        <h4 class="text-xl font-bold cyber-font mb-3" style="color: #b300ff; text-shadow: 0 0 15px #b300ff;">CARETAKER</h4>
+                        <div class="text-sm mono-font mb-3" style="color: #cc99ff;">HistoryList</div>
+                        <div style="height: 1px; background: rgba(179, 0, 255, 0.3); margin: 12px 0;"></div>
+                        <div class="text-xs mono-font space-y-1" style="color: #cccccc;">
+                          <div>+ saveCheckpoint()</div>
+                          <div>+ undo() / redo()</div>
+                          <div>- mementos: Array</div>
+                        </div>
+                        <div class="text-xs mono-font mt-4 text-center" style="color: #b300ff; opacity: 0.6;">Click to reveal →</div>
+                      </div>
+                      <!-- Back -->
+                      <div class="card-back" style="backface-visibility: hidden; position: absolute; top: 0; left: 0; width: 100%; height: 280px; overflow-y: auto; transform: rotateY(180deg); background: linear-gradient(135deg, rgba(179, 0, 255, 0.2), rgba(179, 0, 255, 0.1)); border: 2px solid #b300ff; padding: 20px; border-radius: 8px; box-shadow: 0 0 30px rgba(179, 0, 255, 0.5); transition: all 0.3s;">
+                        <h4 class="text-lg font-bold cyber-font mb-3" style="color: #b300ff; text-shadow: 0 0 15px #b300ff;">ROLE</h4>
+                        <p class="text-xs mono-font mb-3" style="color: #cccccc; line-height: 1.6;">
+                          Responsible for the memento's safekeeping but never examines or operates on its contents.
+                        </p>
+                        <div style="height: 1px; background: rgba(179, 0, 255, 0.3); margin: 12px 0;"></div>
+                        <h5 class="text-sm font-bold cyber-font mb-2" style="color: #00ff88;">Backdoor Access:</h5>
+                        <p class="text-xs mono-font" style="color: #cccccc; line-height: 1.6;">
+                          Manages checkpoint history for undo/redo, creating "backdoor" to restore deleted corporate data.
+                        </p>
+                        <div class="text-xs mono-font mt-4 text-center" style="color: #b300ff; opacity: 0.6;">← Click to close</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   `
+  
+  // Add flip card functionality and hover effects
+  ;(window as any).flipCard = (cardName: string) => {
+    const card = document.getElementById(`${cardName}-card`)
+    if (card) {
+      const isFlipped = card.style.transform === 'rotateY(180deg)'
+      card.style.transform = isFlipped ? 'rotateY(0deg)' : 'rotateY(180deg)'
+    }
+  }
+
+  // Add hover effects to cards
+  const addCardHoverEffects = () => {
+    const originatorCard = document.getElementById('originator-card')
+    const mementoCard = document.getElementById('memento-card')
+    const caretakerCard = document.getElementById('caretaker-card')
+
+    const addHover = (card: HTMLElement | null, color: string) => {
+      if (!card) return
+      
+      card.addEventListener('mouseenter', () => {
+        const front = card.querySelector('.card-front') as HTMLElement
+        const back = card.querySelector('.card-back') as HTMLElement
+        if (front) front.style.boxShadow = `0 0 40px ${color}`
+        if (back) back.style.boxShadow = `0 0 40px ${color}`
+      })
+      
+      card.addEventListener('mouseleave', () => {
+        const front = card.querySelector('.card-front') as HTMLElement
+        const back = card.querySelector('.card-back') as HTMLElement
+        const normalShadow = color.replace('0.6', '0.3')
+        const flippedShadow = color.replace('0.6', '0.5')
+        if (front) front.style.boxShadow = `0 0 20px ${normalShadow}`
+        if (back) back.style.boxShadow = `0 0 30px ${flippedShadow}`
+      })
+    }
+
+    addHover(originatorCard, 'rgba(0, 245, 255, 0.6)')
+    addHover(mementoCard, 'rgba(255, 0, 110, 0.6)')
+    addHover(caretakerCard, 'rgba(179, 0, 255, 0.6)')
+  }
+
+  addCardHoverEffects()
 }
