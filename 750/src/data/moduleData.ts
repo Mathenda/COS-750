@@ -21,7 +21,7 @@ export const MODULES: ModuleInfo[] = [
     color: '#00f5ff',
     rgba: 'rgba(0, 245, 255, 0.3)',
     icon: '📚',
-    videoPlaceholder: 'Introduction to Memento Pattern',
+    videoPlaceholder: 'https://drive.google.com/file/d/1oSFrXtxZ4p_PyBqrFdHLoSohN121_9nY/view?usp=drive_link',
     duration: '~30 min',
     difficulty: 'Beginner',
     objectives: 6

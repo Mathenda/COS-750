@@ -54,7 +54,7 @@ export function renderContentPage(): void {
               <div class="flex-1">
                 <div class="flex items-center gap-3 mb-1">
                   <h2 class="text-3xl font-bold cyber-font" style="color: ${module.color}; text-shadow: 0 0 20px ${module.color}; letter-spacing: 2px;">MODULE ${module.id}</h2>
-                  <span class="text-sm mono-font px-3 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">AVAILABLE</span>
+                  <span class="text-sm mono-font px-3 py-1 rounded" style="background: ${module.rgba.replace('0.3', '0.2')}; color: ${module.color}; border: 1px solid ${module.color};">${module.difficulty.toUpperCase()}</span>
                 </div>
                 <h3 class="text-xl font-semibold" style="color: #ffffff;">${module.title}</h3>
               </div>
@@ -584,6 +584,19 @@ function renderModuleView(moduleNumber: number): void {
 
             <!-- Video Component -->
             <div class="rounded-lg overflow-hidden" style="background: rgba(10, 14, 39, 0.9); border: 2px solid ${module.color}; box-shadow: 0 0 20px ${module.rgba};">
+              ${module.videoPlaceholder.startsWith('http') ? `
+              <div class="aspect-video bg-gray-900">
+                <iframe 
+                  src="${module.videoPlaceholder.replace('/view?usp=drive_link', '/preview')}"
+                  width="100%" 
+                  height="100%" 
+                  frameborder="0"
+                  allow="autoplay; encrypted-media"
+                  allowfullscreen
+                  style="display: block;"
+                ></iframe>
+              </div>
+              ` : `
               <div class="aspect-video bg-gray-900 flex items-center justify-center relative" style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(10, 14, 39, 0.9));">
                 <div class="text-center">
                   <div style="font-size: 64px; margin-bottom: 16px; opacity: 0.3;">▶</div>
@@ -592,6 +605,7 @@ function renderModuleView(moduleNumber: number): void {
                   <div class="text-xs mono-font mt-4" style="color: #666;">// YouTube or Google Drive video will be embedded here</div>
                 </div>
               </div>
+              `}
               <div class="p-4 border-t" style="border-color: ${module.color};">
                 <div class="flex items-center justify-between">
                   <div class="text-sm mono-font" style="color: #cccccc;">Video Tutorial</div>
@@ -643,7 +657,7 @@ function renderModuleView(moduleNumber: number): void {
                     <span style="color: ${module.color};">⏱</span>
                     <div>
                       <div class="font-semibold" style="color: #ffffff;">Duration</div>
-                      <div style="color: #999;">~15-20 minutes</div>
+                      <div style="color: #999;">${module.duration}</div>
                     </div>
                   </div>
                   
@@ -651,7 +665,7 @@ function renderModuleView(moduleNumber: number): void {
                     <span style="color: ${module.color};">📝</span>
                     <div>
                       <div class="font-semibold" style="color: #ffffff;">Tasks</div>
-                      <div style="color: #999;">6 learning objectives</div>
+                      <div style="color: #999;">${module.objectives} learning objectives</div>
                     </div>
                   </div>
                   
@@ -659,7 +673,7 @@ function renderModuleView(moduleNumber: number): void {
                     <span style="color: ${module.color};">🎯</span>
                     <div>
                       <div class="font-semibold" style="color: #ffffff;">Difficulty</div>
-                      <div style="color: #999;">Beginner</div>
+                      <div style="color: #999;">${module.difficulty}</div>
                     </div>
                   </div>
                 </div>
