@@ -422,10 +422,10 @@ function showModuleCompletionAnimation(): void {
         align-items: center;
         justify-content: center;
         font-size: 80px;
-        animation: pulse 1.5s infinite, rotate 2s linear infinite;
+        animation: pulse 1.5s infinite;
         box-shadow: 0 0 60px rgba(0, 255, 136, 0.8);
       ">
-        ✓
+        ⭐
       </div>
       
       <!-- Success Message -->
@@ -452,18 +452,12 @@ function showModuleCompletionAnimation(): void {
       <!-- Stats -->
       <div style="
         display: flex;
-        gap: 40px;
         justify-content: center;
         margin-bottom: 40px;
       ">
         <div>
           <div class="cyber-font" style="color: #ffdd00; font-size: 36px; text-shadow: 0 0 20px #ffdd00;">100%</div>
           <div class="mono-font" style="color: #999; font-size: 14px;">COMPLETION</div>
-        </div>
-        <div style="width: 2px; background: linear-gradient(180deg, transparent, #00f5ff, transparent);"></div>
-        <div>
-          <div class="cyber-font" style="color: #ff006e; font-size: 36px; text-shadow: 0 0 20px #ff006e;">⭐</div>
-          <div class="mono-font" style="color: #999; font-size: 14px;">ACHIEVEMENT</div>
         </div>
       </div>
       
@@ -683,7 +677,7 @@ function renderModuleView(moduleNumber: number): void {
               <div class="p-4 border-t" style="border-color: ${module.color};">
                 <div class="flex items-center justify-between">
                   <div class="text-sm mono-font" style="color: #cccccc;">Video Tutorial</div>
-                  <div class="text-xs mono-font" style="color: #666;">Duration: ~10 min</div>
+                  <div class="text-xs mono-font" style="color: #666;">Duration: ${module.videoDuration}</div>
                 </div>
               </div>
             </div>

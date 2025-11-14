@@ -1,19 +1,17 @@
 import { renderNavbar } from '../../components/navbar'
-import { MODULES, getTotalModules } from '../../data/moduleData'
+import { getModulesInOrder, getTotalModules } from '../../data/moduleData'
 
 export function renderDashboardPage(): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
   
   ///// Mock data /////
   const userData = {
-    name: 'AGENT_ZERO',
+    name: 'Agent',
     role: 'Infiltration Specialist',
     level: 'B1',
     joinDate: 'Dec 2024',
-    completedModules: 0,
     totalModules: getTotalModules(),
-    storyProgress: 0,
-    achievements: 0
+    storyProgress: 0
   }
 
   app.innerHTML = `
@@ -53,18 +51,8 @@ export function renderDashboardPage(): void {
             <!-- Quick Stats -->
             <div class="flex gap-6">
               <div class="text-center">
-                <div class="text-2xl font-bold cyber-font mb-1" style="color: #00f5ff; text-shadow: 0 0 15px #00f5ff;">${userData.completedModules}</div>
-                <div class="text-xs mono-font" style="color: #666;">COMPLETED</div>
-              </div>
-              <div style="width: 1px; background: linear-gradient(180deg, transparent, #00f5ff, transparent);"></div>
-              <div class="text-center">
                 <div class="text-2xl font-bold cyber-font mb-1" style="color: #ffdd00; text-shadow: 0 0 15px #ffdd00;">${userData.storyProgress}%</div>
                 <div class="text-xs mono-font" style="color: #666;">STORY PROGRESS</div>
-              </div>
-              <div style="width: 1px; background: linear-gradient(180deg, transparent, #ffdd00, transparent);"></div>
-              <div class="text-center">
-                <div class="text-2xl font-bold cyber-font mb-1" style="color: #ff006e; text-shadow: 0 0 15px #ff006e;">${userData.achievements}</div>
-                <div class="text-xs mono-font" style="color: #666;">ACHIEVEMENTS</div>
               </div>
             </div>
           </div>
@@ -81,7 +69,7 @@ export function renderDashboardPage(): void {
               </div>
               
               <div class="space-y-4">
-                ${MODULES.map((module, index) => `
+                ${getModulesInOrder().map((module, index) => `
                 <!-- Course ${module.id}: ${module.title} -->
                 <div class="rounded-lg p-6 cyber-corner relative cursor-pointer data-stream" 
                      style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.1')}, rgba(10, 14, 39, 0.9)); border: 2px solid ${module.color}; box-shadow: 0 0 20px ${module.rgba.replace('0.3', '0.2')}; transition: all 0.3s;"
@@ -96,7 +84,7 @@ export function renderDashboardPage(): void {
                     <div class="flex-1">
                       <div class="flex items-center gap-3 mb-2">
                         <h3 class="text-xl font-bold" style="color: #ffffff;">${module.shortTitle || module.title}</h3>
-                        <span class="text-xs mono-font px-2 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">${index === 0 ? 'IN_PROGRESS' : 'AVAILABLE'}</span>
+                        <span class="text-xs mono-font px-2 py-1 rounded" style="background: ${module.rgba.replace('0.3', '0.2')}; color: ${module.color}; border: 1px solid ${module.color};">${module.difficulty.toUpperCase()}</span>
                       </div>
                       <p class="text-sm mono-font mb-3" style="color: #99ccff;">${module.description}</p>
                       <div class="flex items-center gap-3">
@@ -152,13 +140,35 @@ export function renderDashboardPage(): void {
                   </div>
                 </div>
                 
-                <div class="p-3 rounded" style="background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.3);">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs mono-font" style="color: #99ccff;">Average Score</span>
-                    <span class="text-lg font-bold cyber-font" style="color: #00ff88; text-shadow: 0 0 10px #00ff88;">N/A</span>
+                <div class="space-y-3">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xs mono-font" style="color: #99ccff;">Module Progress</span>
+                      <span class="text-xs mono-font" style="color: #00ff88;">0/3</span>
+                    </div>
+                    <div style="height: 6px; background: rgba(0, 255, 136, 0.2); border-radius: 3px; overflow: hidden;">
+                      <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #00ff88, #00f5ff); box-shadow: 0 0 10px #00ff88;"></div>
+                    </div>
                   </div>
-                  <div style="height: 6px; background: rgba(0, 255, 136, 0.2); border-radius: 3px; overflow: hidden;">
-                    <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #00ff88, #00f5ff); box-shadow: 0 0 10px #00ff88;"></div>
+                  
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xs mono-font" style="color: #99ccff;">Story Completion</span>
+                      <span class="text-xs mono-font" style="color: #ffdd00;">0%</span>
+                    </div>
+                    <div style="height: 6px; background: rgba(255, 221, 0, 0.2); border-radius: 3px; overflow: hidden;">
+                      <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #ffdd00, #ff6600); box-shadow: 0 0 10px #ffdd00;"></div>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xs mono-font" style="color: #99cccc;">Quizzes Passed</span>
+                      <span class="text-xs mono-font" style="color: #ff006e;">0/9</span>
+                    </div>
+                    <div style="height: 6px; background: rgba(255, 0, 110, 0.2); border-radius: 3px; overflow: hidden;">
+                      <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #ff006e, #b300ff); box-shadow: 0 0 10px #ff006e;"></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -189,46 +199,6 @@ export function renderDashboardPage(): void {
               
               <div class="mt-4 p-3 rounded text-center" style="background: rgba(255, 221, 0, 0.1); border: 1px dashed #ffdd00;">
                 <div class="text-xs mono-font" style="color: #ffdd00;">🔥 Start learning to build your streak!</div>
-              </div>
-            </div>
-
-            <!-- Learning Statistics -->
-            <div class="rounded-lg p-6 cyber-corner relative" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(10, 14, 39, 0.9)); border: 2px solid #00ff88; box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);">
-              <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #00ff88; border-left: 2px solid #00ff88;"></div>
-              <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #00ff88; border-right: 2px solid #00ff88;"></div>
-              
-              <h3 class="text-lg font-bold cyber-font mb-4" style="color: #00ff88; letter-spacing: 2px;">STATISTICS</h3>
-              
-              <div class="space-y-4">
-                <div>
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-sm mono-font" style="color: #99ccff;">Module Progress</span>
-                    <span class="text-sm mono-font" style="color: #00ff88;">0/3</span>
-                  </div>
-                  <div style="height: 8px; background: rgba(0, 255, 136, 0.2); border-radius: 4px; overflow: hidden;">
-                    <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #00ff88, #00f5ff); box-shadow: 0 0 10px #00ff88;"></div>
-                  </div>
-                </div>
-                
-                <div>
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-sm mono-font" style="color: #99ccff;">Story Completion</span>
-                    <span class="text-sm mono-font" style="color: #ffdd00;">0%</span>
-                  </div>
-                  <div style="height: 8px; background: rgba(255, 221, 0, 0.2); border-radius: 4px; overflow: hidden;">
-                    <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #ffdd00, #ff6600); box-shadow: 0 0 10px #ffdd00;"></div>
-                  </div>
-                </div>
-                
-                <div>
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-sm mono-font" style="color: #99cccc;">Quizzes Passed</span>
-                    <span class="text-sm mono-font" style="color: #ff006e;">0/9</span>
-                  </div>
-                  <div style="height: 8px; background: rgba(255, 0, 110, 0.2); border-radius: 4px; overflow: hidden;">
-                    <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #ff006e, #b300ff); box-shadow: 0 0 10px #ff006e;"></div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

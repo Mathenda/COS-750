@@ -9,6 +9,7 @@ export interface ModuleInfo {
   rgba: string
   icon: string
   videoPlaceholder: string
+  videoDuration: string
   duration: string
   difficulty: string
   objectives: number
@@ -30,6 +31,7 @@ export const MODULES: ModuleInfo[] = [
     rgba: 'rgba(179, 0, 255, 0.3)',
     icon: '💻',
     videoPlaceholder: 'https://drive.google.com/file/d/1Y9MxqD9sPxBhM1rkqtU2poPi9Iwd9ww5/view?usp=drive_link',
+    videoDuration: '~6 min',
     duration: '~35 min',
     difficulty: 'Beginner',
     objectives: 7,
@@ -55,7 +57,8 @@ export const MODULES: ModuleInfo[] = [
     rgba: 'rgba(0, 245, 255, 0.3)',
     icon: '📚',
     videoPlaceholder: 'https://drive.google.com/file/d/1oSFrXtxZ4p_PyBqrFdHLoSohN121_9nY/view?usp=drive_link',
-    duration: '~30 min',
+    videoDuration: '~6 min',
+    duration: '~20 min',
     difficulty: 'Beginner',
     objectives: 6,
     learningObjectives: [
@@ -78,7 +81,8 @@ export const MODULES: ModuleInfo[] = [
     rgba: 'rgba(255, 221, 0, 0.3)',
     icon: '🎯',
     videoPlaceholder: 'Pattern Applications',
-    duration: '~40 min',
+    videoDuration: '~2 min',
+    duration: '~30 min',
     difficulty: 'Advanced',
     objectives: 8,
     learningObjectives: [
