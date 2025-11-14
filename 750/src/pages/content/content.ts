@@ -1,5 +1,8 @@
 import { renderNavbar } from '../../components/navbar'
-import { MODULES, getModuleById, getTotalModules } from '../../data/moduleData'
+import { getModuleById, getModulesInOrder } from '../../data/moduleData'
+import { getModuleTasks } from '../../data/taskData'
+import { renderAllTasks } from '../../components/taskBuilder'
+import { renderQuiz } from '../../components/quizBuilder'
 
 export function renderContentPage(): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
@@ -43,7 +46,7 @@ export function renderContentPage(): void {
 
         <!-- Learning Modules -->
         <div class="space-y-8">
-          ${MODULES.map((module) => `
+          ${getModulesInOrder().map((module) => `
           <!-- Module ${module.id}: ${module.title} -->
           <div class="rounded-lg p-8 cyber-corner relative data-stream" style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.1')}, rgba(10, 14, 39, 0.9)); border: 2px solid ${module.color}; border-left: 6px solid ${module.color}; box-shadow: 0 0 30px ${module.rgba}, inset 0 0 30px ${module.rgba.replace('0.3', '0.05')};">
             <div style="position: absolute; top: -2px; right: -2px; width: 30px; height: 30px; border-top: 3px solid ${module.color}; border-right: 3px solid ${module.color};"></div>
@@ -63,58 +66,12 @@ export function renderContentPage(): void {
             <div class="mb-6">
               <h4 class="text-lg font-semibold mb-3" style="color: ${module.color};">What You'll Learn</h4>
               <ul class="space-y-2 mono-font" style="color: #cccccc;">
-                ${module.id === 1 ? `
+                ${module.learningObjectives.map(objective => `
                 <li class="flex items-start gap-3">
                   <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>What is the Memento pattern and its purpose in software design</span>
+                  <span>${objective}</span>
                 </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>The three key roles: <span style="color: #00ff88;">Originator</span>, <span style="color: #ff006e;">Memento</span>, and <span style="color: #b300ff;">Caretaker</span></span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>When to use the Memento pattern in your applications</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>Benefits and trade-offs of the pattern</span>
-                </li>
-                ` : module.id === 2 ? `
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>Implementing the Originator class with state management</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>Creating immutable Memento objects</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>Building the Caretaker to manage state history</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>Best practices for encapsulation and memory management</span>
-                </li>
-                ` : `
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>Text editor undo/redo functionality</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>Game save/load systems</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>Database transaction management</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>Configuration and settings snapshots</span>
-                </li>
-                `}
+                `).join('')}
               </ul>
             </div>
 
@@ -123,32 +80,10 @@ export function renderContentPage(): void {
                 <summary class="text-white font-semibold cursor-pointer hover:text-cyan-300 mb-3">📖 Content Preview</summary>
                 <div class="mt-3 space-y-4 text-sm" style="color: #99ccff;">
                   <p class="leading-relaxed">
-                    ${module.id === 1 ? `
-                    The <span style="color: #00ff88; font-weight: bold;">Memento pattern</span> is a behavioral design pattern that lets you save and restore 
-                    the previous state of an object without revealing the details of its implementation. 
-                    This pattern is particularly useful when you need to implement undo/redo functionality, 
-                    checkpoints, or transaction rollback mechanisms.
-                    ` : module.id === 2 ? `
-                    Learn how to implement the Memento pattern with proper encapsulation and type safety. 
-                    This module covers the practical aspects of building each component, handling edge cases, 
-                    and optimizing for performance and memory usage.
-                    ` : `
-                    Discover how the Memento pattern is used in production systems across different domains. 
-                    This module features real-world case studies and practical implementation scenarios showing 
-                    how the pattern solves complex state management challenges.
-                    `}
+                    ${module.contentPreview.intro}
                   </p>
                   <p class="leading-relaxed">
-                    ${module.id === 1 ? `
-                    The pattern involves three main components working together to maintain encapsulation 
-                    while providing state management capabilities...
-                    ` : module.id === 2 ? `
-                    You'll work with complete code examples and understand the architectural decisions 
-                    behind effective Memento pattern implementation...
-                    ` : `
-                    Through hands-on examples, you'll see how companies use this pattern to provide 
-                    reliable state management in their applications...
-                    `}
+                    ${module.contentPreview.details}
                   </p>
                 </div>
               </details>
@@ -256,7 +191,7 @@ function initializeContentPage(): void {
   }
 
   ;(window as any).backToModules = () => {
-    renderContentPage()
+    ;(window as any).app.router.navigate('/content')
   }
 
   ;(window as any).toggleHint = (hintId: string) => {
@@ -276,23 +211,37 @@ function initializeContentPage(): void {
     }
   }
 
+  // Generic function to select quiz answer
   ;(window as any).selectAnswer = (questionId: string, answer: string) => {
-    // Remove previous selection
+    // Get the clicked option to determine module color
+    const clickedOption = document.querySelector(`[data-question="${questionId}"][data-answer="${answer}"]`)
+    if (!clickedOption) return
+    
+    const computedStyle = window.getComputedStyle(clickedOption)
+    const borderColor = computedStyle.borderColor
+    
+    // Extract RGB values to create background colors
+    const rgbMatch = borderColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/)
+    const defaultBg = rgbMatch ? `rgba(${rgbMatch[1]}, ${rgbMatch[2]}, ${rgbMatch[3]}, 0.05)` : 'rgba(0, 245, 255, 0.05)'
+    const selectedBg = rgbMatch ? `rgba(${rgbMatch[1]}, ${rgbMatch[2]}, ${rgbMatch[3]}, 0.2)` : 'rgba(0, 245, 255, 0.2)'
+    const shadowColor = rgbMatch ? `rgba(${rgbMatch[1]}, ${rgbMatch[2]}, ${rgbMatch[3]}, 0.4)` : 'rgba(0, 245, 255, 0.4)'
+    
+    // Remove previous selection - reset all options for this question
     const options = document.querySelectorAll(`[data-question="${questionId}"]`)
     options.forEach(opt => {
       opt.classList.remove('selected')
-      ;(opt as HTMLElement).style.background = 'rgba(0, 245, 255, 0.05)'
-      ;(opt as HTMLElement).style.borderColor = '#00f5ff'
+      const optElement = opt as HTMLElement
+      optElement.style.background = defaultBg
+      optElement.style.borderColor = borderColor
+      optElement.style.boxShadow = 'none'
     })
     
-    // Select new answer
-    const selectedOption = document.querySelector(`[data-question="${questionId}"][data-answer="${answer}"]`)
-    if (selectedOption) {
-      selectedOption.classList.add('selected')
-      ;(selectedOption as HTMLElement).style.background = 'rgba(0, 245, 255, 0.2)'
-      ;(selectedOption as HTMLElement).style.borderColor = '#00f5ff'
-      ;(selectedOption as HTMLElement).style.boxShadow = '0 0 15px rgba(0, 245, 255, 0.4)'
-    }
+    // Select the clicked answer
+    clickedOption.classList.add('selected')
+    const selectedElement = clickedOption as HTMLElement
+    selectedElement.style.background = selectedBg
+    selectedElement.style.borderColor = borderColor
+    selectedElement.style.boxShadow = `0 0 15px ${shadowColor}`
     
     // Store answer
     if (!(window as any).quizAnswers) {
@@ -301,19 +250,9 @@ function initializeContentPage(): void {
     ;(window as any).quizAnswers[questionId] = answer
   }
 
-  ;(window as any).submitQuiz = () => {
+  // Generic quiz submission function
+  ;(window as any).submitQuizGeneric = (moduleNumber: number, correctAnswers: Record<string, string>, taskId: string, passMessage: string) => {
     const answers = (window as any).quizAnswers || {}
-    
-    // Correct answers
-    const correctAnswers = {
-      'q1': 'c',
-      'q2': 'b',
-      'q3': 'a',
-      'fill1': 'memento',
-      'fill2': 'caretaker',
-      'code1': 'creatememento',
-      'code2': 'save'
-    }
     
     let score = 0
     let total = Object.keys(correctAnswers).length
@@ -321,7 +260,7 @@ function initializeContentPage(): void {
     // Grade all questions
     Object.keys(correctAnswers).forEach(qId => {
       const userAnswer = answers[qId]?.toLowerCase().trim().replace(/\s+/g, '')
-      const correctAnswer = correctAnswers[qId as keyof typeof correctAnswers].toLowerCase().replace(/\s+/g, '')
+      const correctAnswer = correctAnswers[qId].toLowerCase().replace(/\s+/g, '')
       
       if (userAnswer === correctAnswer) {
         score++
@@ -342,11 +281,12 @@ function initializeContentPage(): void {
     })
     
     const percentage = Math.round((score / total) * 100)
-    const passed = percentage === 100
+    const passed = score === total
     
     // Show results
-    const resultsDiv = document.getElementById('quiz-results')
+    const resultsDiv = document.getElementById(`quiz-results-module${moduleNumber}`)
     if (resultsDiv) {
+      resultsDiv.classList.remove('hidden')
       resultsDiv.style.display = 'block'
       resultsDiv.innerHTML = `
         <div class="p-6 rounded-lg cyber-corner" style="background: ${passed ? 'rgba(0, 255, 136, 0.1)' : 'rgba(255, 0, 110, 0.1)'}; border: 2px solid ${passed ? '#00ff88' : '#ff006e'};">
@@ -357,7 +297,7 @@ function initializeContentPage(): void {
             Score: <span style="color: ${passed ? '#00ff88' : '#ff006e'}; font-weight: bold;">${score}/${total}</span> (${percentage}%)
           </div>
           <p class="text-sm mono-font" style="color: #999;">
-            ${passed ? 'Perfect score! You have mastered the Memento pattern fundamentals.' : 'Review the material and try again. You need 100% to pass.'}
+            ${passed ? passMessage : 'Review the material and try again. You need 100% to pass.'}
           </p>
         </div>
       `
@@ -365,17 +305,50 @@ function initializeContentPage(): void {
       // Auto-complete the quiz task if passed
       if (passed) {
         setTimeout(() => {
-          ;(window as any).completeTask('task-1-7')
+          ;(window as any).completeTask(taskId)
         }, 500)
       }
       
       // Expand the task content to show results
-      const taskContent = document.getElementById('task-content-task-1-7')
+      const taskContent = document.getElementById(`task-content-${taskId}`)
       if (taskContent) {
         taskContent.style.maxHeight = '5000px'
       }
     }
   }
+
+  // Dynamically create quiz submission functions for all modules
+  function setupQuizSubmitFunctions() {
+    const moduleTaskData1 = getModuleTasks(1)
+    const moduleTaskData2 = getModuleTasks(2)
+    
+    if (moduleTaskData1) {
+      const correctAnswers1: Record<string, string> = {}
+      moduleTaskData1.quiz.questions.forEach(q => {
+        correctAnswers1[q.id] = q.correctAnswer
+      })
+      
+      ;(window as any).submitQuiz = () => {
+        ;(window as any).submitQuizGeneric(1, correctAnswers1, moduleTaskData1.quiz.taskId, moduleTaskData1.quiz.passMessage)
+      }
+      
+      ;(window as any).submitQuizModule1 = (window as any).submitQuiz
+    }
+    
+    if (moduleTaskData2) {
+      const correctAnswers2: Record<string, string> = {}
+      moduleTaskData2.quiz.questions.forEach(q => {
+        correctAnswers2[q.id] = q.correctAnswer
+      })
+      
+      ;(window as any).submitQuizModule2 = () => {
+        ;(window as any).submitQuizGeneric(2, correctAnswers2, moduleTaskData2.quiz.taskId, moduleTaskData2.quiz.passMessage)
+      }
+    }
+  }
+  
+  // Call setup function
+  setupQuizSubmitFunctions()
 
   ;(window as any).checkFillBlank = (inputId: string) => {
     const input = document.getElementById(inputId) as HTMLInputElement
@@ -576,6 +549,95 @@ function showModuleCompletionAnimation(): void {
   document.body.appendChild(overlay)
 }
 
+function renderVideoComponent(module: { videoPlaceholder: string; color: string; rgba: string }): string {
+  const getRgbValues = (color: string): string => {
+    if (color === '#00f5ff') return '0, 245, 255';
+    if (color === '#b300ff') return '179, 0, 255';
+    if (color === '#ffdd00') return '255, 221, 0';
+    return '0, 245, 255';
+  };
+
+  if (module.videoPlaceholder.startsWith('http')) {
+    return `
+      <div class="aspect-video bg-gray-900 relative">
+        <iframe 
+          src="${module.videoPlaceholder.replace('/view?usp=drive_link', '/preview')}"
+          width="100%" 
+          height="100%" 
+          frameborder="0"
+          allow="autoplay; encrypted-media"
+          allowfullscreen
+          style="display: block;"
+        ></iframe>
+        <!-- Scanline Overlay - Static Lines -->
+        <div style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          background: repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.15) 0px,
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 2px
+          );
+          z-index: 10;
+        "></div>
+        <!-- Moving Scanline -->
+        <div style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 5px;
+          pointer-events: none;
+          background: linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgba(255, 255, 255, 0.6) 50%,
+            transparent 100%
+          );
+          box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+          z-index: 11;
+          animation: scanline 3s linear infinite;
+          will-change: transform;
+        "></div>
+        <!-- CRT Flicker -->
+        <div style="
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          background: linear-gradient(
+            to bottom,
+            rgba(${getRgbValues(module.color)}, 0.03) 0%,
+            transparent 50%,
+            rgba(${getRgbValues(module.color)}, 0.03) 100%
+          );
+          z-index: 9;
+          animation: flicker 0.15s infinite;
+        "></div>
+      </div>
+    `;
+  } else {
+    return `
+      <div class="aspect-video bg-gray-900 flex items-center justify-center relative" style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(10, 14, 39, 0.9));">
+        <div class="text-center">
+          <div style="font-size: 64px; margin-bottom: 16px; opacity: 0.3;">▶</div>
+          <div class="text-xl font-bold cyber-font mb-2" style="color: ${module.color}; text-shadow: 0 0 10px ${module.color};">VIDEO_PLACEHOLDER</div>
+          <div class="text-sm mono-font" style="color: #666;">${module.videoPlaceholder}</div>
+          <div class="text-xs mono-font mt-4" style="color: #666;">// YouTube or Google Drive video will be embedded here</div>
+        </div>
+      </div>
+    `;
+  }
+}
+
 function renderModuleView(moduleNumber: number): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
   
@@ -617,81 +679,7 @@ function renderModuleView(moduleNumber: number): void {
 
             <!-- Video Component -->
             <div class="rounded-lg overflow-hidden" style="background: rgba(10, 14, 39, 0.9); border: 2px solid ${module.color}; box-shadow: 0 0 20px ${module.rgba};">
-              ${module.videoPlaceholder.startsWith('http') ? `
-              <div class="aspect-video bg-gray-900 relative">
-                <iframe 
-                  src="${module.videoPlaceholder.replace('/view?usp=drive_link', '/preview')}"
-                  width="100%" 
-                  height="100%" 
-                  frameborder="0"
-                  allow="autoplay; encrypted-media"
-                  allowfullscreen
-                  style="display: block;"
-                ></iframe>
-                <!-- Scanline Overlay - Static Lines -->
-                <div style="
-                  position: absolute;
-                  top: 0;
-                  left: 0;
-                  width: 100%;
-                  height: 100%;
-                  pointer-events: none;
-                  background: repeating-linear-gradient(
-                    0deg,
-                    rgba(0, 0, 0, 0.15) 0px,
-                    rgba(0, 0, 0, 0.15) 1px,
-                    transparent 1px,
-                    transparent 2px
-                  );
-                  z-index: 10;
-                "></div>
-                <!-- Moving Scanline -->
-                <div style="
-                  position: absolute;
-                  top: 0;
-                  left: 0;
-                  width: 100%;
-                  height: 5px;
-                  pointer-events: none;
-                  background: linear-gradient(
-                    to bottom,
-                    transparent 0%,
-                    rgba(255, 255, 255, 0.6) 50%,
-                    transparent 100%
-                  );
-                  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
-                  z-index: 11;
-                  animation: scanline 3s linear infinite;
-                  will-change: transform;
-                "></div>
-                <!-- CRT Flicker -->
-                <div style="
-                  position: absolute;
-                  top: 0;
-                  left: 0;
-                  width: 100%;
-                  height: 100%;
-                  pointer-events: none;
-                  background: linear-gradient(
-                    to bottom,
-                    rgba(${module.color === '#00f5ff' ? '0, 245, 255' : module.color === '#b300ff' ? '179, 0, 255' : '255, 221, 0'}, 0.03) 0%,
-                    transparent 50%,
-                    rgba(${module.color === '#00f5ff' ? '0, 245, 255' : module.color === '#b300ff' ? '179, 0, 255' : '255, 221, 0'}, 0.03) 100%
-                  );
-                  z-index: 9;
-                  animation: flicker 0.15s infinite;
-                "></div>
-              </div>
-              ` : `
-              <div class="aspect-video bg-gray-900 flex items-center justify-center relative" style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(10, 14, 39, 0.9));">
-                <div class="text-center">
-                  <div style="font-size: 64px; margin-bottom: 16px; opacity: 0.3;">▶</div>
-                  <div class="text-xl font-bold cyber-font mb-2" style="color: ${module.color}; text-shadow: 0 0 10px ${module.color};">VIDEO_PLACEHOLDER</div>
-                  <div class="text-sm mono-font" style="color: #666;">${module.videoPlaceholder}</div>
-                  <div class="text-xs mono-font mt-4" style="color: #666;">// YouTube or Google Drive video will be embedded here</div>
-                </div>
-              </div>
-              `}
+              ${renderVideoComponent(module)}
               <div class="p-4 border-t" style="border-color: ${module.color};">
                 <div class="flex items-center justify-between">
                   <div class="text-sm mono-font" style="color: #cccccc;">Video Tutorial</div>
@@ -777,539 +765,35 @@ function renderModuleView(moduleNumber: number): void {
 }
 
 function renderTasks(moduleNumber: number, accentColor: string): string {
-  const tasks = {
-    1: [
-      {
-        id: 'task-1-1',
-        title: 'Understanding the Problem',
-        description: 'Learn why we need the Memento pattern and what problems it solves.',
-        content: `
-          <p class="text-sm mono-font mb-4" style="color: #cccccc; line-height: 1.8;">
-            The Memento pattern addresses a common problem in software development: how to save and restore 
-            the state of an object without violating encapsulation. This is crucial for features like:
-          </p>
-          <ul class="list-disc list-inside space-y-2 text-sm mono-font ml-4" style="color: #99ccff;">
-            <li>Undo/Redo functionality in editors</li>
-            <li>Save/Load game states</li>
-            <li>Transaction rollback in databases</li>
-            <li>Form state management in web apps</li>
-          </ul>
-          <div class="mt-4 p-4 rounded" style="background: rgba(0, 255, 136, 0.1); border-left: 4px solid #00ff88;">
-            <p class="text-sm mono-font" style="color: #00ff88;">
-              <strong>Key Insight:</strong> The pattern lets you capture and externalize an object's internal 
-              state so that the object can be restored to this state later, all without breaking encapsulation.
-            </p>
-          </div>
-        `
-      },
-      {
-        id: 'task-1-2',
-        title: 'The Three Roles',
-        description: 'Understand the Originator, Memento, and Caretaker components.',
-        content: `
-          <div class="space-y-4">
-            <div class="p-4 rounded" style="background: rgba(0, 245, 255, 0.1); border: 2px solid #00f5ff;">
-              <h4 class="font-bold text-sm mb-2" style="color: #00f5ff;">1. ORIGINATOR</h4>
-              <p class="text-sm mono-font mb-2" style="color: #cccccc;">
-                The object whose state needs to be saved. It creates mementos containing snapshots 
-                of its current state and can restore itself from those mementos.
-              </p>
-              <div class="mt-2 p-2 rounded" style="background: rgba(0, 0, 0, 0.3);">
-                <p class="text-xs mono-font" style="color: #99ccff;">Example methods:</p>
-                <code class="text-xs mono-font" style="color: #00ff88;">createMemento(), restoreFromMemento()</code>
-              </div>
-            </div>
-            
-            <div class="p-4 rounded" style="background: rgba(255, 0, 110, 0.1); border: 2px solid #ff006e;">
-              <h4 class="font-bold text-sm mb-2" style="color: #ff006e;">2. MEMENTO</h4>
-              <p class="text-sm mono-font" style="color: #cccccc;">
-                A value object that acts as a snapshot of the Originator's state. It's designed to be 
-                opaque to other objects - only the Originator can read/write its contents.
-              </p>
-            </div>
-            
-            <div class="p-4 rounded" style="background: rgba(179, 0, 255, 0.1); border: 2px solid #b300ff;">
-              <h4 class="font-bold text-sm mb-2" style="color: #b300ff;">3. CARETAKER</h4>
-              <p class="text-sm mono-font mb-2" style="color: #cccccc;">
-                Responsible for the memento's safekeeping. It never examines or operates on the 
-                memento's contents - it just stores and retrieves them.
-              </p>
-              <div class="mt-2 p-2 rounded" style="background: rgba(0, 0, 0, 0.3);">
-                <p class="text-xs mono-font" style="color: #99ccff;">Example methods:</p>
-                <code class="text-xs mono-font" style="color: #00ff88;">save(), undo(), redo()</code>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'task-1-3',
-        title: 'Encapsulation Principle',
-        description: 'Why encapsulation is critical in the Memento pattern.',
-        content: `
-          <p class="text-sm mono-font mb-4" style="color: #cccccc; line-height: 1.8;">
-            The Memento pattern maintains encapsulation boundaries by ensuring that only the Originator 
-            can access the internal state stored in the Memento. This is typically achieved through:
-          </p>
-          <div class="space-y-3">
-            <div class="p-3 rounded" style="background: rgba(10, 14, 39, 0.8); border-left: 3px solid #00ff88;">
-              <div class="text-sm font-bold mb-1" style="color: #00ff88;">Private Members</div>
-              <p class="text-xs mono-font" style="color: #cccccc;">
-                The Memento's state is private and only accessible to the Originator
-              </p>
-            </div>
-            <div class="p-3 rounded" style="background: rgba(10, 14, 39, 0.8); border-left: 3px solid #00ff88;">
-              <div class="text-sm font-bold mb-1" style="color: #00ff88;">Narrow Interface</div>
-              <p class="text-xs mono-font" style="color: #cccccc;">
-                The Caretaker sees only a narrow interface with no state-mutating operations
-              </p>
-            </div>
-            <div class="p-3 rounded" style="background: rgba(10, 14, 39, 0.8); border-left: 3px solid #00ff88;">
-              <div class="text-sm font-bold mb-1" style="color: #00ff88;">Wide Interface</div>
-              <p class="text-xs mono-font" style="color: #cccccc;">
-                The Originator has access to a wide interface that allows full state restoration
-              </p>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'task-1-4',
-        title: 'When to Use This Pattern',
-        description: 'Identify scenarios where the Memento pattern is appropriate.',
-        content: `
-          <p class="text-sm mono-font mb-4" style="color: #cccccc; line-height: 1.8;">
-            Consider using the Memento pattern when:
-          </p>
-          <div class="space-y-3 text-sm mono-font" style="color: #99ccff;">
-            <div class="flex items-start gap-3">
-              <span style="color: #00ff88;">✓</span>
-              <span>You need to save snapshots of an object's state for later restoration</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span style="color: #00ff88;">✓</span>
-              <span>Direct access to state would expose implementation details and break encapsulation</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span style="color: #00ff88;">✓</span>
-              <span>You're implementing undo/redo functionality</span>
-            </div>
-            <div class="flex items-start gap-3">
-              <span style="color: #00ff88;">✓</span>
-              <span>You need to maintain history of state changes</span>
-            </div>
-          </div>
-          <div class="mt-4 p-4 rounded" style="background: rgba(255, 0, 110, 0.1); border-left: 4px solid #ff006e;">
-            <p class="text-sm mono-font" style="color: #ff006e;">
-              <strong>Warning:</strong> Be cautious with large objects or frequent snapshots - 
-              mementos can consume significant memory.
-            </p>
-          </div>
-        `
-      },
-      {
-        id: 'task-1-5',
-        title: 'Benefits of the Pattern',
-        description: 'Understand the advantages of using the Memento pattern.',
-        content: `
-          <div class="space-y-3">
-            <div class="p-4 rounded" style="background: rgba(0, 255, 136, 0.1); border: 2px solid #00ff88;">
-              <h4 class="font-bold text-sm mb-2 flex items-center gap-2" style="color: #00ff88;">
-                <span>🔒</span> Preserves Encapsulation
-              </h4>
-              <p class="text-sm mono-font" style="color: #cccccc;">
-                Unlike other approaches, Memento doesn't violate encapsulation by exposing internal state
-              </p>
-            </div>
-            
-            <div class="p-4 rounded" style="background: rgba(0, 255, 136, 0.1); border: 2px solid #00ff88;">
-              <h4 class="font-bold text-sm mb-2 flex items-center gap-2" style="color: #00ff88;">
-                <span>🧩</span> Simplifies Originator
-              </h4>
-              <p class="text-sm mono-font" style="color: #cccccc;">
-                The Originator doesn't need to manage history - that responsibility is delegated to the Caretaker
-              </p>
-            </div>
-            
-            <div class="p-4 rounded" style="background: rgba(0, 255, 136, 0.1); border: 2px solid #00ff88;">
-              <h4 class="font-bold text-sm mb-2 flex items-center gap-2" style="color: #00ff88;">
-                <span>📦</span> Easy Serialization
-              </h4>
-              <p class="text-sm mono-font" style="color: #cccccc;">
-                Mementos can be easily serialized for persistent storage or network transmission
-              </p>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'task-1-6',
-        title: 'Trade-offs and Considerations',
-        description: 'Learn about potential drawbacks and when to be cautious.',
-        content: `
-          <p class="text-sm mono-font mb-4" style="color: #cccccc; line-height: 1.8;">
-            While powerful, the Memento pattern comes with trade-offs to consider:
-          </p>
-          <div class="space-y-3">
-            <div class="p-3 rounded" style="background: rgba(255, 221, 0, 0.1); border-left: 3px solid #ffdd00;">
-              <div class="text-sm font-bold mb-1" style="color: #ffdd00;">⚠ Memory Overhead</div>
-              <p class="text-xs mono-font" style="color: #cccccc;">
-                Storing many mementos or large states can consume significant memory. Consider implementing 
-                limits on history size or using compression.
-              </p>
-            </div>
-            <div class="p-3 rounded" style="background: rgba(255, 221, 0, 0.1); border-left: 3px solid #ffdd00;">
-              <div class="text-sm font-bold mb-1" style="color: #ffdd00;">⚠ Creation Cost</div>
-              <p class="text-xs mono-font" style="color: #cccccc;">
-                Creating mementos frequently can impact performance if the Originator has expensive copy operations.
-              </p>
-            </div>
-            <div class="p-3 rounded" style="background: rgba(255, 221, 0, 0.1); border-left: 3px solid #ffdd00;">
-              <div class="text-sm font-bold mb-1" style="color: #ffdd00;">⚠ Lifecycle Management</div>
-              <p class="text-xs mono-font" style="color: #cccccc;">
-                The Caretaker must carefully manage memento lifecycle to prevent memory leaks.
-              </p>
-            </div>
-          </div>
-          <div class="mt-4 p-4 rounded" style="background: rgba(0, 245, 255, 0.1); border-left: 4px solid #00f5ff;">
-            <p class="text-sm mono-font" style="color: #00f5ff;">
-              <strong>Best Practice:</strong> Implement incremental snapshots or command patterns 
-              for scenarios requiring frequent state saves.
-            </p>
-          </div>
-        `
-      },
-      {
-        id: 'task-1-7',
-        title: 'Module Quiz',
-        description: 'Test your knowledge with multiple choice, fill-in-the-blank, and code completion questions.',
-        content: `
-          <div class="space-y-6">
-            <!-- Multiple Choice Questions -->
-            <div>
-              <h4 class="text-lg font-bold cyber-font mb-4" style="color: #00f5ff; letter-spacing: 2px;">MULTIPLE_CHOICE</h4>
-              
-              <!-- Question 1 -->
-              <div id="question-q1" class="mb-6 p-4 rounded" style="background: rgba(10, 14, 39, 0.6); border-left: 4px solid #00f5ff;">
-                <p class="text-sm font-semibold mb-3" style="color: #cccccc;">
-                  <span style="color: #00f5ff;">Q1.</span> What is the primary purpose of the Memento pattern?
-                </p>
-                <div class="space-y-2">
-                  <div 
-                    data-question="q1" 
-                    data-answer="a"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q1', 'a')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">A) To share data between multiple objects efficiently</span>
-                  </div>
-                  <div 
-                    data-question="q1" 
-                    data-answer="b"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q1', 'b')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">B) To reduce coupling between objects</span>
-                  </div>
-                  <div 
-                    data-question="q1" 
-                    data-answer="c"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q1', 'c')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">C) To save and restore object state without breaking encapsulation</span>
-                  </div>
-                  <div 
-                    data-question="q1" 
-                    data-answer="d"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q1', 'd')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">D) To improve performance through caching</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Question 2 -->
-              <div id="question-q2" class="mb-6 p-4 rounded" style="background: rgba(10, 14, 39, 0.6); border-left: 4px solid #00f5ff;">
-                <p class="text-sm font-semibold mb-3" style="color: #cccccc;">
-                  <span style="color: #00f5ff;">Q2.</span> Which component is responsible for managing the history of mementos?
-                </p>
-                <div class="space-y-2">
-                  <div 
-                    data-question="q2" 
-                    data-answer="a"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q2', 'a')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">A) Originator</span>
-                  </div>
-                  <div 
-                    data-question="q2" 
-                    data-answer="b"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q2', 'b')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">B) Caretaker</span>
-                  </div>
-                  <div 
-                    data-question="q2" 
-                    data-answer="c"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q2', 'c')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">C) Memento</span>
-                  </div>
-                  <div 
-                    data-question="q2" 
-                    data-answer="d"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q2', 'd')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">D) Client</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Question 3 -->
-              <div id="question-q3" class="mb-6 p-4 rounded" style="background: rgba(10, 14, 39, 0.6); border-left: 4px solid #00f5ff;">
-                <p class="text-sm font-semibold mb-3" style="color: #cccccc;">
-                  <span style="color: #00f5ff;">Q3.</span> What is a key concern when implementing the Memento pattern?
-                </p>
-                <div class="space-y-2">
-                  <div 
-                    data-question="q3" 
-                    data-answer="a"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q3', 'a')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">A) Memory overhead from storing snapshots</span>
-                  </div>
-                  <div 
-                    data-question="q3" 
-                    data-answer="b"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q3', 'b')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">B) Difficulty in implementing polymorphism</span>
-                  </div>
-                  <div 
-                    data-question="q3" 
-                    data-answer="c"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q3', 'c')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">C) Thread safety issues</span>
-                  </div>
-                  <div 
-                    data-question="q3" 
-                    data-answer="d"
-                    class="p-3 rounded cursor-pointer border-2 transition-all hover:bg-opacity-20"
-                    style="background: rgba(0, 245, 255, 0.05); border-color: #00f5ff;"
-                    onclick="selectAnswer('q3', 'd')"
-                  >
-                    <span class="text-sm mono-font" style="color: #cccccc;">D) Network latency</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Fill in the Blank -->
-            <div>
-              <h4 class="text-lg font-bold cyber-font mb-4" style="color: #ff006e; letter-spacing: 2px;">FILL_IN_THE_BLANK</h4>
-              
-              <div id="question-fill1" class="mb-4 p-4 rounded" style="background: rgba(10, 14, 39, 0.6); border-left: 4px solid #ff006e;">
-                <p class="text-sm mono-font mb-3" style="color: #cccccc; line-height: 1.8;">
-                  The <input 
-                    id="fill1" 
-                    type="text" 
-                    placeholder="___________"
-                    class="inline-block px-3 py-1 rounded mono-font text-sm"
-                    style="background: rgba(255, 0, 110, 0.1); border: 2px solid #ff006e; color: #ffffff; width: 150px;"
-                    oninput="checkFillBlank('fill1')"
-                  /> object stores the internal state of the Originator and is designed to be opaque to other objects.
-                </p>
-              </div>
-
-              <div id="question-fill2" class="mb-4 p-4 rounded" style="background: rgba(10, 14, 39, 0.6); border-left: 4px solid #ff006e;">
-                <p class="text-sm mono-font mb-3" style="color: #cccccc; line-height: 1.8;">
-                  The <input 
-                    id="fill2" 
-                    type="text" 
-                    placeholder="___________"
-                    class="inline-block px-3 py-1 rounded mono-font text-sm"
-                    style="background: rgba(255, 0, 110, 0.1); border: 2px solid #ff006e; color: #ffffff; width: 150px;"
-                    oninput="checkFillBlank('fill2')"
-                  /> is responsible for the memento's safekeeping but never examines its contents.
-                </p>
-              </div>
-            </div>
-
-            <!-- Code Completion -->
-            <div>
-              <h4 class="text-lg font-bold cyber-font mb-4" style="color: #b300ff; letter-spacing: 2px;">CODE_COMPLETION</h4>
-              
-              <div id="question-code1" class="mb-4 p-4 rounded" style="background: rgba(10, 14, 39, 0.6); border-left: 4px solid #b300ff;">
-                <p class="text-sm font-semibold mb-2" style="color: #cccccc;">Complete the Originator class method:</p>
-                <div class="mb-3">
-                  <button 
-                    class="text-xs mono-font flex items-center gap-2 hover:opacity-80 transition-opacity"
-                    style="color: #999; background: none; border: none; cursor: pointer; padding: 0;"
-                    onclick="toggleHint('hint-code1')"
-                  >
-                    <span id="toggle-hint-code1" style="color: #b300ff;">▸</span>
-                    <span>💡 Show Hint</span>
-                  </button>
-                  <p id="hint-code1" class="text-xs mono-font mt-2" style="color: #999; display: none;">
-                    This method creates and returns a new memento object
-                  </p>
-                </div>
-                <pre class="text-xs mono-font p-3 rounded" style="background: rgba(0, 0, 0, 0.4); color: #99ccff; overflow-x: auto;"><code>class StoryEngine {
-private:
-  GameState state;
-
-public:
-  StoryCheckpoint* <input 
-    id="code1" 
-    type="text" 
-    placeholder="methodName"
-    class="inline-block px-2 py-1 rounded mono-font text-xs"
-    style="background: rgba(179, 0, 255, 0.2); border: 2px solid #b300ff; color: #ffffff; width: 180px;"
-    oninput="checkCode('code1')"
-  />() {
-    return new StoryCheckpoint(state);
-  }
-};</code></pre>
-              </div>
-
-              <div id="question-code2" class="mb-4 p-4 rounded" style="background: rgba(10, 14, 39, 0.6); border-left: 4px solid #b300ff;">
-                <p class="text-sm font-semibold mb-2" style="color: #cccccc;">Complete the Caretaker class method:</p>
-                <div class="mb-3">
-                  <button 
-                    class="text-xs mono-font flex items-center gap-2 hover:opacity-80 transition-opacity"
-                    style="color: #999; background: none; border: none; cursor: pointer; padding: 0;"
-                    onclick="toggleHint('hint-code2')"
-                  >
-                    <span id="toggle-hint-code2" style="color: #b300ff;">▸</span>
-                    <span>💡 Show Hint</span>
-                  </button>
-                  <p id="hint-code2" class="text-xs mono-font mt-2" style="color: #999; display: none;">
-                    This method stores a checkpoint in the history
-                  </p>
-                </div>
-                <pre class="text-xs mono-font p-3 rounded" style="background: rgba(0, 0, 0, 0.4); color: #99ccff; overflow-x: auto;"><code>class HistoryList {
-private:
-  std::vector&lt;StoryCheckpoint*&gt; mementos;
-
-public:
-  void <input 
-    id="code2" 
-    type="text" 
-    placeholder="methodName"
-    class="inline-block px-2 py-1 rounded mono-font text-xs"
-    style="background: rgba(179, 0, 255, 0.2); border: 2px solid #b300ff; color: #ffffff; width: 180px;"
-    oninput="checkCode('code2')"
-  />(StoryCheckpoint* checkpoint) {
-    mementos.push_back(checkpoint);
-  }
-};</code></pre>
-              </div>
-            </div>
-
-            <!-- Submit Button -->
-            <div class="flex justify-center">
-              <button
-                class="holo-button cyber-font transition-all"
-                style="background: linear-gradient(135deg, rgba(255, 221, 0, 0.2), rgba(255, 221, 0, 0.1)); color: #ffdd00; border: 2px solid #ffdd00; padding: 14px 48px; font-size: 16px; letter-spacing: 2px; box-shadow: 0 0 20px rgba(255, 221, 0, 0.4);"
-                onmouseover="this.style.boxShadow='0 0 40px rgba(255, 221, 0, 0.7)'; this.style.transform='translateY(-2px)'"
-                onmouseout="this.style.boxShadow='0 0 20px rgba(255, 221, 0, 0.4)'; this.style.transform='translateY(0)'"
-                onclick="submitQuiz()"
-              >
-                SUBMIT_QUIZ &gt;&gt;
-              </button>
-            </div>
-
-            <!-- Results Display -->
-            <div id="quiz-results" style="display: none;" class="mb-6"></div>
-          </div>
-        `
-      }
-    ]
+  // Get task data for this module
+  const moduleTaskData = getModuleTasks(moduleNumber)
+  
+  if (!moduleTaskData) {
+    console.error(`No task data found for module ${moduleNumber}`)
+    return '<p class="text-sm mono-font" style="color: #ff006e;">No tasks available for this module.</p>'
   }
   
-  const moduleTasks = tasks[moduleNumber as keyof typeof tasks] || []
+  // Get module color info from MODULES
+  const module = getModuleById(moduleNumber)
+  const rgba = module?.rgba || 'rgba(0, 245, 255, 0.3)'
   
-  return moduleTasks.map((task, index) => `
-    <div 
-      id="task-${task.id}"
-      class="rounded-lg overflow-hidden cyber-corner" 
-      style="background: rgba(10, 14, 39, 0.9); border: 2px solid ${accentColor}; box-shadow: 0 0 15px ${accentColor.replace(')', ', 0.2)')};"
-      data-completed="false"
-    >
-      <!-- Task Header -->
-      <div 
-        id="task-header-${task.id}"
-        class="p-5 cursor-pointer hover:bg-opacity-20 transition-all"
-        style="background: rgba(0, 245, 255, 0.05); border-left: 4px solid #00f5ff;"
-        onclick="toggleTask('${task.id}')"
-      >
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-4 flex-1">
-            <div class="flex-1">
-              <div class="flex items-center gap-3 mb-1">
-                <span class="task-arrow text-lg" style="color: ${accentColor};">▸</span>
-                <h3 class="text-lg font-bold cyber-font" style="color: #ffffff; letter-spacing: 1px;">TASK ${index + 1}</h3>
-              </div>
-              <div class="text-base font-semibold" style="color: ${accentColor};">${task.title}</div>
-              <p class="text-sm mono-font mt-1" style="color: #999;">${task.description}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Task Content (Collapsible) -->
-      <div 
-        id="task-content-${task.id}"
-        class="overflow-hidden transition-all duration-300"
-        style="max-height: 0; opacity: 0;"
-      >
-        <div class="p-6 border-t pb-8" style="border-color: ${accentColor};">
-          ${task.content}
-          
-          <!-- Complete Button (hidden for quiz task - it auto-completes on passing) -->
-          ${task.id !== 'task-1-7' ? `
-          <div class="mt-6 flex justify-end">
-            <button
-              id="complete-btn-${task.id}"
-              class="holo-button cyber-font transition-all"
-              style="background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(0, 245, 255, 0.1)); color: #00f5ff; border: 2px solid #00f5ff; padding: 12px 32px; font-size: 14px; letter-spacing: 2px; box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);"
-              onmouseover="this.style.boxShadow='0 0 40px rgba(0, 245, 255, 0.7)'; this.style.transform='translateY(-2px)'"
-              onmouseout="this.style.boxShadow='0 0 20px rgba(0, 245, 255, 0.4)'; this.style.transform='translateY(0)'"
-              onclick="event.stopPropagation(); completeTask('${task.id}')"
-            >
-              MARK_COMPLETE
-            </button>
-          </div>
-          ` : `
-          <!-- Placeholder for quiz task completion tracking -->
-          <button
-            id="complete-btn-${task.id}"
-            style="display: none;"
-          ></button>
-          `}
-        </div>
-      </div>
-    </div>
-  `).join('')
+  // Combine regular tasks with the quiz task
+  const allTasks = [
+    ...moduleTaskData.tasks,
+    {
+      id: moduleTaskData.quiz.taskId,
+      title: moduleTaskData.quiz.title,
+      description: moduleTaskData.quiz.description,
+      content: renderQuiz(
+        moduleTaskData.quiz.questions,
+        moduleNumber,
+        accentColor,
+        rgba,
+        `submitQuizModule${moduleNumber}`
+      )
+    }
+  ]
+  
+  // Render all tasks using the reusable task builder
+  return renderAllTasks(allTasks, moduleTaskData.quiz.taskId, accentColor, rgba)
 }

@@ -4,9 +4,9 @@ import { MODULES, getTotalModules } from '../../data/moduleData'
 export function renderDashboardPage(): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
   
-  // Mock data - in a real app, this would come from a user profile/database
+  ///// Mock data /////
   const userData = {
-    name: 'Agent Stella Walton',
+    name: 'AGENT_ZERO',
     role: 'Infiltration Specialist',
     level: 'B1',
     joinDate: 'Dec 2024',
