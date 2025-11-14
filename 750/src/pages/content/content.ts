@@ -537,6 +537,39 @@ function showModuleCompletionAnimation(): void {
         92% { text-shadow: 2px 0 30px #00ff88, -2px 0 30px #ff006e; }
         94% { text-shadow: -2px 0 30px #00ff88, 2px 0 30px #00f5ff; }
       }
+      
+      @keyframes scanline {
+        0% { 
+          transform: translateY(0);
+        }
+        100% { 
+          transform: translateY(calc(100vh));
+        }
+      }
+      
+      @keyframes flicker {
+        0% { opacity: 0.27861; }
+        5% { opacity: 0.34769; }
+        10% { opacity: 0.23604; }
+        15% { opacity: 0.90626; }
+        20% { opacity: 0.18128; }
+        25% { opacity: 0.83891; }
+        30% { opacity: 0.65583; }
+        35% { opacity: 0.67807; }
+        40% { opacity: 0.26559; }
+        45% { opacity: 0.84693; }
+        50% { opacity: 0.96019; }
+        55% { opacity: 0.08594; }
+        60% { opacity: 0.20313; }
+        65% { opacity: 0.71988; }
+        70% { opacity: 0.53455; }
+        75% { opacity: 0.37288; }
+        80% { opacity: 0.71428; }
+        85% { opacity: 0.70419; }
+        90% { opacity: 0.7003; }
+        95% { opacity: 0.36108; }
+        100% { opacity: 0.24387; }
+      }
     </style>
   `
   
@@ -585,7 +618,7 @@ function renderModuleView(moduleNumber: number): void {
             <!-- Video Component -->
             <div class="rounded-lg overflow-hidden" style="background: rgba(10, 14, 39, 0.9); border: 2px solid ${module.color}; box-shadow: 0 0 20px ${module.rgba};">
               ${module.videoPlaceholder.startsWith('http') ? `
-              <div class="aspect-video bg-gray-900">
+              <div class="aspect-video bg-gray-900 relative">
                 <iframe 
                   src="${module.videoPlaceholder.replace('/view?usp=drive_link', '/preview')}"
                   width="100%" 
@@ -595,6 +628,59 @@ function renderModuleView(moduleNumber: number): void {
                   allowfullscreen
                   style="display: block;"
                 ></iframe>
+                <!-- Scanline Overlay - Static Lines -->
+                <div style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  width: 100%;
+                  height: 100%;
+                  pointer-events: none;
+                  background: repeating-linear-gradient(
+                    0deg,
+                    rgba(0, 0, 0, 0.15) 0px,
+                    rgba(0, 0, 0, 0.15) 1px,
+                    transparent 1px,
+                    transparent 2px
+                  );
+                  z-index: 10;
+                "></div>
+                <!-- Moving Scanline -->
+                <div style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  width: 100%;
+                  height: 5px;
+                  pointer-events: none;
+                  background: linear-gradient(
+                    to bottom,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.6) 50%,
+                    transparent 100%
+                  );
+                  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+                  z-index: 11;
+                  animation: scanline 3s linear infinite;
+                  will-change: transform;
+                "></div>
+                <!-- CRT Flicker -->
+                <div style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  width: 100%;
+                  height: 100%;
+                  pointer-events: none;
+                  background: linear-gradient(
+                    to bottom,
+                    rgba(${module.color === '#00f5ff' ? '0, 245, 255' : module.color === '#b300ff' ? '179, 0, 255' : '255, 221, 0'}, 0.03) 0%,
+                    transparent 50%,
+                    rgba(${module.color === '#00f5ff' ? '0, 245, 255' : module.color === '#b300ff' ? '179, 0, 255' : '255, 221, 0'}, 0.03) 100%
+                  );
+                  z-index: 9;
+                  animation: flicker 0.15s infinite;
+                "></div>
               </div>
               ` : `
               <div class="aspect-video bg-gray-900 flex items-center justify-center relative" style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(10, 14, 39, 0.9));">
