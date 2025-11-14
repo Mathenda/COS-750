@@ -1,4 +1,5 @@
 import { renderNavbar } from '../../components/navbar'
+import { MODULES, getTotalModules } from '../../data/moduleData'
 
 export function renderDashboardPage(): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
@@ -10,7 +11,7 @@ export function renderDashboardPage(): void {
     level: 'B1',
     joinDate: 'Dec 2024',
     completedModules: 0,
-    totalModules: 3,
+    totalModules: getTotalModules(),
     storyProgress: 0,
     achievements: 0
   }
@@ -80,95 +81,37 @@ export function renderDashboardPage(): void {
               </div>
               
               <div class="space-y-4">
-                <!-- Course 1: Pattern Fundamentals -->
+                ${MODULES.map((module, index) => `
+                <!-- Course ${module.id}: ${module.title} -->
                 <div class="rounded-lg p-6 cyber-corner relative cursor-pointer data-stream" 
-                     style="background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #00f5ff; box-shadow: 0 0 20px rgba(0, 245, 255, 0.2); transition: all 0.3s;"
-                     onmouseover="this.style.boxShadow='0 0 40px rgba(0, 245, 255, 0.4)'; this.style.transform='translateX(4px)'"
-                     onmouseout="this.style.boxShadow='0 0 20px rgba(0, 245, 255, 0.2)'; this.style.transform='translateX(0)'"
-                     onclick="window.app.router.navigate('/content?module=1')">
-                  <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #00f5ff; border-left: 2px solid #00f5ff;"></div>
-                  <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #00f5ff; border-right: 2px solid #00f5ff;"></div>
+                     style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.1')}, rgba(10, 14, 39, 0.9)); border: 2px solid ${module.color}; box-shadow: 0 0 20px ${module.rgba.replace('0.3', '0.2')}; transition: all 0.3s;"
+                     onmouseover="this.style.boxShadow='0 0 40px ${module.rgba.replace('0.3', '0.4')}'; this.style.transform='translateX(4px)'"
+                     onmouseout="this.style.boxShadow='0 0 20px ${module.rgba.replace('0.3', '0.2')}'; this.style.transform='translateX(0)'"
+                     onclick="window.app.router.navigate('/content?module=${module.id}')">
+                  <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid ${module.color}; border-left: 2px solid ${module.color};"></div>
+                  <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid ${module.color}; border-right: 2px solid ${module.color};"></div>
                   
                   <div class="flex items-start gap-4">
-                    <div style="width: 60px; height: 60px; border-radius: 12px; background: rgba(0, 245, 255, 0.2); border: 2px solid #00f5ff; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;">📚</div>
+                    <div style="width: 60px; height: 60px; border-radius: 12px; background: ${module.rgba.replace('0.3', '0.2')}; border: 2px solid ${module.color}; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;">${module.icon}</div>
                     <div class="flex-1">
                       <div class="flex items-center gap-3 mb-2">
-                        <h3 class="text-xl font-bold" style="color: #ffffff;">Pattern Fundamentals</h3>
-                        <span class="text-xs mono-font px-2 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">IN_PROGRESS</span>
+                        <h3 class="text-xl font-bold" style="color: #ffffff;">${module.shortTitle || module.title}</h3>
+                        <span class="text-xs mono-font px-2 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">${index === 0 ? 'IN_PROGRESS' : 'AVAILABLE'}</span>
                       </div>
-                      <p class="text-sm mono-font mb-3" style="color: #99ccff;">Learn the core concepts of the Memento pattern</p>
+                      <p class="text-sm mono-font mb-3" style="color: #99ccff;">${module.description}</p>
                       <div class="flex items-center gap-3">
                         <div class="flex items-center gap-2 flex-1">
-                          <div style="flex: 1; height: 6px; background: rgba(0, 245, 255, 0.2); border-radius: 3px; overflow: hidden;">
-                            <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #00f5ff, #00ff88); box-shadow: 0 0 10px #00f5ff;"></div>
+                          <div style="flex: 1; height: 6px; background: ${module.rgba.replace('0.3', '0.2')}; border-radius: 3px; overflow: hidden;">
+                            <div style="width: 0%; height: 100%; background: linear-gradient(90deg, ${module.color}, #00ff88); box-shadow: 0 0 10px ${module.color};"></div>
                           </div>
-                          <span class="text-xs mono-font" style="color: #00f5ff;">0%</span>
+                          <span class="text-xs mono-font" style="color: ${index === 0 ? module.color : '#666'};">0%</span>
                         </div>
-                        <button class="text-xs mono-font px-3 py-1" style="color: #00f5ff; border: 1px solid #00f5ff; border-radius: 4px;">CONTINUE &gt;</button>
+                        <button class="text-xs mono-font px-3 py-1" style="color: ${index === 0 ? module.color : '#666'}; border: 1px solid ${index === 0 ? module.color : '#666'}; border-radius: 4px;">${index === 0 ? 'CONTINUE' : 'START'} &gt;</button>
                       </div>
                     </div>
                   </div>
                 </div>
-
-                <!-- Course 2: Code Implementation -->
-                <div class="rounded-lg p-6 cyber-corner relative cursor-pointer data-stream" 
-                     style="background: linear-gradient(135deg, rgba(179, 0, 255, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #b300ff; box-shadow: 0 0 20px rgba(179, 0, 255, 0.2); transition: all 0.3s;"
-                     onmouseover="this.style.boxShadow='0 0 40px rgba(179, 0, 255, 0.4)'; this.style.transform='translateX(4px)'"
-                     onmouseout="this.style.boxShadow='0 0 20px rgba(179, 0, 255, 0.2)'; this.style.transform='translateX(0)'"
-                     onclick="window.app.router.navigate('/content?module=2')">
-                  <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #b300ff; border-left: 2px solid #b300ff;"></div>
-                  <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #b300ff; border-right: 2px solid #b300ff;"></div>
-                  
-                  <div class="flex items-start gap-4">
-                    <div style="width: 60px; height: 60px; border-radius: 12px; background: rgba(179, 0, 255, 0.2); border: 2px solid #b300ff; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;">💻</div>
-                    <div class="flex-1">
-                      <div class="flex items-center gap-3 mb-2">
-                        <h3 class="text-xl font-bold" style="color: #ffffff;">Code Structure</h3>
-                        <span class="text-xs mono-font px-2 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">AVAILABLE</span>
-                      </div>
-                      <p class="text-sm mono-font mb-3" style="color: #99ccff;">Implement the pattern with proper encapsulation</p>
-                      <div class="flex items-center gap-3">
-                        <div class="flex items-center gap-2 flex-1">
-                          <div style="flex: 1; height: 6px; background: rgba(179, 0, 255, 0.2); border-radius: 3px; overflow: hidden;">
-                            <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #b300ff, #ff006e); box-shadow: 0 0 10px #b300ff;"></div>
-                          </div>
-                          <span class="text-xs mono-font" style="color: #666;">0%</span>
-                        </div>
-                        <button class="text-xs mono-font px-3 py-1" style="color: #666; border: 1px solid #666; border-radius: 4px;">START &gt;</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Course 3: Real-World Applications -->
-                <div class="rounded-lg p-6 cyber-corner relative cursor-pointer data-stream" 
-                     style="background: linear-gradient(135deg, rgba(255, 221, 0, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #ffdd00; box-shadow: 0 0 20px rgba(255, 221, 0, 0.2); transition: all 0.3s;"
-                     onmouseover="this.style.boxShadow='0 0 40px rgba(255, 221, 0, 0.4)'; this.style.transform='translateX(4px)'"
-                     onmouseout="this.style.boxShadow='0 0 20px rgba(255, 221, 0, 0.2)'; this.style.transform='translateX(0)'"
-                     onclick="window.app.router.navigate('/content?module=3')">
-                  <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #ffdd00; border-left: 2px solid #ffdd00;"></div>
-                  <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #ffdd00; border-right: 2px solid #ffdd00;"></div>
-                  
-                  <div class="flex items-start gap-4">
-                    <div style="width: 60px; height: 60px; border-radius: 12px; background: rgba(255, 221, 0, 0.2); border: 2px solid #ffdd00; display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0;">🎯</div>
-                    <div class="flex-1">
-                      <div class="flex items-center gap-3 mb-2">
-                        <h3 class="text-xl font-bold" style="color: #ffffff;">Real-World Use Cases</h3>
-                        <span class="text-xs mono-font px-2 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">AVAILABLE</span>
-                      </div>
-                      <p class="text-sm mono-font mb-3" style="color: #99ccff;">Explore practical applications in software development</p>
-                      <div class="flex items-center gap-3">
-                        <div class="flex items-center gap-2 flex-1">
-                          <div style="flex: 1; height: 6px; background: rgba(255, 221, 0, 0.2); border-radius: 3px; overflow: hidden;">
-                            <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #ffdd00, #ff6600); box-shadow: 0 0 10px #ffdd00;"></div>
-                          </div>
-                          <span class="text-xs mono-font" style="color: #666;">0%</span>
-                        </div>
-                        <button class="text-xs mono-font px-3 py-1" style="color: #ffdd00; border: 1px solid #ffdd00; border-radius: 4px;">START &gt;</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                `).join('')}
               </div>
             </div>
 

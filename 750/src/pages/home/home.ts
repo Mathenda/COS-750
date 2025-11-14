@@ -1,4 +1,5 @@
 import { renderNavbar } from '../../components/navbar'
+import { MODULES } from '../../data/moduleData'
 
 export function renderHomePage(): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
@@ -128,83 +129,33 @@ export function renderHomePage(): void {
             </div>
             
             <div class="grid md:grid-cols-3 gap-6">
-              <!-- Module 1 -->
+              ${MODULES.map((module) => `
+              <!-- Module ${module.id} -->
               <div class="rounded-lg p-6 cyber-corner relative cursor-pointer data-stream" 
-                   style="background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #00f5ff; box-shadow: 0 0 20px rgba(0, 245, 255, 0.2); transition: all 0.3s;"
-                   onmouseover="this.style.boxShadow='0 0 40px rgba(0, 245, 255, 0.5)'; this.style.transform='translateY(-4px)'"
-                   onmouseout="this.style.boxShadow='0 0 20px rgba(0, 245, 255, 0.2)'; this.style.transform='translateY(0)'"
-                   onclick="window.app.router.navigate('/content')">
-                <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #00f5ff; border-left: 2px solid #00f5ff;"></div>
-                <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #00f5ff; border-right: 2px solid #00f5ff;"></div>
+                   style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.1')}, rgba(10, 14, 39, 0.9)); border: 2px solid ${module.color}; box-shadow: 0 0 20px ${module.rgba.replace('0.3', '0.2')}; transition: all 0.3s;"
+                   onmouseover="this.style.boxShadow='0 0 40px ${module.rgba.replace('0.3', '0.5')}'; this.style.transform='translateY(-4px)'"
+                   onmouseout="this.style.boxShadow='0 0 20px ${module.rgba.replace('0.3', '0.2')}'; this.style.transform='translateY(0)'"
+                   onclick="window.app.router.navigate('/content?module=${module.id}')">
+                <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid ${module.color}; border-left: 2px solid ${module.color};"></div>
+                <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid ${module.color}; border-right: 2px solid ${module.color};"></div>
                 
                 <div class="flex items-center gap-3 mb-4">
-                  <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(0, 245, 255, 0.2); border: 2px solid #00f5ff; display: flex; align-items: center; justify-content: center; font-size: 20px;">📚</div>
+                  <div style="width: 40px; height: 40px; border-radius: 8px; background: ${module.rgba.replace('0.3', '0.2')}; border: 2px solid ${module.color}; display: flex; align-items: center; justify-content: center; font-size: 20px;">${module.icon}</div>
                   <div>
-                    <div class="text-xs mono-font" style="color: #666;">MODULE 1</div>
-                    <div class="text-sm font-bold cyber-font" style="color: #00f5ff;">BASICS</div>
+                    <div class="text-xs mono-font" style="color: #666;">MODULE ${module.id}</div>
+                    <div class="text-sm font-bold cyber-font" style="color: ${module.color};">${module.id === 1 ? 'BASICS' : module.id === 2 ? 'IMPLEMENTATION' : 'APPLICATIONS'}</div>
                   </div>
                 </div>
-                <h3 class="text-lg font-semibold mb-2" style="color: #ffffff;">Pattern Fundamentals</h3>
-                <p class="text-sm mono-font mb-4" style="color: #99ccff;">Learn the core concepts of the Memento pattern and when to use it.</p>
+                <h3 class="text-lg font-semibold mb-2" style="color: #ffffff;">${module.shortTitle || module.title}</h3>
+                <p class="text-sm mono-font mb-4" style="color: #99ccff;">${module.description}</p>
                 <div class="flex items-center gap-2">
-                  <div style="flex: 1; height: 4px; background: rgba(0, 245, 255, 0.2); border-radius: 2px; overflow: hidden;">
-                    <div style="width: 0%; height: 100%; background: #00f5ff; box-shadow: 0 0 10px #00f5ff;"></div>
+                  <div style="flex: 1; height: 4px; background: ${module.rgba.replace('0.3', '0.2')}; border-radius: 2px; overflow: hidden;">
+                    <div style="width: 0%; height: 100%; background: ${module.color}; box-shadow: 0 0 10px ${module.color};"></div>
                   </div>
                   <span class="text-xs mono-font" style="color: #666;">0%</span>
                 </div>
               </div>
-
-              <!-- Module 2 -->
-              <div class="rounded-lg p-6 cyber-corner relative cursor-pointer data-stream" 
-                   style="background: linear-gradient(135deg, rgba(179, 0, 255, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #b300ff; box-shadow: 0 0 20px rgba(179, 0, 255, 0.2); transition: all 0.3s;"
-                   onmouseover="this.style.boxShadow='0 0 40px rgba(179, 0, 255, 0.5)'; this.style.transform='translateY(-4px)'"
-                   onmouseout="this.style.boxShadow='0 0 20px rgba(179, 0, 255, 0.2)'; this.style.transform='translateY(0)'"
-                   onclick="window.app.router.navigate('/content')">
-                <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #b300ff; border-left: 2px solid #b300ff;"></div>
-                <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #b300ff; border-right: 2px solid #b300ff;"></div>
-                
-                <div class="flex items-center gap-3 mb-4">
-                  <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(179, 0, 255, 0.2); border: 2px solid #b300ff; display: flex; align-items: center; justify-content: center; font-size: 20px;">💻</div>
-                  <div>
-                    <div class="text-xs mono-font" style="color: #666;">MODULE 2</div>
-                    <div class="text-sm font-bold cyber-font" style="color: #b300ff;">IMPLEMENTATION</div>
-                  </div>
-                </div>
-                <h3 class="text-lg font-semibold mb-2" style="color: #ffffff;">Code Structure</h3>
-                <p class="text-sm mono-font mb-4" style="color: #99ccff;">Implement the pattern with proper encapsulation and architecture.</p>
-                <div class="flex items-center gap-2">
-                  <div style="flex: 1; height: 4px; background: rgba(179, 0, 255, 0.2); border-radius: 2px; overflow: hidden;">
-                    <div style="width: 0%; height: 100%; background: #b300ff; box-shadow: 0 0 10px #b300ff;"></div>
-                  </div>
-                  <span class="text-xs mono-font" style="color: #666;">0%</span>
-                </div>
-              </div>
-
-              <!-- Module 3 -->
-              <div class="rounded-lg p-6 cyber-corner relative cursor-pointer data-stream" 
-                   style="background: linear-gradient(135deg, rgba(255, 221, 0, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #ffdd00; box-shadow: 0 0 20px rgba(255, 221, 0, 0.2); transition: all 0.3s;"
-                   onmouseover="this.style.boxShadow='0 0 40px rgba(255, 221, 0, 0.5)'; this.style.transform='translateY(-4px)'"
-                   onmouseout="this.style.boxShadow='0 0 20px rgba(255, 221, 0, 0.2)'; this.style.transform='translateY(0)'"
-                   onclick="window.app.router.navigate('/content')">
-                <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #ffdd00; border-left: 2px solid #ffdd00;"></div>
-                <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #ffdd00; border-right: 2px solid #ffdd00;"></div>
-                
-                <div class="flex items-center gap-3 mb-4">
-                  <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(255, 221, 0, 0.2); border: 2px solid #ffdd00; display: flex; align-items: center; justify-content: center; font-size: 20px;">🎯</div>
-                  <div>
-                    <div class="text-xs mono-font" style="color: #666;">MODULE 3</div>
-                    <div class="text-sm font-bold cyber-font" style="color: #ffdd00;">APPLICATIONS</div>
-                  </div>
-                </div>
-                <h3 class="text-lg font-semibold mb-2" style="color: #ffffff;">Real-World Use Cases</h3>
-                <p class="text-sm mono-font mb-4" style="color: #99ccff;">Explore practical applications in modern software development.</p>
-                <div class="flex items-center gap-2">
-                  <div style="flex: 1; height: 4px; background: rgba(255, 221, 0, 0.2); border-radius: 2px; overflow: hidden;">
-                    <div style="width: 0%; height: 100%; background: #ffdd00; box-shadow: 0 0 10px #ffdd00;"></div>
-                  </div>
-                  <span class="text-xs mono-font" style="color: #666;">0%</span>
-                </div>
-              </div>
+              `).join('')}
             </div>
           </div>
 

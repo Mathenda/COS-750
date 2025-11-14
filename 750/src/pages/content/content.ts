@@ -1,4 +1,5 @@
 import { renderNavbar } from '../../components/navbar'
+import { MODULES, getModuleById, getTotalModules } from '../../data/moduleData'
 
 export function renderContentPage(): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
@@ -42,41 +43,78 @@ export function renderContentPage(): void {
 
         <!-- Learning Modules -->
         <div class="space-y-8">
-          <!-- Module 1: Pattern Fundamentals -->
-          <div class="rounded-lg p-8 cyber-corner relative data-stream" style="background: linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #00f5ff; border-left: 6px solid #00f5ff; box-shadow: 0 0 30px rgba(0, 245, 255, 0.3), inset 0 0 30px rgba(0, 245, 255, 0.05);">
-            <div style="position: absolute; top: -2px; right: -2px; width: 30px; height: 30px; border-top: 3px solid #00f5ff; border-right: 3px solid #00f5ff;"></div>
+          ${MODULES.map((module) => `
+          <!-- Module ${module.id}: ${module.title} -->
+          <div class="rounded-lg p-8 cyber-corner relative data-stream" style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.1')}, rgba(10, 14, 39, 0.9)); border: 2px solid ${module.color}; border-left: 6px solid ${module.color}; box-shadow: 0 0 30px ${module.rgba}, inset 0 0 30px ${module.rgba.replace('0.3', '0.05')};">
+            <div style="position: absolute; top: -2px; right: -2px; width: 30px; height: 30px; border-top: 3px solid ${module.color}; border-right: 3px solid ${module.color};"></div>
             <div style="position: absolute; bottom: -2px; left: -2px; width: 30px; height: 30px; border-bottom: 3px solid #ff006e; border-left: 3px solid #ff006e;"></div>
             
             <div class="flex items-center gap-4 mb-6">
-              <div style="width: 60px; height: 60px; border-radius: 12px; background: rgba(0, 245, 255, 0.2); border: 2px solid #00f5ff; display: flex; align-items: center; justify-content: center; font-size: 32px;">📚</div>
+              <div style="width: 60px; height: 60px; border-radius: 12px; background: ${module.rgba.replace('0.3', '0.2')}; border: 2px solid ${module.color}; display: flex; align-items: center; justify-content: center; font-size: 32px;">${module.icon}</div>
               <div class="flex-1">
                 <div class="flex items-center gap-3 mb-1">
-                  <h2 class="text-3xl font-bold cyber-font" style="color: #00f5ff; text-shadow: 0 0 20px #00f5ff; letter-spacing: 2px;">MODULE 1</h2>
+                  <h2 class="text-3xl font-bold cyber-font" style="color: ${module.color}; text-shadow: 0 0 20px ${module.color}; letter-spacing: 2px;">MODULE ${module.id}</h2>
                   <span class="text-sm mono-font px-3 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">AVAILABLE</span>
                 </div>
-                <h3 class="text-xl font-semibold" style="color: #ffffff;">Pattern Fundamentals</h3>
+                <h3 class="text-xl font-semibold" style="color: #ffffff;">${module.title}</h3>
               </div>
             </div>
             
             <div class="mb-6">
-              <h4 class="text-lg font-semibold mb-3" style="color: #00f5ff;">What You'll Learn</h4>
+              <h4 class="text-lg font-semibold mb-3" style="color: ${module.color};">What You'll Learn</h4>
               <ul class="space-y-2 mono-font" style="color: #cccccc;">
+                ${module.id === 1 ? `
                 <li class="flex items-start gap-3">
-                  <span style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff; font-size: 16px;">▸</span>
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
                   <span>What is the Memento pattern and its purpose in software design</span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <span style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff; font-size: 16px;">▸</span>
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
                   <span>The three key roles: <span style="color: #00ff88;">Originator</span>, <span style="color: #ff006e;">Memento</span>, and <span style="color: #b300ff;">Caretaker</span></span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <span style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff; font-size: 16px;">▸</span>
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
                   <span>When to use the Memento pattern in your applications</span>
                 </li>
                 <li class="flex items-start gap-3">
-                  <span style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff; font-size: 16px;">▸</span>
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
                   <span>Benefits and trade-offs of the pattern</span>
                 </li>
+                ` : module.id === 2 ? `
+                <li class="flex items-start gap-3">
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
+                  <span>Implementing the Originator class with state management</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
+                  <span>Creating immutable Memento objects</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
+                  <span>Building the Caretaker to manage state history</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
+                  <span>Best practices for encapsulation and memory management</span>
+                </li>
+                ` : `
+                <li class="flex items-start gap-3">
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
+                  <span>Text editor undo/redo functionality</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
+                  <span>Game save/load systems</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
+                  <span>Database transaction management</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
+                  <span>Configuration and settings snapshots</span>
+                </li>
+                `}
               </ul>
             </div>
 
@@ -85,14 +123,32 @@ export function renderContentPage(): void {
                 <summary class="text-white font-semibold cursor-pointer hover:text-cyan-300 mb-3">📖 Content Preview</summary>
                 <div class="mt-3 space-y-4 text-sm" style="color: #99ccff;">
                   <p class="leading-relaxed">
+                    ${module.id === 1 ? `
                     The <span style="color: #00ff88; font-weight: bold;">Memento pattern</span> is a behavioral design pattern that lets you save and restore 
                     the previous state of an object without revealing the details of its implementation. 
                     This pattern is particularly useful when you need to implement undo/redo functionality, 
                     checkpoints, or transaction rollback mechanisms.
+                    ` : module.id === 2 ? `
+                    Learn how to implement the Memento pattern with proper encapsulation and type safety. 
+                    This module covers the practical aspects of building each component, handling edge cases, 
+                    and optimizing for performance and memory usage.
+                    ` : `
+                    Discover how the Memento pattern is used in production systems across different domains. 
+                    This module features real-world case studies and practical implementation scenarios showing 
+                    how the pattern solves complex state management challenges.
+                    `}
                   </p>
                   <p class="leading-relaxed">
+                    ${module.id === 1 ? `
                     The pattern involves three main components working together to maintain encapsulation 
                     while providing state management capabilities...
+                    ` : module.id === 2 ? `
+                    You'll work with complete code examples and understand the architectural decisions 
+                    behind effective Memento pattern implementation...
+                    ` : `
+                    Through hands-on examples, you'll see how companies use this pattern to provide 
+                    reliable state management in their applications...
+                    `}
                   </p>
                 </div>
               </details>
@@ -101,151 +157,20 @@ export function renderContentPage(): void {
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="text-sm mono-font" style="color: #666;">DURATION:</span>
-                <span class="text-sm mono-font" style="color: #00f5ff;">~15 minutes</span>
+                <span class="text-sm mono-font" style="color: ${module.color};">${module.duration}</span>
               </div>
               <button 
                 class="holo-button cyber-font"
-                style="background: linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(0, 245, 255, 0.1)); color: #00f5ff; border: 2px solid #00f5ff; padding: 12px 28px; font-size: 14px; letter-spacing: 2px; box-shadow: 0 0 20px rgba(0, 245, 255, 0.4);"
-                onmouseover="this.style.boxShadow='0 0 40px rgba(0, 245, 255, 0.7)'; this.style.transform='translateY(-2px)'"
-                onmouseout="this.style.boxShadow='0 0 20px rgba(0, 245, 255, 0.4)'; this.style.transform='translateY(0)'"
-                onclick="startModule(1)"
+                style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.2')}, ${module.rgba.replace('0.3', '0.1')}); color: ${module.color}; border: 2px solid ${module.color}; padding: 12px 28px; font-size: 14px; letter-spacing: 2px; box-shadow: 0 0 20px ${module.rgba};"
+                onmouseover="this.style.boxShadow='0 0 40px ${module.rgba.replace('0.3', '0.7')}'; this.style.transform='translateY(-2px)'"
+                onmouseout="this.style.boxShadow='0 0 20px ${module.rgba}'; this.style.transform='translateY(0)'"
+                onclick="startModule(${module.id})"
               >
                 START_MODULE &gt;
               </button>
             </div>
           </div>
-
-          <!-- Module 2: Code Implementation -->
-          <div class="rounded-lg p-8 cyber-corner relative data-stream" style="background: linear-gradient(135deg, rgba(179, 0, 255, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #b300ff; border-left: 6px solid #b300ff; box-shadow: 0 0 30px rgba(179, 0, 255, 0.3), inset 0 0 30px rgba(179, 0, 255, 0.05);">
-            <div style="position: absolute; top: -2px; right: -2px; width: 30px; height: 30px; border-top: 3px solid #b300ff; border-right: 3px solid #b300ff;"></div>
-            <div style="position: absolute; bottom: -2px; left: -2px; width: 30px; height: 30px; border-bottom: 3px solid #ff006e; border-left: 3px solid #ff006e;"></div>
-            
-            <div class="flex items-center gap-4 mb-6">
-              <div style="width: 60px; height: 60px; border-radius: 12px; background: rgba(179, 0, 255, 0.2); border: 2px solid #b300ff; display: flex; align-items: center; justify-content: center; font-size: 32px;">💻</div>
-              <div class="flex-1">
-                <div class="flex items-center gap-3 mb-1">
-                  <h2 class="text-3xl font-bold cyber-font" style="color: #b300ff; text-shadow: 0 0 20px #b300ff; letter-spacing: 2px;">MODULE 2</h2>
-                  <span class="text-sm mono-font px-3 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">AVAILABLE</span>
-                </div>
-                <h3 class="text-xl font-semibold" style="color: #ffffff;">Code Structure & Implementation</h3>
-              </div>
-            </div>
-            
-            <div class="mb-6">
-              <h4 class="text-lg font-semibold mb-3" style="color: #b300ff;">What You'll Learn</h4>
-              <ul class="space-y-2 mono-font" style="color: #cccccc;">
-                <li class="flex items-start gap-3">
-                  <span style="color: #b300ff; text-shadow: 0 0 10px #b300ff; font-size: 16px;">▸</span>
-                  <span>Implementing the Originator class with state management</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: #b300ff; text-shadow: 0 0 10px #b300ff; font-size: 16px;">▸</span>
-                  <span>Creating Memento objects with proper encapsulation</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: #b300ff; text-shadow: 0 0 10px #b300ff; font-size: 16px;">▸</span>
-                  <span>Building a Caretaker to manage memento history</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: #b300ff; text-shadow: 0 0 10px #b300ff; font-size: 16px;">▸</span>
-                  <span>TypeScript implementation patterns and best practices</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="bg-gray-700/30 rounded-lg p-4 mb-6">
-              <details>
-                <summary class="text-white font-semibold cursor-pointer hover:text-purple-300 mb-3">📖 Content Preview</summary>
-                <div class="mt-3 space-y-4 text-sm" style="color: #99ccff;">
-                  <p class="leading-relaxed">
-                    This module contains hands-on coding exercises and implementation challenges to build your own Memento pattern implementation.
-                  </p>
-                </div>
-              </details>
-            </div>
-
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="text-sm mono-font" style="color: #666;">DURATION:</span>
-                <span class="text-sm mono-font" style="color: #b300ff;">~25 minutes</span>
-              </div>
-              <button 
-                class="holo-button cyber-font"
-                style="background: linear-gradient(135deg, rgba(179, 0, 255, 0.2), rgba(179, 0, 255, 0.1)); color: #b300ff; border: 2px solid #b300ff; padding: 12px 28px; font-size: 14px; letter-spacing: 2px; box-shadow: 0 0 20px rgba(179, 0, 255, 0.4);"
-                onmouseover="this.style.boxShadow='0 0 40px rgba(179, 0, 255, 0.7)'; this.style.transform='translateY(-2px)'"
-                onmouseout="this.style.boxShadow='0 0 20px rgba(179, 0, 255, 0.4)'; this.style.transform='translateY(0)'"
-                onclick="startModule(2)"
-              >
-                START_MODULE &gt;
-              </button>
-            </div>
-          </div>
-
-          <!-- Module 3: Real-World Applications -->
-          <div class="rounded-lg p-8 cyber-corner relative data-stream" style="background: linear-gradient(135deg, rgba(255, 221, 0, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #ffdd00; border-left: 6px solid #ffdd00; box-shadow: 0 0 30px rgba(255, 221, 0, 0.3), inset 0 0 30px rgba(255, 221, 0, 0.05);">
-            <div style="position: absolute; top: -2px; right: -2px; width: 30px; height: 30px; border-top: 3px solid #ffdd00; border-right: 3px solid #ffdd00;"></div>
-            <div style="position: absolute; bottom: -2px; left: -2px; width: 30px; height: 30px; border-bottom: 3px solid #ff006e; border-left: 3px solid #ff006e;"></div>
-            
-            <div class="flex items-center gap-4 mb-6">
-              <div style="width: 60px; height: 60px; border-radius: 12px; background: rgba(255, 221, 0, 0.2); border: 2px solid #ffdd00; display: flex; align-items: center; justify-content: center; font-size: 32px;">🎯</div>
-              <div class="flex-1">
-                <div class="flex items-center gap-3 mb-1">
-                  <h2 class="text-3xl font-bold cyber-font" style="color: #ffdd00; text-shadow: 0 0 20px #ffdd00; letter-spacing: 2px;">MODULE 3</h2>
-                  <span class="text-sm mono-font px-3 py-1 rounded" style="background: rgba(0, 255, 136, 0.2); color: #00ff88; border: 1px solid #00ff88;">AVAILABLE</span>
-                </div>
-                <h3 class="text-xl font-semibold" style="color: #ffffff;">Real-World Use Cases</h3>
-              </div>
-            </div>
-            
-            <div class="mb-6">
-              <h4 class="text-lg font-semibold mb-3" style="color: #ffdd00;">What You'll Learn</h4>
-              <ul class="space-y-2 mono-font" style="color: #cccccc;">
-                <li class="flex items-start gap-3">
-                  <span style="color: #ffdd00; text-shadow: 0 0 10px #ffdd00; font-size: 16px;">▸</span>
-                  <span>Undo/Redo systems in text editors and design tools</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: #ffdd00; text-shadow: 0 0 10px #ffdd00; font-size: 16px;">▸</span>
-                  <span>Save/Load game states in video game development</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: #ffdd00; text-shadow: 0 0 10px #ffdd00; font-size: 16px;">▸</span>
-                  <span>Database transaction rollback mechanisms</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span style="color: #ffdd00; text-shadow: 0 0 10px #ffdd00; font-size: 16px;">▸</span>
-                  <span>Form state management in web applications</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="bg-gray-700/30 rounded-lg p-4 mb-6">
-              <details>
-                <summary class="text-white font-semibold cursor-pointer hover:text-yellow-300 mb-3">📖 Content Preview</summary>
-                <div class="mt-3 space-y-4 text-sm" style="color: #99ccff;">
-                  <p class="leading-relaxed">
-                    This module features real-world case studies and practical implementation scenarios showing how the Memento pattern is used in production systems.
-                  </p>
-                </div>
-              </details>
-            </div>
-
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="text-sm mono-font" style="color: #666;">DURATION:</span>
-                <span class="text-sm mono-font" style="color: #ffdd00;">~20 minutes</span>
-              </div>
-              <button 
-                class="holo-button cyber-font"
-                style="background: linear-gradient(135deg, rgba(255, 221, 0, 0.2), rgba(255, 221, 0, 0.1)); color: #ffdd00; border: 2px solid #ffdd00; padding: 12px 28px; font-size: 14px; letter-spacing: 2px; box-shadow: 0 0 20px rgba(255, 221, 0, 0.4);"
-                onmouseover="this.style.boxShadow='0 0 40px rgba(255, 221, 0, 0.7)'; this.style.transform='translateY(-2px)'"
-                onmouseout="this.style.boxShadow='0 0 20px rgba(255, 221, 0, 0.4)'; this.style.transform='translateY(0)'"
-                onclick="startModule(3)"
-              >
-                START_MODULE &gt;
-              </button>
-            </div>
-          </div>
+          `).join('')}
         </div>
 
         <!-- Progress Indicator -->
@@ -621,31 +546,11 @@ function showModuleCompletionAnimation(): void {
 function renderModuleView(moduleNumber: number): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
   
-  const moduleData = {
-    1: {
-      title: 'Pattern Fundamentals',
-      color: '#00f5ff',
-      rgba: 'rgba(0, 245, 255, 0.3)',
-      icon: '📚',
-      videoPlaceholder: 'Introduction to Memento Pattern'
-    },
-    2: {
-      title: 'Code Structure & Implementation',
-      color: '#b300ff',
-      rgba: 'rgba(179, 0, 255, 0.3)',
-      icon: '💻',
-      videoPlaceholder: 'Implementing the Pattern'
-    },
-    3: {
-      title: 'Real-World Use Cases',
-      color: '#ffdd00',
-      rgba: 'rgba(255, 221, 0, 0.3)',
-      icon: '🎯',
-      videoPlaceholder: 'Pattern Applications'
-    }
+  const module = getModuleById(moduleNumber)
+  if (!module) {
+    console.error(`Module ${moduleNumber} not found`)
+    return
   }
-  
-  const module = moduleData[moduleNumber as keyof typeof moduleData]
   
   app.innerHTML = `
     <div class="min-h-screen relative" style="position: relative; z-index: 2;">
