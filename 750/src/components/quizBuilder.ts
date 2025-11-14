@@ -92,12 +92,17 @@ export function renderCodeQuestion(question: QuizQuestion, accentColor: string):
             style="color: #999; background: none; border: none; cursor: pointer; padding: 0;"
             onclick="toggleHint('hint-${question.id}')"
           >
-            <span>💡</span>
-            <span>Show Hint</span>
+            <span id="toggle-hint-${question.id}">▸</span>
+            <span>💡 Show Hint</span>
           </button>
-          <div id="hint-${question.id}" class="hidden mt-2 p-2 rounded text-xs mono-font" style="background: rgba(0, 255, 136, 0.1); color: #00ff88;">
+          <div id="hint-${question.id}" class="mt-2 p-2 rounded text-xs mono-font" style="display: none; background: rgba(0, 255, 136, 0.1); color: #00ff88;">
             ${question.hint}
           </div>
+        </div>
+      ` : ''}
+      ${question.codeSnippet ? `
+        <div class="mb-3 p-3 rounded" style="background: rgba(0, 0, 0, 0.5); border: 1px solid ${accentColor};">
+          <pre class="text-xs mono-font" style="color: #99ccff; line-height: 1.6;">${question.codeSnippet}</pre>
         </div>
       ` : ''}
       <div class="p-3 rounded" style="background: rgba(0, 0, 0, 0.3);">

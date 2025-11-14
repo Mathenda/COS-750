@@ -14,6 +14,7 @@ export interface QuizQuestion {
   options?: string[]  // For MCQ
   placeholder?: string  // For fill-blank and code
   hint?: string  // Optional hint for code questions
+  codeSnippet?: string  // Code snippet for code questions
   correctAnswer: string
 }
 
@@ -370,7 +371,14 @@ save(): Memento {
         id: 'code1-1',
         type: 'code',
         question: 'Complete the Originator class method:',
-        placeholder: '___________',
+        codeSnippet: `class TextEditor {
+  private content: string = '';
+  
+  _________(): EditorMemento {
+    return new EditorMemento(this.content);
+  }
+}`,
+        placeholder: 'method name',
         hint: 'Hint: This method should return a new Memento containing the current state',
         correctAnswer: 'creatememento'
       },
@@ -378,7 +386,14 @@ save(): Memento {
         id: 'code1-2',
         type: 'code',
         question: 'Complete the Caretaker method name:',
-        placeholder: 'method',
+        codeSnippet: `class History {
+  private mementos: Memento[] = [];
+  
+  _________(memento: Memento): void {
+    this.mementos.push(memento);
+  }
+}`,
+        placeholder: 'method name',
         hint: 'Hint: This method adds a memento to the history',
         correctAnswer: 'save'
       }
