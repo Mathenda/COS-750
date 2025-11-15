@@ -243,6 +243,12 @@ function initializeContentPage(): void {
         completeBtn.style.color = '#00f5ff'
         completeBtn.style.borderColor = '#00f5ff'
         completeBtn.style.boxShadow = '0 0 20px rgba(0, 245, 255, 0.4)'
+        
+        // Track task incompletion in ProgressService
+        if (moduleParam) {
+          const moduleNumber = parseInt(moduleParam, 10)
+          progressService.uncompleteTask(moduleNumber, taskId)
+        }
       } else {
         // Mark as complete
         taskElement.setAttribute('data-completed', 'true')
@@ -918,8 +924,11 @@ function renderModuleView(moduleNumber: number): void {
     (window as any).completionShownForModule[moduleNumber] = true
   }
   
-  loadPersistedProgress(moduleNumber)
-  updateModuleProgress()
+  // Load persisted progress after DOM is fully ready
+  setTimeout(() => {
+    loadPersistedProgress(moduleNumber)
+    updateModuleProgress()
+  }, 0)
 }
 
 function loadPersistedProgress(moduleNumber: number): void {

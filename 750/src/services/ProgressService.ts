@@ -158,6 +158,24 @@ export class ProgressService {
   }
 
   /**
+   * Mark a task as incomplete (undo completion)
+   */
+  uncompleteTask(moduleId: number, taskId: string): void {
+    const moduleProgress = this.getOrCreateModuleProgress(moduleId)
+
+    const index = moduleProgress.completedTasks.indexOf(taskId)
+    if (index > -1) {
+      moduleProgress.completedTasks.splice(index, 1)
+      this.progress.totalTasksCompleted = Math.max(0, this.progress.totalTasksCompleted - 1)
+      
+      // Update today's activity (decrement tasks)
+      this.updateTodayActivity(-1, 0)
+      
+      this.save()
+    }
+  }
+
+  /**
    * Record quiz completion
    */
   completeQuiz(moduleId: number, passed: boolean, score: number): void {
@@ -224,8 +242,9 @@ export class ProgressService {
       this.progress.activityHistory.push(todayActivity)
     }
 
-    todayActivity.tasksCompleted += tasksCompleted
-    todayActivity.minutesSpent += minutesSpent
+    // Ensure values don't go negative
+    todayActivity.tasksCompleted = Math.max(0, todayActivity.tasksCompleted + tasksCompleted)
+    todayActivity.minutesSpent = Math.max(0, todayActivity.minutesSpent + minutesSpent)
 
     // Recalculate streaks
     this.calculateStreaks()
