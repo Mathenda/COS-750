@@ -47,11 +47,19 @@ export class ProgressService {
   }
 
   /**
-   * Start a new study session
+   * Start a new study session (with deduplication)
    */
   startSession(moduleId?: number, taskId?: string): void {
+    // Check if there's already an active session with the same context
     if (this.progress.currentSession && !this.progress.currentSession.endTime) {
-      // End previous session first
+      const currentSession = this.progress.currentSession
+      
+      // If it's the same module/task, don't create a new session (deduplication)
+      if (currentSession.moduleId === moduleId && currentSession.taskId === taskId) {
+        return
+      }
+      
+      // Different context - end previous session first
       this.endSession()
     }
 
@@ -63,6 +71,13 @@ export class ProgressService {
 
     this.progress.currentSession = session
     this.save()
+  }
+
+  /**
+   * Check if there's an active session
+   */
+  hasActiveSession(): boolean {
+    return !!this.progress.currentSession && !this.progress.currentSession.endTime
   }
 
   /**
@@ -117,6 +132,22 @@ export class ProgressService {
     
     this.progress.currentSession = session
     this.save()
+  }
+
+  /**
+   * Get total study time including current active session
+   */
+  getTotalStudyTime(): number {
+    let total = this.progress.totalStudyTimeMinutes
+    
+    // Add time from current active session
+    if (this.progress.currentSession && !this.progress.currentSession.endTime) {
+      const now = Date.now()
+      const sessionMinutes = Math.floor((now - this.progress.currentSession.startTime) / 60000)
+      total += sessionMinutes
+    }
+    
+    return total
   }
 
   /**

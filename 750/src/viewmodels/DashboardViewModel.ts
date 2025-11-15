@@ -46,9 +46,12 @@ export class DashboardViewModel {
     const totalModules = getTotalModules()
     const totalQuizzes = totalModules // One quiz per module
     
+    // Get real-time study time including current session
+    const totalStudyTimeMinutes = progressService.getTotalStudyTime()
+    
     return {
-      totalStudyTimeMinutes: progress.totalStudyTimeMinutes,
-      studyTimeFormatted: this.formatStudyTime(progress.totalStudyTimeMinutes),
+      totalStudyTimeMinutes,
+      studyTimeFormatted: this.formatStudyTime(totalStudyTimeMinutes),
       completedModules: progressService.getCompletedModulesCount(),
       totalModules,
       completedTasks: progress.totalTasksCompleted,

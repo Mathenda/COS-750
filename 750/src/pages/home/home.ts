@@ -147,13 +147,7 @@ export function renderHomePage(): void {
                   </div>
                 </div>
                 <h3 class="text-lg font-semibold mb-2" style="color: #ffffff;">${module.shortTitle || module.title}</h3>
-                <p class="text-sm mono-font mb-4" style="color: #99ccff;">${module.description}</p>
-                <div class="flex items-center gap-2">
-                  <div style="flex: 1; height: 4px; background: ${module.rgba.replace('0.3', '0.2')}; border-radius: 2px; overflow: hidden;">
-                    <div style="width: 0%; height: 100%; background: ${module.color}; box-shadow: 0 0 10px ${module.color};"></div>
-                  </div>
-                  <span class="text-xs mono-font" style="color: #666;">0%</span>
-                </div>
+                <p class="text-sm mono-font" style="color: #99ccff;">${module.description}</p>
               </div>
               `).join('')}
             </div>

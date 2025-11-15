@@ -26,20 +26,43 @@ export class Router {
   }
 
   public navigate(path: string, pushState: boolean = true) {
+    // Extract pathname without query parameters
+    const pathname = path.split('?')[0]
+    const previousPathname = this.currentPage.split('?')[0]
+    
+    // Lifecycle hook: Call cleanup before navigation
+    this.beforeNavigate(previousPathname, pathname)
+    
     if (pushState) {
       window.history.pushState({}, '', path)
     }
 
     this.currentPage = path
     
-    // Extract pathname without query parameters
-    const pathname = path.split('?')[0]
     const route = this.routes.get(pathname)
     
     if (route) {
       route()
     } else {
       this.loadNotFoundPage()
+    }
+  }
+
+  /**
+   * Lifecycle hook called before navigation
+   * Handles cleanup like ending study sessions when leaving content pages
+   */
+  private async beforeNavigate(fromPath: string, toPath: string) {
+    // If navigating away from /content, end any active study session
+    if (fromPath === '/content' && toPath !== '/content') {
+      try {
+        const { progressService } = await import('../services/ProgressService')
+        if (progressService.hasActiveSession()) {
+          progressService.endSession()
+        }
+      } catch (error) {
+        console.error('Error ending session:', error)
+      }
     }
   }
 
