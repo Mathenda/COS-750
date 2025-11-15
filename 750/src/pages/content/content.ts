@@ -3,9 +3,18 @@ import { getModuleById, getModulesInOrder } from '../../data/moduleData'
 import { getModuleTasks } from '../../data/taskData'
 import { renderAllTasks } from '../../components/taskBuilder'
 import { renderQuiz } from '../../components/quizBuilder'
+import { progressService } from '../../services/ProgressService'
 
 export function renderContentPage(): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
+  
+  // Start a study session when entering content mode
+  // "Viewing content" = any time spent on /content route (home page or module view)
+  // Timer pauses when:
+  //   - Tab is hidden/minimized
+  //   - User navigates away from /content
+  // Timer updates every 60 seconds while tab is visible
+  progressService.startSession()
   
   // Check if a module is specified in the URL
   const urlParams = new URLSearchParams(window.location.search)
@@ -89,6 +98,16 @@ export function renderContentPage(): void {
               </details>
             </div>
 
+            <div class="mb-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs mono-font" style="color: #99ccff;">Progress</span>
+                <span class="text-xs mono-font" style="color: ${module.color};" id="module-${module.id}-progress-text">0%</span>
+              </div>
+              <div style="height: 6px; background: ${module.rgba.replace('0.3', '0.2')}; border-radius: 3px; overflow: hidden;">
+                <div id="module-${module.id}-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, ${module.color}, #00ff88); box-shadow: 0 0 10px ${module.color}; transition: width 0.3s;"></div>
+              </div>
+            </div>
+            
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="text-sm mono-font" style="color: #666;">DURATION:</span>
@@ -130,7 +149,53 @@ export function renderContentPage(): void {
   initializeContentPage()
 }
 
+function updateHomePageProgress(): void {
+  const progress = progressService.getProgress()
+  
+  // Update each module's progress bar
+  getModulesInOrder().forEach(module => {
+    const moduleProgress = progress.moduleProgress[module.id]
+    const progressBar = document.getElementById(`module-${module.id}-progress-bar`)
+    const progressText = document.getElementById(`module-${module.id}-progress-text`)
+    
+    if (progressBar && progressText) {
+      if (moduleProgress) {
+        const moduleTaskData = getModuleTasks(module.id)
+        if (moduleTaskData) {
+          // Total tasks = regular tasks + quiz task
+          const totalTasks = moduleTaskData.tasks.length + 1
+          const completedTasks = moduleProgress.completedTasks.length
+          const percentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0
+          
+          progressBar.style.width = `${percentage}%`
+          progressText.textContent = `${percentage}%`
+        }
+      } else {
+        progressBar.style.width = '0%'
+        progressText.textContent = '0%'
+      }
+    }
+  })
+}
+
 function initializeContentPage(): void {
+  // Update progress bars on home page after DOM is ready
+  setTimeout(() => updateHomePageProgress(), 0)
+  
+  // Listen for progress updates to refresh UI immediately
+  window.addEventListener('progressUpdated', () => {
+    const urlParams = new URLSearchParams(window.location.search)
+    const moduleParam = urlParams.get('module')
+    
+    if (moduleParam) {
+      // We're in a module view - update module progress
+      updateModuleProgress()
+    } else {
+      // We're on the home page - update all module progress bars
+      updateHomePageProgress()
+    }
+  })
+  
   ;(window as any).startModule = (moduleNumber: number) => {
     renderModuleView(moduleNumber)
   }
@@ -164,6 +229,10 @@ function initializeContentPage(): void {
     if (completeBtn && taskHeader && taskElement) {
       const isCompleted = taskElement.getAttribute('data-completed') === 'true'
       
+      // Get module number for progress tracking
+      const urlParams = new URLSearchParams(window.location.search)
+      const moduleParam = urlParams.get('module')
+      
       if (isCompleted) {
         // Mark as incomplete
         taskElement.setAttribute('data-completed', 'false')
@@ -184,8 +253,15 @@ function initializeContentPage(): void {
         completeBtn.style.color = '#00ff88'
         completeBtn.style.borderColor = '#00ff88'
         completeBtn.style.boxShadow = '0 0 20px rgba(0, 255, 136, 0.4)'
+        
+        // Track task completion in ProgressService
+        if (moduleParam) {
+          const moduleNumber = parseInt(moduleParam, 10)
+          progressService.completeTask(moduleNumber, taskId)
+        }
       }
       
+      // Update progress display
       updateModuleProgress()
     }
   }
@@ -252,6 +328,14 @@ function initializeContentPage(): void {
 
   // Generic quiz submission function
   ;(window as any).submitQuizGeneric = (moduleNumber: number, correctAnswers: Record<string, string>, taskId: string, passMessage: string) => {
+    // Check if quiz already passed - prevent retaking
+    const progress = progressService.getProgress()
+    const moduleProgress = progress.moduleProgress[moduleNumber]
+    if (moduleProgress && moduleProgress.quizPassed) {
+      alert('⚠️ You have already passed this quiz! Retaking is not allowed.')
+      return
+    }
+    
     const answers = (window as any).quizAnswers || {}
     
     let score = 0
@@ -283,6 +367,9 @@ function initializeContentPage(): void {
     const percentage = Math.round((score / total) * 100)
     const passed = score === total
     
+    // Track quiz completion in ProgressService
+    progressService.completeQuiz(moduleNumber, passed, percentage)
+    
     // Show results
     const resultsDiv = document.getElementById(`quiz-results-module${moduleNumber}`)
     if (resultsDiv) {
@@ -306,6 +393,14 @@ function initializeContentPage(): void {
       if (passed) {
         setTimeout(() => {
           ;(window as any).completeTask(taskId)
+          
+          // Complete the module in progress tracking
+          progressService.completeModule(moduleNumber)
+          
+          // Reset completion tracking so animation shows immediately
+          if ((window as any).completionShownForModule) {
+            delete (window as any).completionShownForModule[moduleNumber]
+          }
         }, 500)
       }
       
@@ -372,10 +467,48 @@ function initializeContentPage(): void {
 }
 
 function updateModuleProgress(): void {
-  const tasks = document.querySelectorAll<HTMLElement>('[data-completed]')
-  const completed = Array.from(tasks).filter(task => task.getAttribute('data-completed') === 'true').length
-  const total = tasks.length
-  const percentage = total > 0 ? Math.round((completed / total) * 100) : 0
+  // Get current module number from URL
+  const urlParams = new URLSearchParams(window.location.search)
+  const moduleParam = urlParams.get('module')
+  
+  if (!moduleParam) return
+  
+  const moduleNumber = parseInt(moduleParam, 10)
+  const moduleTaskData = getModuleTasks(moduleNumber)
+  
+  if (!moduleTaskData) return
+  
+  // Get progress from service
+  const progress = progressService.getProgress()
+  const moduleProgress = progress.moduleProgress[moduleNumber]
+  
+  console.log('[updateModuleProgress]', {
+    moduleNumber,
+    moduleProgress,
+    totalTasksInData: moduleTaskData.tasks.length
+  })
+  
+  if (!moduleProgress) {
+    const progressBar = document.getElementById('module-progress-bar')
+    const progressText = document.getElementById('module-progress-text')
+    if (progressBar && progressText) {
+      progressBar.style.width = '0%'
+      progressText.textContent = '0%'
+    }
+    return
+  }
+  
+  // Total tasks = regular tasks + quiz task
+  const totalTasks = moduleTaskData.tasks.length + 1
+  const completedTasks = moduleProgress.completedTasks.length
+  const percentage = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0
+  
+  console.log('[updateModuleProgress] Progress calculation:', {
+    completedTasks,
+    totalTasks,
+    percentage,
+    completedTaskIds: moduleProgress.completedTasks
+  })
   
   const progressBar = document.getElementById('module-progress-bar')
   const progressText = document.getElementById('module-progress-text')
@@ -383,11 +516,21 @@ function updateModuleProgress(): void {
   if (progressBar && progressText) {
     progressBar.style.width = `${percentage}%`
     progressText.textContent = `${percentage}%`
+    console.log('[updateModuleProgress] Updated UI:', { percentage })
+  } else {
+    console.log('[updateModuleProgress] Progress elements not found!')
   }
   
-  // Show completion animation when module is 100% complete
-  if (percentage === 100) {
+  // Show completion animation immediately when module reaches 100%
+  // But don't show it again if we're just re-entering a completed module
+  const hasShownCompletion = (window as any).completionShownForModule?.[moduleNumber]
+  if (percentage === 100 && !document.getElementById('completion-overlay') && !hasShownCompletion) {
     showModuleCompletionAnimation()
+    // Mark that we've shown the completion for this module in this session
+    if (!(window as any).completionShownForModule) {
+      (window as any).completionShownForModule = {}
+    }
+    (window as any).completionShownForModule[moduleNumber] = true
   }
 }
 
@@ -641,6 +784,9 @@ function renderModuleView(moduleNumber: number): void {
     return
   }
   
+  // Update session to track which module is being viewed
+  progressService.startSession(moduleNumber)
+  
   app.innerHTML = `
     <div class="min-h-screen relative" style="position: relative; z-index: 2;">
       <!-- Navigation -->
@@ -733,7 +879,11 @@ function renderModuleView(moduleNumber: number): void {
                     <span style="color: ${module.color};">📝</span>
                     <div>
                       <div class="font-semibold" style="color: #ffffff;">Tasks</div>
-                      <div style="color: #999;">${module.objectives} learning objectives</div>
+                      <div style="color: #999;">${(() => {
+                        const moduleTaskData = getModuleTasks(moduleNumber)
+                        const taskCount = moduleTaskData ? moduleTaskData.tasks.length : module.objectives
+                        return `${taskCount} tasks + 1 quiz`
+                      })()}</div>
                     </div>
                   </div>
                   
@@ -755,7 +905,46 @@ function renderModuleView(moduleNumber: number): void {
   
   // Initialize functionality after rendering
   initializeContentPage()
+  
+  // Check if module was already completed BEFORE we load progress
+  // This prevents showing the completion animation when re-entering
+  const progress = progressService.getProgress()
+  const moduleProgress = progress.moduleProgress[moduleNumber]
+  if (moduleProgress?.completed) {
+    // Mark that we've already shown completion for this module
+    if (!(window as any).completionShownForModule) {
+      (window as any).completionShownForModule = {}
+    }
+    (window as any).completionShownForModule[moduleNumber] = true
+  }
+  
+  loadPersistedProgress(moduleNumber)
   updateModuleProgress()
+}
+
+function loadPersistedProgress(moduleNumber: number): void {
+  const progress = progressService.getProgress()
+  const moduleProgress = progress.moduleProgress[moduleNumber]
+  
+  if (moduleProgress) {
+    // Mark persisted tasks as completed in the UI
+    moduleProgress.completedTasks.forEach(taskId => {
+      const taskElement = document.getElementById(`task-${taskId}`)
+      const taskHeader = document.getElementById(`task-header-${taskId}`)
+      const completeBtn = document.getElementById(`complete-btn-${taskId}`)
+      
+      if (taskElement && taskHeader && completeBtn) {
+        taskElement.setAttribute('data-completed', 'true')
+        taskHeader.style.borderLeft = '4px solid #00ff88'
+        taskHeader.style.background = 'rgba(0, 255, 136, 0.1)'
+        completeBtn.innerHTML = '✓ COMPLETED'
+        completeBtn.style.background = 'linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 255, 136, 0.1))'
+        completeBtn.style.color = '#00ff88'
+        completeBtn.style.borderColor = '#00ff88'
+        completeBtn.style.boxShadow = '0 0 20px rgba(0, 255, 136, 0.4)'
+      }
+    })
+  }
 }
 
 function renderTasks(moduleNumber: number, accentColor: string): string {
