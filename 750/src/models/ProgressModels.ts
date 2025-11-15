@@ -7,6 +7,7 @@ export interface ModuleProgress {
   quizPassed: boolean
   quizScore: number
   completedAt?: number  // Timestamp
+  completionAnimationShown?: boolean  // Track if completion animation was shown
 }
 
 export interface StudySession {

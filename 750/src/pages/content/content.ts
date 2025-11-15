@@ -402,11 +402,6 @@ function initializeContentPage(): void {
           
           // Complete the module in progress tracking
           progressService.completeModule(moduleNumber)
-          
-          // Reset completion tracking so animation shows immediately
-          if ((window as any).completionShownForModule) {
-            delete (window as any).completionShownForModule[moduleNumber]
-          }
         }, 500)
       }
       
@@ -528,15 +523,11 @@ function updateModuleProgress(): void {
   }
   
   // Show completion animation immediately when module reaches 100%
-  // But don't show it again if we're just re-entering a completed module
-  const hasShownCompletion = (window as any).completionShownForModule?.[moduleNumber]
-  if (percentage === 100 && !document.getElementById('completion-overlay') && !hasShownCompletion) {
+  // Check persistent storage to prevent showing again
+  if (percentage === 100 && !document.getElementById('completion-overlay') && !progressService.hasShownCompletionAnimation(moduleNumber)) {
     showModuleCompletionAnimation()
-    // Mark that we've shown the completion for this module in this session
-    if (!(window as any).completionShownForModule) {
-      (window as any).completionShownForModule = {}
-    }
-    (window as any).completionShownForModule[moduleNumber] = true
+    // Mark in persistent storage that animation was shown
+    progressService.markCompletionAnimationShown(moduleNumber)
   }
 }
 
@@ -911,18 +902,6 @@ function renderModuleView(moduleNumber: number): void {
   
   // Initialize functionality after rendering
   initializeContentPage()
-  
-  // Check if module was already completed BEFORE we load progress
-  // This prevents showing the completion animation when re-entering
-  const progress = progressService.getProgress()
-  const moduleProgress = progress.moduleProgress[moduleNumber]
-  if (moduleProgress?.completed) {
-    // Mark that we've already shown completion for this module
-    if (!(window as any).completionShownForModule) {
-      (window as any).completionShownForModule = {}
-    }
-    (window as any).completionShownForModule[moduleNumber] = true
-  }
   
   // Load persisted progress after DOM is fully ready
   setTimeout(() => {

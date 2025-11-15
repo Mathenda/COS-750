@@ -242,6 +242,23 @@ export class ProgressService {
   }
 
   /**
+   * Mark that completion animation has been shown for a module
+   */
+  markCompletionAnimationShown(moduleId: number): void {
+    const moduleProgress = this.getOrCreateModuleProgress(moduleId)
+    moduleProgress.completionAnimationShown = true
+    this.save()
+  }
+
+  /**
+   * Check if completion animation has been shown for a module
+   */
+  hasShownCompletionAnimation(moduleId: number): boolean {
+    const moduleProgress = this.progress.moduleProgress[moduleId]
+    return moduleProgress?.completionAnimationShown || false
+  }
+
+  /**
    * Get or create module progress
    */
   private getOrCreateModuleProgress(moduleId: number): ModuleProgress {
