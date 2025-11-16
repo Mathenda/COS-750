@@ -748,10 +748,192 @@ public:
   }
 }
 
+// Final Assessment Tasks (Module 4)
+export const FINAL_ASSESSMENT_TASKS: ModuleTasks = {
+  moduleId: 4,
+  tasks: [
+    {
+      id: 'task-4-1',
+      title: 'Assessment Overview',
+      description: 'Understand the final assessment challenge.',
+      content: `
+        <div class="p-6 rounded" style="background: rgba(255, 0, 110, 0.1); border: 2px solid #ff006e;">
+          <h3 class="text-xl font-bold cyber-font mb-4" style="color: #ff006e; letter-spacing: 2px;">
+            FINAL_CHALLENGE
+          </h3>
+          
+          <p class="text-sm mono-font mb-4" style="color: #cccccc; line-height: 1.8;">
+            Welcome to the final assessment! This is your opportunity to demonstrate complete mastery of the 
+            Memento pattern by constructing a working implementation from provided code lines.
+          </p>
+
+          <div class="space-y-4 mb-6">
+            <div class="p-4 rounded" style="background: rgba(0, 0, 0, 0.3); border-left: 4px solid #00f5ff;">
+              <h4 class="text-sm font-bold mb-2" style="color: #00f5ff;">📋 WHAT YOU'LL DO:</h4>
+              <ul class="text-xs mono-font space-y-2" style="color: #cccccc;">
+                <li>• Organize code lines within four pre-populated sections</li>
+                <li>• Section 1: Memento class (stores state)</li>
+                <li>• Section 2: Originator class (creates/restores state)</li>
+                <li>• Section 3: Caretaker class (manages history)</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded" style="background: rgba(0, 0, 0, 0.3); border-left: 4px solid #b300ff;">
+              <h4 class="text-sm font-bold mb-2" style="color: #b300ff;">🎮 HOW IT WORKS:</h4>
+              <ul class="text-xs mono-font space-y-2" style="color: #cccccc;">
+                <li>• Each section already contains all its code lines—they're just shuffled</li>
+                <li>• Drag lines within each section to arrange them in the correct order</li>
+                <li>• You can move lines between sections if needed</li>
+                <li>• Click "SIMULATE" to validate and run your implementation</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded" style="background: rgba(0, 0, 0, 0.3); border-left: 4px solid #00ff88;">
+              <h4 class="text-sm font-bold mb-2" style="color: #00ff88;">✅ SUCCESS CRITERIA:</h4>
+              <ul class="text-xs mono-font space-y-2" style="color: #cccccc;">
+                <li>• All three sections must be correctly arranged</li>
+                <li>• The simulation must run without errors</li>
+                <li>• The output must match the expected behavior</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded text-center" style="background: rgba(255, 0, 110, 0.2);">
+            <p class="text-sm font-bold mono-font" style="color: #ff006e;">
+              💡 TIP: Review the pattern structure before starting. Remember: Memento stores state, 
+              Originator creates/restores it, and Caretaker manages the history.
+            </p>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'task-4-2',
+      title: 'Pattern Review',
+      description: 'Quick refresher on the Memento pattern structure.',
+      content: `
+        <div class="space-y-4">
+          <p class="text-sm mono-font mb-4" style="color: #cccccc; line-height: 1.8;">
+            Before you begin, let's review the key components and their responsibilities:
+          </p>
+
+          <div class="p-4 rounded" style="background: rgba(255, 0, 110, 0.1); border: 2px solid #ff006e;">
+            <h4 class="font-bold text-sm mb-3" style="color: #ff006e;">
+              1. MEMENTO CLASS (TextMemento)
+            </h4>
+            <div class="text-xs mono-font space-y-1" style="color: #cccccc;">
+              <p>→ Stores the content and timestamp</p>
+              <p>→ Has a constructor that accepts content</p>
+              <p>→ Provides getContent() and getTimestamp() methods</p>
+              <p>→ Should NOT allow direct modification of stored data</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded" style="background: rgba(0, 245, 255, 0.1); border: 2px solid #00f5ff;">
+            <h4 class="font-bold text-sm mb-3" style="color: #00f5ff;">
+              2. ORIGINATOR CLASS (TextEditor)
+            </h4>
+            <div class="text-xs mono-font space-y-1" style="color: #cccccc;">
+              <p>→ Has internal state (content)</p>
+              <p>→ Has a write() method to modify content</p>
+              <p>→ Has a save() method that returns a new Memento</p>
+              <p>→ Has a restore() method that takes a Memento</p>
+              <p>→ Has a getContent() method to retrieve current content</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded" style="background: rgba(179, 0, 255, 0.1); border: 2px solid #b300ff;">
+            <h4 class="font-bold text-sm mb-3" style="color: #b300ff;">
+              3. CARETAKER CLASS (History)
+            </h4>
+            <div class="text-xs mono-font space-y-1" style="color: #cccccc;">
+              <p>→ Manages an array of Mementos</p>
+              <p>→ Has a backup() method to save a Memento</p>
+              <p>→ Has an undo() method that pops and returns a Memento</p>
+              <p>→ Has a getHistory() method for read-only access</p>
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      id: 'task-4-final',
+      title: 'Complete the Assessment',
+      description: 'Arrange all code lines and simulate your implementation.',
+      content: `
+        <div class="p-6 rounded text-center" style="background: rgba(255, 0, 110, 0.1); border: 2px solid #ff006e;">
+          <h3 class="text-2xl font-bold cyber-font mb-4" style="color: #ff006e; letter-spacing: 3px;">
+            🎯 BEGIN_ASSESSMENT
+          </h3>
+          
+          <p class="text-sm mono-font mb-6" style="color: #cccccc;">
+            Navigate to the assessment page to complete the drag-and-drop challenge.
+          </p>
+
+          <button 
+            onclick="window.app.router.navigate('/assessment')"
+            class="px-8 py-3 rounded cyber-font font-bold text-lg"
+            style="background: linear-gradient(135deg, #ff006e, #b300ff); color: #ffffff; box-shadow: 0 0 20px rgba(255, 0, 110, 0.5); border: 2px solid #ff006e;"
+          >
+            START_ASSESSMENT &gt;&gt;
+          </button>
+
+          <div class="mt-6 p-4 rounded" style="background: rgba(0, 0, 0, 0.3);">
+            <p class="text-xs mono-font" style="color: #999;">
+              <strong>Note:</strong> You can return to this module at any time to review the pattern structure 
+              before completing the assessment.
+            </p>
+          </div>
+        </div>
+      `
+    }
+  ],
+  quiz: {
+    taskId: 'task-4-quiz',
+    title: 'Post-Assessment Reflection',
+    description: 'Reflect on your learning experience.',
+    passMessage: 'Thank you for completing the course! You have demonstrated mastery of the Memento pattern.',
+    questions: [
+      {
+        id: 'q4-1',
+        type: 'mcq',
+        question: 'After completing the assessment, which component did you find most challenging to understand?',
+        options: [
+          'The Memento class (storing state)',
+          'The Originator class (creating/restoring state)',
+          'The Caretaker class (managing history)',
+          'The usage pattern (putting it all together)'
+        ],
+        correctAnswer: 'a'  // No wrong answer - this is a reflection
+      },
+      {
+        id: 'q4-2',
+        type: 'mcq',
+        question: 'In a real project, when would you most likely use the Memento pattern?',
+        options: [
+          'When implementing undo/redo functionality',
+          'When creating a singleton instance',
+          'When sorting a large dataset',
+          'When connecting to a database'
+        ],
+        correctAnswer: 'a'
+      },
+      {
+        id: 'fill4-1',
+        type: 'fill-blank',
+        question: 'The Memento pattern is a _____ pattern that preserves encapsulation.',
+        placeholder: 'behavioral / structural / creational',
+        correctAnswer: 'behavioral'
+      }
+    ]
+  }
+}
+
 // Export all task data
 export const ALL_MODULE_TASKS: ModuleTasks[] = [
   PREREQUISITES_TASKS,     // Module 1
-  MEMENTO_PATTERN_TASKS    // Module 2
+  MEMENTO_PATTERN_TASKS,   // Module 2
+  FINAL_ASSESSMENT_TASKS   // Module 4
 ]
 
 export function getModuleTasks(moduleId: number): ModuleTasks | undefined {
