@@ -590,10 +590,8 @@ function showCompletionModal(): void {
         <div class="flex gap-4 justify-center">
           <button 
             id="return-to-dashboard-btn"
-            class="px-8 py-4 rounded cyber-font font-bold text-lg"
+            class="assessment-return-btn px-8 py-4 rounded cyber-font font-bold text-lg"
             style="background: linear-gradient(135deg, #00f5ff, #b300ff); color: #ffffff; border: 2px solid #00f5ff; cursor: pointer; transition: all 0.3s ease;"
-            onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 30px rgba(0, 245, 255, 0.8)'"
-            onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'"
           >
             RETURN TO MODULE &gt;&gt;
           </button>

@@ -116,10 +116,10 @@ export function renderContentPage(): void {
                 <span class="text-xs sm:text-sm mono-font" style="color: ${module.color};">${module.duration}</span>
               </div>
               <button 
-                class="holo-button cyber-font w-full sm:w-auto"
-                style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.2')}, ${module.rgba.replace('0.3', '0.1')}); color: ${module.color}; border: 2px solid ${module.color}; padding: 10px 20px; font-size: 12px; letter-spacing: 2px; box-shadow: 0 0 20px ${module.rgba};" class="sm:px-28px sm:py-12px sm:text-14px"
-                onmouseover="this.style.boxShadow='0 0 40px ${module.rgba.replace('0.3', '0.7')}'; this.style.transform='translateY(-2px)'"
-                onmouseout="this.style.boxShadow='0 0 20px ${module.rgba}'; this.style.transform='translateY(0)'"
+                class="content-start-module-btn holo-button cyber-font w-full sm:w-auto"
+                style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.2')}, ${module.rgba.replace('0.3', '0.1')}); color: ${module.color}; border: 2px solid ${module.color}; padding: 10px 20px; font-size: 12px; letter-spacing: 2px; box-shadow: 0 0 20px ${module.rgba}; transition: all 0.2s ease;" class="sm:px-28px sm:py-12px sm:text-14px"
+                data-hover-shadow="0 0 40px ${module.rgba.replace('0.3', '0.7')}"
+                data-normal-shadow="0 0 20px ${module.rgba}"
                 onclick="startModule(${module.id})"
               >
                 START_MODULE &gt;
@@ -204,8 +204,35 @@ function initializeContentPage(): void {
   // Update progress bars on home page after DOM is ready
   setTimeout(() => updateHomePageProgress(), 0)
   
-  // Listen for progress updates to refresh UI immediately
-  window.addEventListener('progressUpdated', () => {
+  // Add hover effects for content start module buttons with data attributes
+  const addContentButtonHoverEffects = () => {
+    const startButtons = document.querySelectorAll('.content-start-module-btn')
+    startButtons.forEach(button => {
+      const hoverShadow = button.getAttribute('data-hover-shadow')
+      const normalShadow = button.getAttribute('data-normal-shadow')
+      
+      if (hoverShadow && normalShadow) {
+        button.addEventListener('mouseenter', () => {
+          ;(button as HTMLElement).style.boxShadow = hoverShadow
+        })
+        
+        button.addEventListener('mouseleave', () => {
+          ;(button as HTMLElement).style.boxShadow = normalShadow
+        })
+      }
+    })
+  }
+  
+  addContentButtonHoverEffects()
+  
+  // Clean up existing event listeners to prevent duplicates
+  const oldProgressHandler = (window as any)._progressUpdateHandler
+  if (oldProgressHandler) {
+    window.removeEventListener('progressUpdated', oldProgressHandler)
+  }
+  
+  // Store reference to handler for cleanup
+  const progressHandler = () => {
     const urlParams = new URLSearchParams(window.location.search)
     const moduleParam = urlParams.get('module')
     
@@ -216,7 +243,15 @@ function initializeContentPage(): void {
       // We're on the home page - update all module progress bars
       updateHomePageProgress()
     }
-  })
+  }
+  ;(window as any)._progressUpdateHandler = progressHandler
+  
+  // Listen for progress updates to refresh UI immediately
+  window.addEventListener('progressUpdated', progressHandler)
+  
+  // Clean up existing functions
+  delete (window as any).startModule
+  delete (window as any).toggleTask
   
   ;(window as any).startModule = (moduleNumber: number) => {
     renderModuleView(moduleNumber)
@@ -450,6 +485,16 @@ function initializeContentPage(): void {
 
   // Dynamically create quiz submission functions for all modules
   function setupQuizSubmitFunctions() {
+    // Clean up any existing functions to prevent duplicates
+    delete (window as any).submitQuiz
+    delete (window as any).submitQuizModule1
+    delete (window as any).submitQuizModule2
+    delete (window as any).submitQuizModule3
+    delete (window as any).submitQuizModule4
+    delete (window as any).completeTask
+    delete (window as any).checkFillBlank
+    delete (window as any).checkCode
+    
     const moduleTaskData1 = getModuleTasks(1)
     const moduleTaskData2 = getModuleTasks(2)
     const moduleTaskData3 = getModuleTasks(3)
@@ -504,7 +549,8 @@ function initializeContentPage(): void {
   
   // Call setup function
   setupQuizSubmitFunctions()
-
+  
+  // Define helper functions (will be cleaned up on next render)
   ;(window as any).checkFillBlank = (inputId: string) => {
     const input = document.getElementById(inputId) as HTMLInputElement
     if (input) {
@@ -675,8 +721,7 @@ function showModuleCompletionAnimation(): void {
           cursor: pointer;
           transition: all 0.3s;
         "
-        onmouseover="this.style.boxShadow='0 0 50px rgba(0, 245, 255, 0.8)'; this.style.transform='scale(1.05)'"
-        onmouseout="this.style.boxShadow='0 0 30px rgba(0, 245, 255, 0.5)'; this.style.transform='scale(1)'"
+        class="completion-continue-btn"
       >
         CONTINUE &gt;&gt;
       </button>

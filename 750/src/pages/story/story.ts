@@ -288,10 +288,6 @@ function initializeStory(): void {
       storyContent.classList.add('glitch-effect')
       setTimeout(() => storyContent.classList.remove('glitch-effect'), 300)
     }
-
-    // Create checkpoint before making choice
-    const checkpoint = storyEngine.createCheckpoint()
-    historyList.addCheckpoint(checkpoint)
     
     // Make the choice with delay for effect
     setTimeout(() => {
@@ -300,7 +296,7 @@ function initializeStory(): void {
   }
 
   ;(window as any).saveCheckpoint = () => {
-    const checkpoint = storyEngine.createCheckpoint('Manual Save')
+    const checkpoint = storyEngine.createCheckpoint()
     historyList.addCheckpoint(checkpoint)
     
     // Visual feedback

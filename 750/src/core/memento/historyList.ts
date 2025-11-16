@@ -3,7 +3,7 @@ import type { StoryCheckpoint } from './storyEngine'
 // Caretaker - manages mementos without knowing their internal structure
 export class HistoryList {
   private checkpoints: StoryCheckpoint[] = []
-  private maxCheckpoints: number = 10 // Limit to prevent memory issues
+  private maxCheckpoints: number = 3 // Limit to 3 latest snapshots
 
   constructor() {
     // Listen for story reset to clear all checkpoints
