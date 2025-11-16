@@ -5,6 +5,18 @@ export class HistoryList {
   private checkpoints: StoryCheckpoint[] = []
   private maxCheckpoints: number = 10 // Limit to prevent memory issues
 
+  constructor() {
+    // Listen for story reset to clear all checkpoints
+    window.addEventListener('storyReset', () => {
+      this.clearHistory()
+    })
+    
+    // Listen for checkpoint restoration to remove future checkpoints (stack behavior)
+    window.addEventListener('checkpointRestored', (event: any) => {
+      this.removeCheckpointsAfter(event.detail.timestamp)
+    })
+  }
+
   // Add a new checkpoint to the history
   public addCheckpoint(checkpoint: StoryCheckpoint): void {
     this.checkpoints.push(checkpoint)
@@ -44,6 +56,18 @@ export class HistoryList {
   public clearHistory(): void {
     this.checkpoints = []
     this.notifyHistoryChanged()
+  }
+
+  // Remove all checkpoints after a given timestamp (stack behavior when restoring)
+  public removeCheckpointsAfter(timestamp: number): void {
+    const initialCount = this.checkpoints.length
+    this.checkpoints = this.checkpoints.filter(cp => cp.timestamp <= timestamp)
+    
+    // Only notify if we actually removed checkpoints
+    if (this.checkpoints.length < initialCount) {
+      console.log(`[CARETAKER] Removed ${initialCount - this.checkpoints.length} future checkpoints`)
+      this.notifyHistoryChanged()
+    }
   }
 
   // Get the number of checkpoints
