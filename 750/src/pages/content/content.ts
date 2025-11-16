@@ -86,7 +86,10 @@ export function renderContentPage(): void {
 
             <div class="bg-gray-700/30 rounded-lg p-4 mb-6">
               <details>
-                <summary class="text-white font-semibold cursor-pointer hover:text-cyan-300 mb-3">📖 Content Preview</summary>
+                <summary class="text-white font-semibold cursor-pointer hover:text-cyan-300 mb-3 flex items-center gap-2">
+                  <span>▸</span>
+                  <span>📖 Content Preview</span>
+                </summary>
                 <div class="mt-3 space-y-4 text-sm" style="color: #99ccff;">
                   <p class="leading-relaxed">
                     ${module.contentPreview.intro}

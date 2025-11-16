@@ -932,6 +932,15 @@ code {
     padding-right: 1rem !important;
   }
 
+  /* Force hide desktop navigation on mobile */
+  nav .hidden.md\:flex {
+    display: none !important;
+  }
+
+  nav .md\:hidden {
+    display: flex !important;
+  }
+
   nav h1 {
     font-size: 1.1rem !important;
     letter-spacing: 2px !important;
@@ -947,15 +956,24 @@ code {
     letter-spacing: 1px !important;
   }
 
-  /* Hide button text on very small screens, keep icons */
+  /* Optimize button text on very small screens */
   @media (max-width: 480px) {
     nav button span {
-      display: none;
+      font-size: 10px !important;
+      letter-spacing: 0px !important;
     }
     
-    nav button::after {
+    nav button {
+      padding: 6px 8px !important;
+      font-size: 10px !important;
+    }
+
+    /* Show icons before text */
+    nav button::before {
       content: attr(data-icon);
-      font-size: 16px;
+      font-size: 14px;
+      margin-right: 2px;
+      display: inline-block;
     }
 
     nav h1 {
@@ -964,6 +982,17 @@ code {
 
     nav h1 span:first-child {
       font-size: 1.2rem !important;
+    }
+  }
+
+  /* Extra small screens - show only icons */
+  @media (max-width: 360px) {
+    nav button span {
+      display: none !important;
+    }
+    
+    nav button::before {
+      margin-right: 0 !important;
     }
   }
 
@@ -1221,6 +1250,134 @@ code {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+}
+
+/* Additional mobile-specific optimizations */
+@media (max-width: 768px) {
+  /* Prevent horizontal scroll */
+  body {
+    overflow-x: hidden !important;
+    width: 100vw !important;
+  }
+
+  #app {
+    overflow-x: hidden !important;
+    width: 100% !important;
+  }
+
+  /* Center all page content containers */
+  .max-w-7xl,
+  .max-w-6xl,
+  .max-w-5xl,
+  .max-w-4xl {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  /* Center grid containers */
+  .grid {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Center hero sections and main content */
+  .min-h-screen > div,
+  .min-h-\[calc\(100vh-5rem\)\] > div {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Center text content */
+  .text-center {
+    text-align: center !important;
+  }
+
+  /* Center flex containers */
+  .flex.justify-center {
+    justify-content: center !important;
+  }
+
+  /* Center buttons within their containers */
+  .space-x-6,
+  .space-y-6 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  /* Improve touch target sizes */
+  a, button, input, select, textarea {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+
+  /* Better text readability on mobile */
+  body {
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+  }
+
+  /* Prevent text overflow */
+  p, li, span, div {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Optimize images for mobile */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Reduce grid gaps on mobile */
+  .grid {
+    gap: 1rem !important;
+  }
+
+  /* Make tables responsive */
+  table {
+    display: block !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+  }
+
+  /* Center all rounded cards/panels */
+  .rounded-lg {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  /* Ensure story choices are centered */
+  .space-y-3 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* Center module cards */
+  .md\:grid-cols-3 > div,
+  .md\:grid-cols-2 > div {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+  }
+}
+
+/* Extra small devices optimization */
+@media (max-width: 375px) {
+  :root {
+    font-size: 13px !important;
+  }
+
+  .text-xs { font-size: 0.7rem !important; }
+  .text-sm { font-size: 0.8rem !important; }
+  .text-base { font-size: 0.9rem !important; }
+  .text-lg { font-size: 1rem !important; }
+  .text-xl { font-size: 1.1rem !important; }
+  .text-2xl { font-size: 1.3rem !important; }
+  .text-3xl { font-size: 1.5rem !important; }
 }
 
 /* Reduce motion for accessibility */
