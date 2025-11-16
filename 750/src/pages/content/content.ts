@@ -33,20 +33,20 @@ export function renderContentPage(): void {
       <!-- Navigation -->
       ${renderNavbar('content')}
 
-      <div class="max-w-6xl mx-auto px-4 py-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <!-- Header -->
-        <div class="text-center mb-12 relative">
-          <div class="inline-flex items-center gap-2 mb-6 px-6 py-3 rounded-full" style="background: rgba(255, 221, 0, 0.1); border: 1px solid #ffdd00; box-shadow: 0 0 20px rgba(255, 221, 0, 0.3);">
+        <div class="text-center mb-8 sm:mb-12 relative">
+          <div class="inline-flex items-center gap-2 mb-4 sm:mb-6 px-4 sm:px-6 py-2 sm:py-3 rounded-full" style="background: rgba(255, 221, 0, 0.1); border: 1px solid #ffdd00; box-shadow: 0 0 20px rgba(255, 221, 0, 0.3);">
             <div style="width: 10px; height: 10px; border-radius: 50%; background: #ffdd00; box-shadow: 0 0 10px #ffdd00; animation: pulse 2s infinite;"></div>
-            <span class="mono-font text-sm" style="color: #ffdd00; letter-spacing: 2px;">CONTENT_MODE: ACTIVE</span>
+            <span class="mono-font text-xs sm:text-sm" style="color: #ffdd00; letter-spacing: 1px; word-break: keep-all;">CONTENT_MODE: ACTIVE</span>
           </div>
           
-          <h1 class="text-4xl md:text-5xl font-bold mb-4 cyber-font" style="color: #00f5ff; text-shadow: 0 0 30px #00f5ff; letter-spacing: 4px; font-family: 'Orbitron', monospace;">
+          <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 cyber-font px-2" style="color: #00f5ff; text-shadow: 0 0 30px #00f5ff; letter-spacing: 2px; font-family: 'Orbitron', monospace; word-wrap: break-word;">
             MEMENTO PATTERN
-            <span style="display: block; margin-top: 10px; color: #ffdd00; text-shadow: 0 0 30px #ffdd00;">LEARNING MODULES</span>
+            <span style="display: block; margin-top: 8px; color: #ffdd00; text-shadow: 0 0 30px #ffdd00;">LEARNING MODULES</span>
           </h1>
           
-          <p class="text-lg mono-font mb-6" style="color: #cccccc; text-shadow: 0 0 5px rgba(0, 245, 255, 0.3);">
+          <p class="text-sm sm:text-lg mono-font mb-4 sm:mb-6 px-4" style="color: #cccccc; text-shadow: 0 0 5px rgba(0, 245, 255, 0.3);">
             Master the Memento pattern through structured modules, each ending with a quiz
           </p>
           
@@ -54,47 +54,47 @@ export function renderContentPage(): void {
         </div>
 
         <!-- Learning Modules -->
-        <div class="space-y-8">
+        <div class="space-y-6 sm:space-y-8">
           ${getModulesInOrder().map((module) => `
           <!-- Module ${module.id}: ${module.title} -->
-          <div class="rounded-lg p-8 cyber-corner relative data-stream" style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.1')}, rgba(10, 14, 39, 0.9)); border: 2px solid ${module.color}; border-left: 6px solid ${module.color}; box-shadow: 0 0 30px ${module.rgba}, inset 0 0 30px ${module.rgba.replace('0.3', '0.05')};">
-            <div style="position: absolute; top: -2px; right: -2px; width: 30px; height: 30px; border-top: 3px solid ${module.color}; border-right: 3px solid ${module.color};"></div>
-            <div style="position: absolute; bottom: -2px; left: -2px; width: 30px; height: 30px; border-bottom: 3px solid #ff006e; border-left: 3px solid #ff006e;"></div>
+          <div class="rounded-lg p-4 sm:p-8 cyber-corner relative data-stream" style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.1')}, rgba(10, 14, 39, 0.9)); border: 2px solid ${module.color}; border-left: 4px sm:border-left-6px solid ${module.color}; box-shadow: 0 0 30px ${module.rgba}, inset 0 0 30px ${module.rgba.replace('0.3', '0.05')}; overflow: hidden;">
+            <div style="position: absolute; top: -2px; right: -2px; width: 20px; height: 20px; border-top: 3px solid ${module.color}; border-right: 3px solid ${module.color};"></div>
+            <div style="position: absolute; bottom: -2px; left: -2px; width: 20px; height: 20px; border-bottom: 3px solid #ff006e; border-left: 3px solid #ff006e;"></div>
             
-            <div class="flex items-center gap-4 mb-6">
-              <div style="width: 60px; height: 60px; border-radius: 12px; background: ${module.rgba.replace('0.3', '0.2')}; border: 2px solid ${module.color}; display: flex; align-items: center; justify-content: center; font-size: 32px;">${module.icon}</div>
-              <div class="flex-1">
-                <div class="flex items-center gap-3 mb-1">
-                  <h2 class="text-3xl font-bold cyber-font" style="color: ${module.color}; text-shadow: 0 0 20px ${module.color}; letter-spacing: 2px;">MODULE ${module.id}</h2>
-                  <span class="text-sm mono-font px-3 py-1 rounded" style="background: ${module.rgba.replace('0.3', '0.2')}; color: ${module.color}; border: 1px solid ${module.color};">${module.difficulty.toUpperCase()}</span>
+            <div class="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+              <div style="width: 48px; height: 48px; min-width: 48px; border-radius: 12px; background: ${module.rgba.replace('0.3', '0.2')}; border: 2px solid ${module.color}; display: flex; align-items: center; justify-content: center; font-size: 24px;" class="sm:w-60px sm:h-60px sm:text-32px">${module.icon}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
+                  <h2 class="text-xl sm:text-3xl font-bold cyber-font" style="color: ${module.color}; text-shadow: 0 0 20px ${module.color}; letter-spacing: 1px; word-break: break-word;">MODULE ${module.id}</h2>
+                  <span class="text-xs sm:text-sm mono-font px-2 sm:px-3 py-1 rounded whitespace-nowrap" style="background: ${module.rgba.replace('0.3', '0.2')}; color: ${module.color}; border: 1px solid ${module.color};">${module.difficulty.toUpperCase()}</span>
                 </div>
-                <h3 class="text-xl font-semibold" style="color: #ffffff;">${module.title}</h3>
+                <h3 class="text-base sm:text-xl font-semibold" style="color: #ffffff; word-break: break-word;">${module.title}</h3>
               </div>
             </div>
             
-            <div class="mb-6">
-              <h4 class="text-lg font-semibold mb-3" style="color: ${module.color};">What You'll Learn</h4>
-              <ul class="space-y-2 mono-font" style="color: #cccccc;">
+            <div class="mb-4 sm:mb-6">
+              <h4 class="text-base sm:text-lg font-semibold mb-2 sm:mb-3" style="color: ${module.color};">What You'll Learn</h4>
+              <ul class="space-y-2 mono-font text-sm sm:text-base" style="color: #cccccc;">
                 ${module.learningObjectives.map(objective => `
-                <li class="flex items-start gap-3">
-                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 16px;">▸</span>
-                  <span>${objective}</span>
+                <li class="flex items-start gap-2 sm:gap-3">
+                  <span style="color: ${module.color}; text-shadow: 0 0 10px ${module.color}; font-size: 14px; min-width: 14px;">▸</span>
+                  <span style="word-break: break-word;">${objective}</span>
                 </li>
                 `).join('')}
               </ul>
             </div>
 
-            <div class="bg-gray-700/30 rounded-lg p-4 mb-6">
+            <div class="bg-gray-700/30 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6">
               <details>
-                <summary class="text-white font-semibold cursor-pointer hover:text-cyan-300 mb-3 flex items-center gap-2">
+                <summary class="text-white text-sm sm:text-base font-semibold cursor-pointer hover:text-cyan-300 mb-2 sm:mb-3 flex items-center gap-2">
                   <span>▸</span>
                   <span>📖 Content Preview</span>
                 </summary>
-                <div class="mt-3 space-y-4 text-sm" style="color: #99ccff;">
-                  <p class="leading-relaxed">
+                <div class="mt-2 sm:mt-3 space-y-3 sm:space-y-4 text-xs sm:text-sm" style="color: #99ccff;">
+                  <p class="leading-relaxed" style="word-break: break-word;">
                     ${module.contentPreview.intro}
                   </p>
-                  <p class="leading-relaxed">
+                  <p class="leading-relaxed" style="word-break: break-word;">
                     ${module.contentPreview.details}
                   </p>
                 </div>
@@ -111,14 +111,14 @@ export function renderContentPage(): void {
               </div>
             </div>
             
-            <div class="flex items-center justify-between">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0">
               <div class="flex items-center gap-2">
-                <span class="text-sm mono-font" style="color: #666;">DURATION:</span>
-                <span class="text-sm mono-font" style="color: ${module.color};">${module.duration}</span>
+                <span class="text-xs sm:text-sm mono-font" style="color: #666;">DURATION:</span>
+                <span class="text-xs sm:text-sm mono-font" style="color: ${module.color};">${module.duration}</span>
               </div>
               <button 
-                class="holo-button cyber-font"
-                style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.2')}, ${module.rgba.replace('0.3', '0.1')}); color: ${module.color}; border: 2px solid ${module.color}; padding: 12px 28px; font-size: 14px; letter-spacing: 2px; box-shadow: 0 0 20px ${module.rgba};"
+                class="holo-button cyber-font w-full sm:w-auto"
+                style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.2')}, ${module.rgba.replace('0.3', '0.1')}); color: ${module.color}; border: 2px solid ${module.color}; padding: 10px 20px; font-size: 12px; letter-spacing: 2px; box-shadow: 0 0 20px ${module.rgba};" class="sm:px-28px sm:py-12px sm:text-14px"
                 onmouseover="this.style.boxShadow='0 0 40px ${module.rgba.replace('0.3', '0.7')}'; this.style.transform='translateY(-2px)'"
                 onmouseout="this.style.boxShadow='0 0 20px ${module.rgba}'; this.style.transform='translateY(0)'"
                 onclick="startModule(${module.id})"
@@ -131,18 +131,18 @@ export function renderContentPage(): void {
         </div>
 
         <!-- Progress Indicator -->
-        <div class="mt-12 rounded-lg p-6 cyber-corner relative" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #00ff88; box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);">
+        <div class="mt-8 sm:mt-12 rounded-lg p-4 sm:p-6 cyber-corner relative" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #00ff88; box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);">
           <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #00ff88; border-left: 2px solid #00ff88;"></div>
           <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #00ff88; border-right: 2px solid #00ff88;"></div>
           
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-xl font-bold cyber-font" style="color: #00ff88; letter-spacing: 2px;">OVERALL_PROGRESS</h3>
-            <span class="text-2xl font-bold cyber-font" style="color: #00ff88; text-shadow: 0 0 15px #00ff88;">0%</span>
+          <div class="flex items-center justify-between mb-3 sm:mb-4">
+            <h3 class="text-base sm:text-xl font-bold cyber-font" style="color: #00ff88; letter-spacing: 1px; word-break: break-word;">OVERALL_PROGRESS</h3>
+            <span class="text-xl sm:text-2xl font-bold cyber-font" style="color: #00ff88; text-shadow: 0 0 15px #00ff88;">0%</span>
           </div>
-          <div style="height: 12px; background: rgba(0, 255, 136, 0.2); border-radius: 6px; overflow: hidden;">
+          <div style="height: 10px; background: rgba(0, 255, 136, 0.2); border-radius: 6px; overflow: hidden;" class="sm:h-12px">
             <div style="width: 0%; height: 100%; background: linear-gradient(90deg, #00ff88, #00f5ff); box-shadow: 0 0 15px #00ff88;"></div>
           </div>
-          <p class="text-sm mono-font mt-3" style="color: #99ccff;">Complete all modules and quizzes to master the Memento pattern</p>
+          <p class="text-xs sm:text-sm mono-font mt-2 sm:mt-3" style="color: #99ccff; word-break: break-word;">Complete all modules and quizzes to master the Memento pattern</p>
         </div>
       </div>
     </div>
@@ -154,6 +154,9 @@ export function renderContentPage(): void {
 
 function updateHomePageProgress(): void {
   const progress = progressService.getProgress()
+  
+  let totalModuleCompletion = 0
+  let moduleCount = 0
   
   // Update each module's progress bar
   getModulesInOrder().forEach(module => {
@@ -172,13 +175,30 @@ function updateHomePageProgress(): void {
           
           progressBar.style.width = `${percentage}%`
           progressText.textContent = `${percentage}%`
+          
+          totalModuleCompletion += percentage
+          moduleCount++
         }
       } else {
         progressBar.style.width = '0%'
         progressText.textContent = '0%'
+        moduleCount++
       }
     }
   })
+  
+  // Update overall progress bar
+  const overallPercentage = moduleCount > 0 ? Math.round(totalModuleCompletion / moduleCount) : 0
+  const overallProgressBar = document.querySelector('.mt-8.sm\\:mt-12 .h-10px div, .mt-8.sm\\:mt-12 [style*="height: 10px"] div')
+  const overallProgressText = document.querySelector('.mt-8.sm\\:mt-12 .text-xl.sm\\:text-2xl')
+  
+  if (overallProgressBar) {
+    (overallProgressBar as HTMLElement).style.width = `${overallPercentage}%`
+  }
+  
+  if (overallProgressText) {
+    overallProgressText.textContent = `${overallPercentage}%`
+  }
 }
 
 function initializeContentPage(): void {
@@ -792,27 +812,27 @@ function renderModuleView(moduleNumber: number): void {
       <!-- Navigation -->
       ${renderNavbar('content')}
 
-      <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8">
         <!-- Back Button -->
         <button 
           onclick="backToModules()"
-          class="mb-6 flex items-center gap-2 mono-font text-sm hover:translate-x-[-4px] transition-transform"
+          class="mb-4 sm:mb-6 flex items-center gap-2 mono-font text-xs sm:text-sm hover:translate-x-[-4px] transition-transform"
           style="color: ${module.color};"
         >
-          <span style="font-size: 18px;">←</span>
+          <span style="font-size: 16px;" class="sm:text-18px">←</span>
           <span>BACK_TO_MODULES</span>
         </button>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
           <!-- Main Content Area (Left 2/3) -->
-          <div class="lg:col-span-2 space-y-6">
+          <div class="lg:col-span-2 space-y-4 sm:space-y-6">
             <!-- Module Header -->
-            <div class="rounded-lg p-6 cyber-corner relative" style="background: linear-gradient(135deg, ${module.rgba}, rgba(10, 14, 39, 0.9)); border: 2px solid ${module.color}; box-shadow: 0 0 30px ${module.rgba};">
-              <div class="flex items-center gap-4">
-                <div style="width: 50px; height: 50px; border-radius: 10px; background: ${module.rgba}; border: 2px solid ${module.color}; display: flex; align-items: center; justify-content: center; font-size: 28px;">${module.icon}</div>
-                <div>
-                  <div class="text-sm mono-font mb-1" style="color: ${module.color};">MODULE ${moduleNumber}</div>
-                  <h1 class="text-2xl font-bold cyber-font" style="color: #ffffff; letter-spacing: 1px;">${module.title}</h1>
+            <div class="rounded-lg p-4 sm:p-6 cyber-corner relative" style="background: linear-gradient(135deg, ${module.rgba}, rgba(10, 14, 39, 0.9)); border: 2px solid ${module.color}; box-shadow: 0 0 30px ${module.rgba};">
+              <div class="flex items-center gap-3 sm:gap-4">
+                <div style="width: 40px; height: 40px; min-width: 40px; border-radius: 10px; background: ${module.rgba}; border: 2px solid ${module.color}; display: flex; align-items: center; justify-content: center; font-size: 22px;" class="sm:w-50px sm:h-50px sm:text-28px">${module.icon}</div>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm mono-font mb-1" style="color: ${module.color};">MODULE ${moduleNumber}</div>
+                  <h1 class="text-lg sm:text-2xl font-bold cyber-font" style="color: #ffffff; letter-spacing: 1px; word-break: break-word;">${module.title}</h1>
                 </div>
               </div>
             </div>
@@ -820,53 +840,53 @@ function renderModuleView(moduleNumber: number): void {
             <!-- Video Component -->
             <div class="rounded-lg overflow-hidden" style="background: rgba(10, 14, 39, 0.9); border: 2px solid ${module.color}; box-shadow: 0 0 20px ${module.rgba};">
               ${renderVideoComponent(module)}
-              <div class="p-4 border-t" style="border-color: ${module.color};">
-                <div class="flex items-center justify-between">
-                  <div class="text-sm mono-font" style="color: #cccccc;">Video Tutorial</div>
+              <div class="p-3 sm:p-4 border-t" style="border-color: ${module.color};">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-0">
+                  <div class="text-xs sm:text-sm mono-font" style="color: #cccccc;">Video Tutorial</div>
                   <div class="text-xs mono-font" style="color: #666;">Duration: ${module.videoDuration}</div>
                 </div>
               </div>
             </div>
 
             <!-- Tasks Section -->
-            <div class="space-y-4">
+            <div class="space-y-3 sm:space-y-4">
               ${renderTasks(moduleNumber, module.color)}
             </div>
           </div>
 
           <!-- Progress Sidebar (Right 1/3) -->
           <div class="lg:col-span-1">
-            <div class="sticky top-6 space-y-6">
+            <div class="lg:sticky lg:top-6 space-y-4 sm:space-y-6">
               <!-- Progress Card -->
-              <div class="rounded-lg p-6 cyber-corner relative" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #00ff88; box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);">
+              <div class="rounded-lg p-4 sm:p-6 cyber-corner relative" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(10, 14, 39, 0.9)); border: 2px solid #00ff88; box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);">
                 <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 2px solid #00ff88; border-left: 2px solid #00ff88;"></div>
                 <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 2px solid #00ff88; border-right: 2px solid #00ff88;"></div>
                 
-                <h3 class="text-lg font-bold cyber-font mb-4" style="color: #00ff88; letter-spacing: 2px;">PROGRESS</h3>
+                <h3 class="text-base sm:text-lg font-bold cyber-font mb-3 sm:mb-4" style="color: #00ff88; letter-spacing: 1px; word-break: break-word;">PROGRESS</h3>
                 
-                <div class="mb-4">
+                <div class="mb-3 sm:mb-4">
                   <div class="flex items-center justify-between mb-2">
-                    <span class="text-sm mono-font" style="color: #cccccc;">Tasks Completed</span>
-                    <span id="module-progress-text" class="text-xl font-bold cyber-font" style="color: #00ff88; text-shadow: 0 0 10px #00ff88;">0%</span>
+                    <span class="text-xs sm:text-sm mono-font" style="color: #cccccc;">Tasks Completed</span>
+                    <span id="module-progress-text" class="text-lg sm:text-xl font-bold cyber-font" style="color: #00ff88; text-shadow: 0 0 10px #00ff88;">0%</span>
                   </div>
-                  <div style="height: 10px; background: rgba(0, 255, 136, 0.2); border-radius: 5px; overflow: hidden;">
+                  <div style="height: 8px; background: rgba(0, 255, 136, 0.2); border-radius: 5px; overflow: hidden;" class="sm:h-10px">
                     <div id="module-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #00ff88, #00f5ff); box-shadow: 0 0 10px #00ff88; transition: width 0.3s;"></div>
                   </div>
                 </div>
 
-                <div class="space-y-2 text-sm mono-font" style="color: #99ccff;">
+                <div class="space-y-2 text-xs sm:text-sm mono-font" style="color: #99ccff;">
                   <div class="flex items-center justify-between">
                     <span>Quiz:</span>
                   </div>
-                  <p class="text-xs" style="color: #666;">Complete all tasks then take the quiz</p>
+                  <p class="text-xs" style="color: #666; word-break: break-word;">Complete all tasks then take the quiz</p>
                 </div>
               </div>
 
               <!-- Module Info -->
-              <div class="rounded-lg p-6" style="background: rgba(10, 14, 39, 0.9); border: 2px solid ${module.color}; box-shadow: 0 0 20px ${module.rgba};">
-                <h3 class="text-lg font-bold cyber-font mb-4" style="color: ${module.color}; letter-spacing: 2px;">INFO</h3>
+              <div class="rounded-lg p-4 sm:p-6" style="background: rgba(10, 14, 39, 0.9); border: 2px solid ${module.color}; box-shadow: 0 0 20px ${module.rgba};">
+                <h3 class="text-base sm:text-lg font-bold cyber-font mb-3 sm:mb-4" style="color: ${module.color}; letter-spacing: 1px; word-break: break-word;">INFO</h3>
                 
-                <div class="space-y-3 text-sm mono-font" style="color: #cccccc;">
+                <div class="space-y-3 text-xs sm:text-sm mono-font" style="color: #cccccc;">
                   <div class="flex items-start gap-3">
                     <span style="color: ${module.color};">⏱</span>
                     <div>

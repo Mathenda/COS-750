@@ -95,6 +95,31 @@ export const MODULES: ModuleInfo[] = [
       intro: 'Discover how the Memento pattern is used in production systems across different domains. This module features real-world case studies and practical implementation scenarios showing how the pattern solves complex state management challenges.',
       details: "Through hands-on examples, you'll see how companies use this pattern to provide reliable state management in their applications..."
     }
+  },
+  {
+    id: 4,
+    order: 4,  // Fourth module - Final Assessment
+    title: 'Final Assessment',
+    shortTitle: 'Assessment',
+    description: 'Demonstrate mastery by building the complete Memento pattern',
+    color: '#ff006e',
+    rgba: 'rgba(255, 0, 110, 0.3)',
+    icon: '🎓',
+    videoPlaceholder: 'https://drive.google.com/file/d/1oSFrXtxZ4p_PyBqrFdHLoSohN121_9nY/view?usp=drive_link',
+    videoDuration: '~6 min',
+    duration: '~1 hr 30 min',
+    difficulty: 'Expert',
+    objectives: 1,
+    learningObjectives: [
+      'Construct the complete Memento pattern from scratch',
+      'Arrange all three components: Memento, Originator, and Caretaker',
+      'Implement proper usage patterns and state management',
+      'Validate implementation through live simulation'
+    ],
+    contentPreview: {
+      intro: 'Put your knowledge to the ultimate test! In this final assessment, you\'ll use a drag-and-drop interface to arrange code lines and build a complete, working implementation of the Memento pattern.',
+      details: 'Each code line is provided—your task is to arrange them in the correct order across four sections: Memento class, Originator class, Caretaker class, and Usage example. Once arranged, use the simulation feature to validate your implementation and see it run in real-time. This hands-on assessment ensures you truly understand how all components work together.'
+    }
   }
 ]
 
