@@ -103,7 +103,7 @@ export function renderHomePage(): void {
             </div>
             <div style="width: 2px; background: linear-gradient(180deg, transparent, #00f5ff, transparent);"></div>
             <div class="text-center">
-              <div class="text-3xl font-bold cyber-font" style="color: #ff006e; text-shadow: 0 0 20px #ff006e;">12</div>
+              <div class="text-3xl font-bold cyber-font" style="color: #ff006e; text-shadow: 0 0 20px #ff006e;">5</div>
               <div class="text-sm mono-font" style="color: #666;">ENDINGS</div>
             </div>
             <div style="width: 2px; background: linear-gradient(180deg, transparent, #ff006e, transparent);"></div>
