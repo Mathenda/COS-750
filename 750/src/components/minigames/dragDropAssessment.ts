@@ -627,8 +627,4 @@ export class CodeSimulator {
       }
     ]
   }
-
-  private log(message: string): void {
-    this.simulationLog.push(message)
-  }
 }
