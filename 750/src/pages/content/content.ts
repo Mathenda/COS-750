@@ -87,7 +87,6 @@ export function renderContentPage(): void {
             <div class="bg-gray-700/30 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6">
               <details>
                 <summary class="text-white text-sm sm:text-base font-semibold cursor-pointer hover:text-cyan-300 mb-2 sm:mb-3 flex items-center gap-2">
-                  <span>▸</span>
                   <span>📖 Content Preview</span>
                 </summary>
                 <div class="mt-2 sm:mt-3 space-y-3 sm:space-y-4 text-xs sm:text-sm" style="color: #99ccff;">
