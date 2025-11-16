@@ -748,6 +748,351 @@ public:
   }
 }
 
+// Real-World Use Cases Tasks (Module 3)
+export const REAL_WORLD_TASKS: ModuleTasks = {
+  moduleId: 3,
+  tasks: [
+    {
+      id: 'task-3-1',
+      title: 'Text Editor Undo/Redo',
+      description: 'Explore how the Memento pattern powers text editor functionality.',
+      content: `
+        <p class="text-sm mono-font mb-4" style="color: #cccccc; line-height: 1.8;">
+          One of the most common applications of the Memento pattern is in text editors, where users 
+          expect robust undo/redo functionality. Every text editor you use—from VS Code to Google Docs—
+          relies on state management patterns similar to Memento.
+        </p>
+        
+        <div class="p-4 rounded mb-4" style="background: rgba(255, 221, 0, 0.1); border-left: 4px solid #ffdd00;">
+          <h4 class="text-sm font-bold mb-2" style="color: #ffdd00;">💡 KEY INSIGHT:</h4>
+          <p class="text-xs mono-font" style="color: #cccccc; line-height: 1.6;">
+            Text editors create snapshots of document state at each significant change. The Memento pattern 
+            ensures that the internal document structure remains encapsulated—the history manager doesn't 
+            need to know about formatting, styling, or complex data structures.
+          </p>
+        </div>
+
+        <div class="p-4 rounded mb-4" style="background: rgba(0, 0, 0, 0.3);">
+          <h4 class="text-sm font-bold mb-3" style="color: #ffdd00;">IMPLEMENTATION EXAMPLE:</h4>
+          <pre class="text-xs mono-font" style="color: #99ccff; line-height: 1.6;">
+class DocumentMemento {
+    private content: string
+    private cursorPosition: number
+    private timestamp: number
+
+    constructor(content: string, cursor: number) {
+        this.content = content
+        this.cursorPosition = cursor
+        this.timestamp = Date.now()
+    }
+}
+
+class TextEditor {
+    private content: string = ""
+    private cursor: number = 0
+
+    write(text: string): void {
+        this.content += text
+        this.cursor = this.content.length
+    }
+
+    save(): DocumentMemento {
+        return new DocumentMemento(this.content, this.cursor)
+    }
+
+    restore(memento: DocumentMemento): void {
+        this.content = memento.getContent()
+        this.cursor = memento.getCursor()
+    }
+}</pre>
+        </div>
+
+        <div class="p-4 rounded" style="background: rgba(0, 255, 136, 0.1); border-left: 4px solid #00ff88;">
+          <h4 class="text-sm font-bold mb-2" style="color: #00ff88;">✅ BENEFITS:</h4>
+          <ul class="text-xs mono-font space-y-1" style="color: #cccccc;">
+            <li>• Users can undo/redo unlimited operations</li>
+            <li>• Document state is preserved with complete fidelity</li>
+            <li>• No coupling between history manager and document structure</li>
+            <li>• Memory efficient when using incremental snapshots</li>
+          </ul>
+        </div>
+      `
+    },
+    {
+      id: 'task-3-2',
+      title: 'Game Save/Load Systems',
+      description: 'Learn how games implement save states using Memento.',
+      content: `
+        <p class="text-sm mono-font mb-4" style="color: #cccccc; line-height: 1.8;">
+          Modern games allow players to save their progress and return later. The Memento pattern is 
+          perfect for this because it captures the entire game state—player position, inventory, quest 
+          progress, etc.—without exposing internal implementation details.
+        </p>
+
+        <div class="p-4 rounded mb-4" style="background: rgba(255, 221, 0, 0.1); border-left: 4px solid #ffdd00;">
+          <h4 class="text-sm font-bold mb-2" style="color: #ffdd00;">🎮 GAME EXAMPLE:</h4>
+          <p class="text-xs mono-font mb-2" style="color: #cccccc;">
+            Consider an RPG where the player's state includes:
+          </p>
+          <ul class="text-xs mono-font space-y-1" style="color: #99ccff;">
+            <li>• Health, mana, and experience points</li>
+            <li>• Inventory items and equipment</li>
+            <li>• Quest completion status</li>
+            <li>• World state (doors opened, enemies defeated)</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded mb-4" style="background: rgba(0, 0, 0, 0.3);">
+          <h4 class="text-sm font-bold mb-3" style="color: #ffdd00;">SAVE SYSTEM CODE:</h4>
+          <pre class="text-xs mono-font" style="color: #99ccff; line-height: 1.6;">
+class GameMemento {
+    private playerState: PlayerData
+    private worldState: WorldData
+    private saveTime: number
+
+    constructor(player: PlayerData, world: WorldData) {
+        this.playerState = this.deepCopy(player)
+        this.worldState = this.deepCopy(world)
+        this.saveTime = Date.now()
+    }
+
+    getSaveName(): string {
+        return \`Save \${new Date(this.saveTime).toLocaleString()}\`
+    }
+}
+
+class GameEngine {
+    private player: PlayerData
+    private world: WorldData
+
+    createSave(): GameMemento {
+        return new GameMemento(this.player, this.world)
+    }
+
+    loadSave(save: GameMemento): void {
+        this.player = save.getPlayerData()
+        this.world = save.getWorldData()
+    }
+}</pre>
+        </div>
+
+        <div class="p-4 rounded" style="background: rgba(0, 245, 255, 0.1); border-left: 4px solid #00f5ff;">
+          <h4 class="text-sm font-bold mb-2" style="color: #00f5ff;">⚡ ADVANCED FEATURES:</h4>
+          <ul class="text-xs mono-font space-y-1" style="color: #cccccc;">
+            <li>• Autosave at checkpoints creates automatic mementos</li>
+            <li>• Multiple save slots = multiple caretakers</li>
+            <li>• Cloud saves serialize mementos to JSON</li>
+            <li>• Quicksave/quickload for rapid state swapping</li>
+          </ul>
+        </div>
+      `
+    },
+    {
+      id: 'task-3-3',
+      title: 'Database Transactions',
+      description: 'Discover how databases use Memento-like patterns for rollback.',
+      content: `
+        <p class="text-sm mono-font mb-4" style="color: #cccccc; line-height: 1.8;">
+          Database transaction systems use concepts similar to the Memento pattern to implement 
+          COMMIT and ROLLBACK operations. When a transaction starts, the database captures the 
+          current state, allowing it to restore if the transaction fails.
+        </p>
+
+        <div class="p-4 rounded mb-4" style="background: rgba(255, 221, 0, 0.1); border-left: 4px solid #ffdd00;">
+          <h4 class="text-sm font-bold mb-2" style="color: #ffdd00;">🔄 TRANSACTION FLOW:</h4>
+          <ol class="text-xs mono-font space-y-1" style="color: #cccccc;">
+            <li>1. BEGIN TRANSACTION → Create memento of current state</li>
+            <li>2. Execute operations → Modify state</li>
+            <li>3. COMMIT → Discard memento, changes permanent</li>
+            <li>4. ROLLBACK → Restore from memento, discard changes</li>
+          </ol>
+        </div>
+
+        <div class="p-4 rounded mb-4" style="background: rgba(0, 0, 0, 0.3);">
+          <h4 class="text-sm font-bold mb-3" style="color: #ffdd00;">SIMPLIFIED IMPLEMENTATION:</h4>
+          <pre class="text-xs mono-font" style="color: #99ccff; line-height: 1.6;">
+class TransactionMemento {
+    private snapshot: Map<string, any>
+
+    constructor(data: Map<string, any>) {
+        this.snapshot = new Map(data) // Deep copy
+    }
+
+    getSnapshot(): Map<string, any> {
+        return new Map(this.snapshot)
+    }
+}
+
+class Database {
+    private data: Map<string, any> = new Map()
+    private transaction?: TransactionMemento
+
+    beginTransaction(): void {
+        this.transaction = new TransactionMemento(this.data)
+    }
+
+    commit(): void {
+        this.transaction = undefined // Discard savepoint
+    }
+
+    rollback(): void {
+        if (this.transaction) {
+            this.data = this.transaction.getSnapshot()
+            this.transaction = undefined
+        }
+    }
+
+    write(key: string, value: any): void {
+        this.data.set(key, value)
+    }
+}</pre>
+        </div>
+
+        <div class="p-4 rounded" style="background: rgba(179, 0, 255, 0.1); border-left: 4px solid #b300ff;">
+          <h4 class="text-sm font-bold mb-2" style="color: #b300ff;">🎯 REAL-WORLD DATABASES:</h4>
+          <ul class="text-xs mono-font space-y-1" style="color: #cccccc;">
+            <li>• PostgreSQL: Uses Write-Ahead Logging (WAL) with snapshots</li>
+            <li>• MySQL: InnoDB storage engine maintains undo logs</li>
+            <li>• MongoDB: Multi-document transactions with abort capability</li>
+            <li>• Redis: MULTI/EXEC commands create atomic snapshots</li>
+          </ul>
+        </div>
+      `
+    },
+    {
+      id: 'task-3-4',
+      title: 'Configuration Management',
+      description: 'See how applications manage settings snapshots.',
+      content: `
+        <p class="text-sm mono-font mb-4" style="color: #cccccc; line-height: 1.8;">
+          Applications with complex configuration systems often use the Memento pattern to allow 
+          users to preview changes, revert to defaults, or save/load configuration profiles.
+        </p>
+
+        <div class="p-4 rounded mb-4" style="background: rgba(255, 221, 0, 0.1); border-left: 4px solid #ffdd00;">
+          <h4 class="text-sm font-bold mb-2" style="color: #ffdd00;">⚙️ USE CASES:</h4>
+          <ul class="text-xs mono-font space-y-1" style="color: #cccccc;">
+            <li>• IDE settings: Save/restore editor configurations</li>
+            <li>• Graphics software: Store presets for filters and effects</li>
+            <li>• System preferences: Import/export settings bundles</li>
+            <li>• Form builders: Save draft states before submission</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded mb-4" style="background: rgba(0, 0, 0, 0.3);">
+          <h4 class="text-sm font-bold mb-3" style="color: #ffdd00;">CONFIGURATION EXAMPLE:</h4>
+          <pre class="text-xs mono-font" style="color: #99ccff; line-height: 1.6;">
+class ConfigMemento {
+    private settings: Record<string, any>
+    private profileName: string
+
+    constructor(settings: Record<string, any>, name: string) {
+        this.settings = JSON.parse(JSON.stringify(settings))
+        this.profileName = name
+    }
+
+    getName(): string { return this.profileName }
+    getSettings(): Record<string, any> { 
+        return JSON.parse(JSON.stringify(this.settings)) 
+    }
+}
+
+class AppSettings {
+    private config: Record<string, any> = {}
+
+    updateSetting(key: string, value: any): void {
+        this.config[key] = value
+    }
+
+    saveProfile(name: string): ConfigMemento {
+        return new ConfigMemento(this.config, name)
+    }
+
+    loadProfile(memento: ConfigMemento): void {
+        this.config = memento.getSettings()
+    }
+
+    resetToDefaults(): void {
+        this.config = this.getDefaultConfig()
+    }
+}</pre>
+        </div>
+
+        <div class="p-4 rounded" style="background: rgba(0, 255, 136, 0.1); border-left: 4px solid #00ff88;">
+          <h4 class="text-sm font-bold mb-2" style="color: #00ff88;">💾 PERSISTENCE:</h4>
+          <p class="text-xs mono-font" style="color: #cccccc; line-height: 1.6;">
+            Mementos can be serialized to JSON and saved to files or cloud storage, enabling 
+            cross-device synchronization and backup/restore functionality.
+          </p>
+        </div>
+      `
+    }
+  ],
+  quiz: {
+    taskId: 'task-3-quiz',
+    title: 'Real-World Applications Quiz',
+    description: 'Test your understanding of how the Memento pattern is used in production systems.',
+    questions: [
+      {
+        id: 'q3-1',
+        type: 'mcq',
+        question: 'Why is the Memento pattern ideal for text editor undo/redo functionality?',
+        options: [
+          'It makes the editor run faster',
+          'It preserves encapsulation while capturing state',
+          'It reduces memory usage',
+          'It simplifies the user interface'
+        ],
+        correctAnswer: 'b'
+      },
+      {
+        id: 'q3-2',
+        type: 'mcq',
+        question: 'In a game save system, what does the Memento typically store?',
+        options: [
+          'Only the player\'s current position',
+          'Just the current level number',
+          'Complete game state including player and world data',
+          'Only the graphics settings'
+        ],
+        correctAnswer: 'c'
+      },
+      {
+        id: 'q3-3',
+        type: 'mcq',
+        question: 'How do database transactions use Memento-like patterns?',
+        options: [
+          'To speed up queries',
+          'To capture state for rollback on failure',
+          'To compress data',
+          'To encrypt sensitive information'
+        ],
+        correctAnswer: 'b'
+      },
+      {
+        id: 'q3-4',
+        type: 'fill-blank',
+        question: 'In configuration management, mementos can be __________ to JSON for persistence.',
+        placeholder: 'Type your answer...',
+        correctAnswer: 'serialized'
+      },
+      {
+        id: 'q3-5',
+        type: 'mcq',
+        question: 'What is a key advantage of using Memento for application settings?',
+        options: [
+          'Settings load faster',
+          'Users can save/restore configuration profiles',
+          'Less storage space required',
+          'Automatic bug fixes'
+        ],
+        correctAnswer: 'b'
+      }
+    ],
+    passMessage: 'Excellent! You understand how the Memento pattern is applied in real-world systems.'
+  }
+}
+
 // Final Assessment Tasks (Module 4)
 export const FINAL_ASSESSMENT_TASKS: ModuleTasks = {
   moduleId: 4,
@@ -897,14 +1242,14 @@ export const FINAL_ASSESSMENT_TASKS: ModuleTasks = {
       {
         id: 'q4-1',
         type: 'mcq',
-        question: 'After completing the assessment, which component did you find most challenging to understand?',
+        question: 'What is the primary benefit of using the Memento pattern?',
         options: [
-          'The Memento class (storing state)',
-          'The Originator class (creating/restoring state)',
-          'The Caretaker class (managing history)',
-          'The usage pattern (putting it all together)'
+          'It improves application performance',
+          'It preserves encapsulation while enabling state restoration',
+          'It reduces code complexity',
+          'It automatically fixes bugs'
         ],
-        correctAnswer: 'a'  // No wrong answer - this is a reflection
+        correctAnswer: 'b'
       },
       {
         id: 'q4-2',
@@ -922,7 +1267,7 @@ export const FINAL_ASSESSMENT_TASKS: ModuleTasks = {
         id: 'fill4-1',
         type: 'fill-blank',
         question: 'The Memento pattern is a _____ pattern that preserves encapsulation.',
-        placeholder: 'behavioral / structural / creational',
+        placeholder: 'Type your answer...',
         correctAnswer: 'behavioral'
       }
     ]
@@ -933,6 +1278,7 @@ export const FINAL_ASSESSMENT_TASKS: ModuleTasks = {
 export const ALL_MODULE_TASKS: ModuleTasks[] = [
   PREREQUISITES_TASKS,     // Module 1
   MEMENTO_PATTERN_TASKS,   // Module 2
+  REAL_WORLD_TASKS,        // Module 3
   FINAL_ASSESSMENT_TASKS   // Module 4
 ]
 

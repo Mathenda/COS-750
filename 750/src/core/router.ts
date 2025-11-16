@@ -64,6 +64,13 @@ export class Router {
         console.error('Error ending session:', error)
       }
     }
+    
+    // If navigating away from /story, stop any TTS that's playing
+    if (fromPath === '/story' && toPath !== '/story') {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel()
+      }
+    }
   }
 
   private async loadHomePage() {

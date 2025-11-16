@@ -22,7 +22,7 @@ export function renderContentPage(): void {
   
   if (moduleParam) {
     const moduleNumber = parseInt(moduleParam, 10)
-    if (moduleNumber >= 1 && moduleNumber <= 3) {
+    if (moduleNumber >= 1 && moduleNumber <= 4) {
       renderModuleView(moduleNumber)
       return
     }
@@ -87,8 +87,7 @@ export function renderContentPage(): void {
             <div class="bg-gray-700/30 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6">
               <details>
                 <summary class="text-white text-sm sm:text-base font-semibold cursor-pointer hover:text-cyan-300 mb-2 sm:mb-3 flex items-center gap-2">
-                  <span>▸</span>
-                  <span>📖 Content Preview</span>
+                  <span>Content Preview</span>
                 </summary>
                 <div class="mt-2 sm:mt-3 space-y-3 sm:space-y-4 text-xs sm:text-sm" style="color: #99ccff;">
                   <p class="leading-relaxed" style="word-break: break-word;">
@@ -205,8 +204,14 @@ function initializeContentPage(): void {
   // Update progress bars on home page after DOM is ready
   setTimeout(() => updateHomePageProgress(), 0)
   
-  // Listen for progress updates to refresh UI immediately
-  window.addEventListener('progressUpdated', () => {
+  // Clean up existing event listeners to prevent duplicates
+  const oldProgressHandler = (window as any)._progressUpdateHandler
+  if (oldProgressHandler) {
+    window.removeEventListener('progressUpdated', oldProgressHandler)
+  }
+  
+  // Store reference to handler for cleanup
+  const progressHandler = () => {
     const urlParams = new URLSearchParams(window.location.search)
     const moduleParam = urlParams.get('module')
     
@@ -217,7 +222,15 @@ function initializeContentPage(): void {
       // We're on the home page - update all module progress bars
       updateHomePageProgress()
     }
-  })
+  }
+  ;(window as any)._progressUpdateHandler = progressHandler
+  
+  // Listen for progress updates to refresh UI immediately
+  window.addEventListener('progressUpdated', progressHandler)
+  
+  // Clean up existing functions
+  delete (window as any).startModule
+  delete (window as any).toggleTask
   
   ;(window as any).startModule = (moduleNumber: number) => {
     renderModuleView(moduleNumber)
@@ -420,11 +433,24 @@ function initializeContentPage(): void {
       
       // Auto-complete the quiz task if passed
       if (passed) {
+        // Complete quiz task in progress tracking first
+        progressService.completeTask(moduleNumber, taskId)
+        
         setTimeout(() => {
+          // Update UI to show quiz task as complete
           ;(window as any).completeTask(taskId)
           
-          // Complete the module in progress tracking
-          progressService.completeModule(moduleNumber)
+          // Check if all tasks are complete before completing module
+          const moduleTaskData = getModuleTasks(moduleNumber)
+          if (moduleTaskData) {
+            const progress = progressService.getProgress()
+            const moduleProgress = progress.moduleProgress[moduleNumber]
+            const totalTasks = moduleTaskData.tasks.length + 1 // +1 for quiz
+            
+            if (moduleProgress && moduleProgress.completedTasks.length >= totalTasks) {
+              progressService.completeModule(moduleNumber)
+            }
+          }
         }, 500)
       }
       
@@ -438,8 +464,20 @@ function initializeContentPage(): void {
 
   // Dynamically create quiz submission functions for all modules
   function setupQuizSubmitFunctions() {
+    // Clean up any existing functions to prevent duplicates
+    delete (window as any).submitQuiz
+    delete (window as any).submitQuizModule1
+    delete (window as any).submitQuizModule2
+    delete (window as any).submitQuizModule3
+    delete (window as any).submitQuizModule4
+    delete (window as any).completeTask
+    delete (window as any).checkFillBlank
+    delete (window as any).checkCode
+    
     const moduleTaskData1 = getModuleTasks(1)
     const moduleTaskData2 = getModuleTasks(2)
+    const moduleTaskData3 = getModuleTasks(3)
+    const moduleTaskData4 = getModuleTasks(4)
     
     if (moduleTaskData1) {
       const correctAnswers1: Record<string, string> = {}
@@ -464,11 +502,34 @@ function initializeContentPage(): void {
         ;(window as any).submitQuizGeneric(2, correctAnswers2, moduleTaskData2.quiz.taskId, moduleTaskData2.quiz.passMessage)
       }
     }
+    
+    if (moduleTaskData3) {
+      const correctAnswers3: Record<string, string> = {}
+      moduleTaskData3.quiz.questions.forEach(q => {
+        correctAnswers3[q.id] = q.correctAnswer
+      })
+      
+      ;(window as any).submitQuizModule3 = () => {
+        ;(window as any).submitQuizGeneric(3, correctAnswers3, moduleTaskData3.quiz.taskId, moduleTaskData3.quiz.passMessage)
+      }
+    }
+    
+    if (moduleTaskData4) {
+      const correctAnswers4: Record<string, string> = {}
+      moduleTaskData4.quiz.questions.forEach(q => {
+        correctAnswers4[q.id] = q.correctAnswer
+      })
+      
+      ;(window as any).submitQuizModule4 = () => {
+        ;(window as any).submitQuizGeneric(4, correctAnswers4, moduleTaskData4.quiz.taskId, moduleTaskData4.quiz.passMessage)
+      }
+    }
   }
   
   // Call setup function
   setupQuizSubmitFunctions()
-
+  
+  // Define helper functions (will be cleaned up on next render)
   ;(window as any).checkFillBlank = (inputId: string) => {
     const input = document.getElementById(inputId) as HTMLInputElement
     if (input) {

@@ -103,7 +103,7 @@ export function renderHomePage(): void {
             </div>
             <div style="width: 2px; background: linear-gradient(180deg, transparent, #00f5ff, transparent);"></div>
             <div class="text-center">
-              <div class="text-3xl font-bold cyber-font" style="color: #ff006e; text-shadow: 0 0 20px #ff006e;">12</div>
+              <div class="text-3xl font-bold cyber-font" style="color: #ff006e; text-shadow: 0 0 20px #ff006e;">5</div>
               <div class="text-sm mono-font" style="color: #666;">ENDINGS</div>
             </div>
             <div style="width: 2px; background: linear-gradient(180deg, transparent, #ff006e, transparent);"></div>
@@ -216,7 +216,7 @@ export function renderHomePage(): void {
                 <!-- Diagram Container -->
                 <div class="flex items-start justify-center gap-3 md:gap-8 flex-wrap">
                   <!-- Originator Card -->
-                  <div class="diagram-card-container" style="perspective: 1000px; min-width: 160px; width: 100%; max-width: 220px;">
+                  <div class="diagram-card-container order-1" style="perspective: 1000px; min-width: 160px; width: 100%; max-width: 220px;">
                     <div class="diagram-card" id="originator-card" onclick="flipCard('originator')" 
                          style="position: relative; width: 100%; height: 240px; transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer;">
                       <!-- Front -->
@@ -249,7 +249,7 @@ export function renderHomePage(): void {
                   </div>
                   
                   <!-- Arrow 1 -->
-                  <div class="hidden md:flex flex-col items-center justify-center">
+                  <div class="hidden md:flex flex-col items-center justify-center order-2">
                     <div class="text-2xl" style="color: #ffdd00;">→</div>
                     <div class="text-xs mono-font mt-1" style="color: #666;">creates</div>
                   </div>
@@ -295,7 +295,7 @@ export function renderHomePage(): void {
                   </div>
                   
                   <!-- Arrow 2 -->
-                  <div class="hidden md:flex flex-col items-center justify-center">
+                  <div class="hidden md:flex flex-col items-center justify-center order-6">
                     <div class="text-2xl" style="color: #ffdd00;">→</div>
                     <div class="text-xs mono-font mt-1" style="color: #666;">stored by</div>
                   </div>
@@ -308,7 +308,7 @@ export function renderHomePage(): void {
                   </div>
                   
                   <!-- Caretaker Card -->
-                  <div class="diagram-card-container order-6" style="perspective: 1000px; min-width: 160px; width: 100%; max-width: 220px;">
+                  <div class="diagram-card-container order-8" style="perspective: 1000px; min-width: 160px; width: 100%; max-width: 220px;">
                     <div class="diagram-card" id="caretaker-card" onclick="flipCard('caretaker')"
                          style="position: relative; width: 100%; height: 240px; transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer;">
                       <!-- Front -->
