@@ -586,26 +586,6 @@ function showCompletionModal(): void {
             You have successfully completed the final assessment and demonstrated your understanding of the Memento design pattern.
           </p>
         </div>
-        
-        <div class="p-6 rounded mb-6" style="background: rgba(0, 0, 0, 0.4); border: 2px solid #b300ff;">
-          <h3 class="text-lg font-bold cyber-font mb-4" style="color: #b300ff;">
-            🏆 ACHIEVEMENT_UNLOCKED
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-            <div>
-              <div class="text-3xl mb-2">📦</div>
-              <p class="text-xs mono-font" style="color: #00f5ff;">Memento Class</p>
-            </div>
-            <div>
-              <div class="text-3xl mb-2">✍️</div>
-              <p class="text-xs mono-font" style="color: #00f5ff;">Originator Class</p>
-            </div>
-            <div>
-              <div class="text-3xl mb-2">📚</div>
-              <p class="text-xs mono-font" style="color: #00f5ff;">Caretaker Class</p>
-            </div>
-          </div>
-        </div>
 
         <div class="flex gap-4 justify-center">
           <button 
@@ -615,7 +595,7 @@ function showCompletionModal(): void {
             onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 30px rgba(0, 245, 255, 0.8)'"
             onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none'"
           >
-            RETURN TO DASHBOARD &gt;&gt;
+            RETURN TO MODULE &gt;&gt;
           </button>
         </div>
 
@@ -640,7 +620,7 @@ function showCompletionModal(): void {
   if (returnBtn) {
     returnBtn.addEventListener('click', () => {
       modalOverlay.remove()
-      window.app.router.navigate('/dashboard')
+      window.app.router.navigate('/content?module=4')
     })
   }
 }

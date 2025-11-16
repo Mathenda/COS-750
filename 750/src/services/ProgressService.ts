@@ -221,7 +221,7 @@ export class ProgressService {
     moduleProgress.quizPassed = passed
     moduleProgress.quizScore = score
 
-    if (passed && !moduleProgress.completed) {
+    if (passed) {
       this.progress.totalQuizzesPassed++
     }
 
@@ -320,26 +320,46 @@ export class ProgressService {
     }
 
     let currentStreak = 0
-    let longestStreak = 0
-    let tempStreak = 0
+    let tempStreak = 1
+    let longestStreak = 1
     let expectedDate = new Date()
+    let isCurrentStreakActive = true
 
-    // Calculate current streak
-    for (const activity of sorted) {
+    // Calculate current streak starting from today
+    for (let i = 0; i < sorted.length; i++) {
+      const activity = sorted[i]
       const activityDate = new Date(activity.date)
       const expectedDateStr = this.formatDate(expectedDate)
 
       if (activity.date === expectedDateStr) {
-        currentStreak++
+        if (isCurrentStreakActive) {
+          currentStreak++
+        }
         tempStreak++
         longestStreak = Math.max(longestStreak, tempStreak)
         
         // Move to previous day
         expectedDate.setDate(expectedDate.getDate() - 1)
       } else {
-        // Check if this is part of a different streak
-        tempStreak = 1
-        longestStreak = Math.max(longestStreak, tempStreak)
+        // Gap found - current streak ends
+        isCurrentStreakActive = false
+        
+        // Check if next activity continues a different streak
+        const prevActivity = sorted[i - 1]
+        if (prevActivity) {
+          const prevDate = new Date(prevActivity.date)
+          prevDate.setDate(prevDate.getDate() - 1)
+          
+          if (activity.date === this.formatDate(prevDate)) {
+            // Continuous streak continues
+            tempStreak++
+          } else {
+            // New streak starts
+            longestStreak = Math.max(longestStreak, tempStreak)
+            tempStreak = 1
+          }
+        }
+        
         expectedDate = new Date(activityDate)
         expectedDate.setDate(expectedDate.getDate() - 1)
       }
