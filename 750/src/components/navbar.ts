@@ -12,7 +12,7 @@ export function renderNavbar(currentPage: string = ''): string {
             <div style="position: relative;">
               <h1 class="text-2xl font-bold cyber-font neon-text-cyan" style="letter-spacing: 4px; font-family: 'Electrolize', sans-serif;">
                 <span style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff, 0 0 30px #00f5ff;">⬢</span> 
-                NEXTECH INFILTRATION 
+                GREYCORE INFILTRATION 
               </h1>
               <div style="position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, #00f5ff, #ff006e); opacity: 0.5;"></div>
             </div>

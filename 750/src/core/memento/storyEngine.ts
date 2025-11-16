@@ -155,7 +155,7 @@ export class StoryEngine {
         { text: "Talk it out", next: 10 }
       ],
       isCheckpoint: true,
-      timed: { seconds: 20, defaultNext: 10, message: "The guard is getting closer!" }
+      timed: { seconds: 10, defaultNext: 10, message: "The guard is getting closer!" }
     }],
 
     // 7. Hide
@@ -454,7 +454,7 @@ export class StoryEngine {
         { text: "Dodge and run past", next: 72 }
       ],
       isCheckpoint: true,
-      timed: { seconds: 15, defaultNext: 101 }
+      timed: { seconds: 7, defaultNext: 101 }
     }],
 
     [72, {
@@ -466,7 +466,7 @@ export class StoryEngine {
         { text: "Hide in a closet", next: 74 }
       ],
       isCheckpoint: true,
-      timed: { seconds: 15, defaultNext: 73 }
+      timed: { seconds: 7, defaultNext: 73 }
     }],
 
     [73, {
@@ -551,7 +551,7 @@ export class StoryEngine {
 
   public createCheckpoint(title?: string): StoryCheckpoint {
     const currentChapter = this.getCurrentChapter()
-    const checkpointTitle = title || `${currentChapter?.title || 'Unknown'}`
+    const checkpointTitle = title || `${this.chapter}: ${currentChapter?.title || 'Unknown'}`
     return new ConcreteStoryCheckpoint(this.chapter, this.inventory, this.choices, this.playerName, this.flags, checkpointTitle)
   }
 
