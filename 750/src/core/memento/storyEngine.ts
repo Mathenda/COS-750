@@ -551,7 +551,7 @@ export class StoryEngine {
 
   public createCheckpoint(title?: string): StoryCheckpoint {
     const currentChapter = this.getCurrentChapter()
-    const checkpointTitle = title || `${currentChapter?.title || 'Unknown'}`
+    const checkpointTitle = title || `${this.chapter}: ${currentChapter?.title || 'Unknown'}`
     return new ConcreteStoryCheckpoint(this.chapter, this.inventory, this.choices, this.playerName, this.flags, checkpointTitle)
   }
 

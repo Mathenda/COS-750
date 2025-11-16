@@ -116,10 +116,10 @@ export function renderContentPage(): void {
                 <span class="text-xs sm:text-sm mono-font" style="color: ${module.color};">${module.duration}</span>
               </div>
               <button 
-                class="content-start-module-btn holo-button cyber-font w-full sm:w-auto"
-                style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.2')}, ${module.rgba.replace('0.3', '0.1')}); color: ${module.color}; border: 2px solid ${module.color}; padding: 10px 20px; font-size: 12px; letter-spacing: 2px; box-shadow: 0 0 20px ${module.rgba}; transition: all 0.2s ease;" class="sm:px-28px sm:py-12px sm:text-14px"
-                data-hover-shadow="0 0 40px ${module.rgba.replace('0.3', '0.7')}"
-                data-normal-shadow="0 0 20px ${module.rgba}"
+                class="holo-button cyber-font w-full sm:w-auto"
+                style="background: linear-gradient(135deg, ${module.rgba.replace('0.3', '0.2')}, ${module.rgba.replace('0.3', '0.1')}); color: ${module.color}; border: 2px solid ${module.color}; padding: 10px 20px; font-size: 12px; letter-spacing: 2px; box-shadow: 0 0 20px ${module.rgba};" class="sm:px-28px sm:py-12px sm:text-14px"
+                onmouseover="this.style.boxShadow='0 0 40px ${module.rgba.replace('0.3', '0.7')}'; this.style.transform='translateY(-2px)'"
+                onmouseout="this.style.boxShadow='0 0 20px ${module.rgba}'; this.style.transform='translateY(0)'"
                 onclick="startModule(${module.id})"
               >
                 START_MODULE &gt;
@@ -203,27 +203,6 @@ function updateHomePageProgress(): void {
 function initializeContentPage(): void {
   // Update progress bars on home page after DOM is ready
   setTimeout(() => updateHomePageProgress(), 0)
-  
-  // Add hover effects for content start module buttons with data attributes
-  const addContentButtonHoverEffects = () => {
-    const startButtons = document.querySelectorAll('.content-start-module-btn')
-    startButtons.forEach(button => {
-      const hoverShadow = button.getAttribute('data-hover-shadow')
-      const normalShadow = button.getAttribute('data-normal-shadow')
-      
-      if (hoverShadow && normalShadow) {
-        button.addEventListener('mouseenter', () => {
-          ;(button as HTMLElement).style.boxShadow = hoverShadow
-        })
-        
-        button.addEventListener('mouseleave', () => {
-          ;(button as HTMLElement).style.boxShadow = normalShadow
-        })
-      }
-    })
-  }
-  
-  addContentButtonHoverEffects()
   
   // Clean up existing event listeners to prevent duplicates
   const oldProgressHandler = (window as any)._progressUpdateHandler
@@ -721,7 +700,8 @@ function showModuleCompletionAnimation(): void {
           cursor: pointer;
           transition: all 0.3s;
         "
-        class="completion-continue-btn"
+        onmouseover="this.style.boxShadow='0 0 50px rgba(0, 245, 255, 0.8)'; this.style.transform='scale(1.05)'"
+        onmouseout="this.style.boxShadow='0 0 30px rgba(0, 245, 255, 0.5)'; this.style.transform='scale(1)'"
       >
         CONTINUE &gt;&gt;
       </button>

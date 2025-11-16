@@ -19,6 +19,17 @@ export class HistoryList {
 
   // Add a new checkpoint to the history
   public addCheckpoint(checkpoint: StoryCheckpoint): void {
+    // Check if a checkpoint with the same title (chapter ID + title) already exists
+    const existingIndex = this.checkpoints.findIndex(cp => cp.title === checkpoint.title)
+    
+    if (existingIndex !== -1) {
+      // Replace the existing checkpoint with the new one (same chapter, updated state)
+      console.log(`[CARETAKER] Replacing existing checkpoint: ${checkpoint.title}`)
+      this.checkpoints[existingIndex] = checkpoint
+      this.notifyHistoryChanged()
+      return
+    }
+    
     this.checkpoints.push(checkpoint)
     
     // Remove oldest checkpoints if we exceed the limit
