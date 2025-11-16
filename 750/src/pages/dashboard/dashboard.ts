@@ -14,7 +14,7 @@ export function renderDashboardPage(): void {
     name: 'Agent',
     role: 'Infiltration Specialist',
     level: 'B1',
-    joinDate: 'Dec 2024',
+    joinDate: 'Nov 2025',
     totalModules: getTotalModules(),
     storyProgress: 0
   }

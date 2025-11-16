@@ -153,7 +153,7 @@ export function renderStoryPage(): void {
                     >
                   </div>
                   <button 
-                    class="cyber-font px-4 py-2 transition-all"
+                    class="cyber-font px-4 mt-6 py-0.5 transition-all"
                     style="background: linear-gradient(135deg, #ff006e, #b300ff); color: white; border: 1px solid #ff006e; box-shadow: 0 0 15px rgba(255, 0, 110, 0.5); letter-spacing: 1px;"
                     onmouseover="this.style.boxShadow='0 0 25px rgba(255, 0, 110, 0.8)'"
                     onmouseout="this.style.boxShadow='0 0 15px rgba(255, 0, 110, 0.5)'"
