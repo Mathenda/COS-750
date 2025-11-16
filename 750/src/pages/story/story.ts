@@ -585,7 +585,7 @@ function updateStoryDisplay(): void {
     if (currentChapter.isEnding) {
       choicesEl.innerHTML = `
         <div class="p-6 rounded-lg text-center" style="background: rgba(255, 0, 110, 0.1); border: 2px solid #ff006e; box-shadow: 0 0 30px rgba(255, 0, 110, 0.5);">
-          <h3 class="text-2xl font-bold cyber-font mb-4" style="color: #ff006e; text-shadow: 0 0 15px #ff006e;">
+          <h3 class="text-2xl font-bold cyber-font mb-4" style="color: #00ff88; text-shadow: 0 0 15px #00ff88;">
             MISSION COMPLETE
           </h3>
           <p class="mono-font mb-6" style="color: #00f5ff;">Use the Memento checkpoints to explore different paths...</p>
