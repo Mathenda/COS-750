@@ -12,7 +12,7 @@ export class Router {
     this.routes.set('/dashboard', () => this.loadDashboardPage())
     this.routes.set('/content', () => this.loadContentPage())
     this.routes.set('/story', () => this.loadStoryPage())
-    this.routes.set('/assessment', () => this.loadContentPage()) // Redirect old route to content
+    this.routes.set('/assessment', () => this.loadAssessmentPage())
   }
 
   private setupEventListeners() {
@@ -84,6 +84,11 @@ export class Router {
   private async loadStoryPage() {
     const { renderStoryPage } = await import('../pages/story/story')
     renderStoryPage()
+  }
+
+  private async loadAssessmentPage() {
+    const { renderAssessmentPage } = await import('../pages/assessment/assessment')
+    renderAssessmentPage()
   }
 
   private loadNotFoundPage() {

@@ -1,0 +1,104 @@
+/* Drag and Drop Assessment Styles */
+
+.code-line {
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.code-line:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 245, 255, 0.3);
+}
+
+.code-line.dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+.code-line.dragging {
+  opacity: 0.4;
+  background: #00f5ff !important;
+  color: #0a0e27 !important;
+}
+
+.placeholder {
+  height: 40px; /* Match code line height */
+  background: rgba(0, 245, 255, 0.15);
+  border: 2px dashed #00f5ff;
+  border-radius: 4px;
+  margin: 4px 0;
+  transition: all 0.2s ease;
+}
+
+/* Drop zone animations */
+[id$="-zone"]:empty::after {
+  content: "Drop code lines here";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  font-size: 0.75rem;
+  font-family: 'Courier New', monospace;
+  min-height: 150px;
+}
+
+[id$="-zone"].drag-over {
+  background-color: rgba(0, 245, 255, 0.1) !important;
+  border-color: #00f5ff !important;
+  border-style: solid !important;
+}
+
+/* Smooth transitions for code blocks */
+pre {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #00f5ff rgba(0, 0, 0, 0.3);
+}
+
+pre::-webkit-scrollbar {
+  height: 8px;
+}
+
+pre::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+pre::-webkit-scrollbar-thumb {
+  background-color: #00f5ff;
+  border-radius: 4px;
+}
+
+/* Cyber-style glowing effect for buttons */
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px currentColor;
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: translateY(0);
+  transition: all 0.1s ease;
+}
+
+/* Animation for simulation results */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#simulation-results {
+  animation: slideIn 0.4s ease;
+}
+
+/* Code line numbering effect */
+.code-line code::before {
+  counter-increment: line;
+  padding-right: 1em;
+  color: #666;
+}
