@@ -24,10 +24,11 @@
 
 * {
   box-sizing: border-box;
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+  cursor: default;
 }
 
-
+/* Custom cyberpunk cursor */
 body {
   margin: 0;
   min-height: 100vh;
@@ -36,6 +37,47 @@ body {
   position: relative;
   overflow-x: hidden;
   scroll-behavior: smooth;
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 3L10.5 20L12.5 13.5L19 11.5L3 3Z" fill="%2300f5ff" stroke="%230a0e27" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="%23ffffff"/></svg>') 4 4, auto;
+}
+
+/* Cursor for clickable elements */
+button,
+a,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+select,
+[role="button"],
+[onclick],
+label,
+details summary,
+.cursor-pointer,
+* {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 3L10.5 20L12.5 13.5L19 11.5L3 3Z" fill="%2300f5ff" stroke="%230a0e27" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="%23ffffff"/></svg>') 4 4, auto;
+}
+
+/* Hover state for clickable elements */
+button:hover,
+a:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+select:hover,
+[role="button"]:hover,
+[onclick]:hover,
+label:hover,
+details summary:hover,
+.cursor-pointer:hover {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 3L10.5 20L12.5 13.5L19 11.5L3 3Z" fill="%23ff006e" stroke="%230a0e27" stroke-width="1.5"/><circle cx="12" cy="12" r="1.5" fill="%23ffffff"/><circle cx="12" cy="12" r="3" fill="none" stroke="%23ff006e" stroke-width="0.5" opacity="0.5"/></svg>') 4 4, pointer !important;
+}
+
+/* Cursor for text input */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+textarea {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="11" y="4" width="2" height="16" fill="%2300f5ff"/><rect x="8" y="4" width="8" height="2" fill="%2300f5ff"/><rect x="8" y="18" width="8" height="2" fill="%2300f5ff"/></svg>') 12 12, text !important;
 }
 
 /* Animated grid background */

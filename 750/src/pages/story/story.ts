@@ -1,7 +1,13 @@
+import { renderNavbar } from '../../components/navbar'
+
 // Typing animation state
 let typingInterval: number | null = null
 let currentTypingText = ''
 let currentTypingIndex = 0
+
+// TTS state
+let ttsEnabled = false
+let currentUtterance: SpeechSynthesisUtterance | null = null
 
 export function renderStoryPage(): void {
   const app = document.querySelector<HTMLDivElement>('#app')!
@@ -64,49 +70,7 @@ export function renderStoryPage(): void {
     
     <div class="min-h-screen relative" style="position: relative; z-index: 2;">
       <!-- Navigation -->
-      <nav class="cyber-corner" style="background: rgba(10, 14, 39, 0.95); backdrop-filter: blur(20px); border-bottom: 2px solid #00f5ff; box-shadow: 0 0 30px rgba(0, 245, 255, 0.4), 0 5px 20px rgba(0, 0, 0, 0.5);">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex justify-between h-20">
-            <div class="flex items-center">
-              <div style="position: relative;">
-                <h1 class="text-2xl font-bold cyber-font neon-text-cyan" style="letter-spacing: 4px; font-family: 'Electrolize', sans-serif;">
-                  <span style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff, 0 0 30px #00f5ff;">⬢</span> 
-                  NEXTECH INFILTRATION 
-                </h1>
-                <div style="position: absolute; bottom: -5px; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, #00f5ff, #ff006e); opacity: 0.5;"></div>
-              </div>
-            </div>
-            <div class="flex items-center space-x-6">
-              <button 
-                class="mono-font transition-all"
-                style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff; font-size: 14px; letter-spacing: 2px; padding: 8px 16px;"
-                onmouseover="this.style.textShadow='0 0 20px #00f5ff'"
-                onmouseout="this.style.textShadow='0 0 10px #00f5ff'"
-                onclick="window.app.router.navigate('/')"
-              >
-                &gt; HOME_
-              </button>
-              <button 
-                class="mono-font transition-all relative"
-                style="color: #b300ff; text-shadow: 0 0 10px #b300ff; font-size: 14px; letter-spacing: 2px; padding: 8px 16px;"
-                onclick="window.app.router.navigate('/story')"
-              >
-                <span style="position: relative; z-index: 1;">&gt; INFILTRATE_</span>
-                <div style="position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: #b300ff; transform: scaleX(1); transition: transform 0.3s;"></div>
-              </button>
-              <button 
-                class="mono-font transition-all"
-                style="color: #ff006e; text-shadow: 0 0 10px #ff006e; font-size: 14px; letter-spacing: 2px; padding: 8px 16px;"
-                onmouseover="this.style.textShadow='0 0 20px #ff006e'"
-                onmouseout="this.style.textShadow='0 0 10px #ff006e'"
-                onclick="window.app.router.navigate('/assessment')"
-              >
-                &gt; ASSESSMENT_
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
+      ${renderNavbar('story')}
 
       <div class="max-w-7xl mx-auto px-4 py-8">
         <div class="grid lg:grid-cols-3 gap-8">
@@ -257,15 +221,28 @@ export function renderStoryPage(): void {
             <div class="rounded-lg p-6 sticky top-8 cyber-border" style="background: rgba(10, 14, 39, 0.8); border: 1px solid #b300ff; box-shadow: 0 0 20px rgba(179, 0, 255, 0.2);">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="text-xl font-bold cyber-font neon-text-pink" style="letter-spacing: 2px;">DATA ACCESS LOG</h3>
-                <button 
-                  class="cyber-font px-3 py-1 text-sm transition-all"
-                  style="background: rgba(179, 0, 255, 0.3); color: #b300ff; border: 1px solid #b300ff; box-shadow: 0 0 10px rgba(179, 0, 255, 0.5); letter-spacing: 1px;"
-                  onmouseover="this.style.boxShadow='0 0 20px rgba(179, 0, 255, 0.8)'"
-                  onmouseout="this.style.boxShadow='0 0 10px rgba(179, 0, 255, 0.5)'"
-                  onclick="saveCheckpoint()"
-                >
-                  SAVE_STATE
-                </button>
+                <div class="flex gap-2">
+                  <button 
+                    id="ttsToggle"
+                    class="cyber-font px-3 py-1 text-sm transition-all"
+                    style="background: rgba(0, 245, 255, 0.2); color: #00f5ff; border: 1px solid #00f5ff; box-shadow: 0 0 10px rgba(0, 245, 255, 0.5); letter-spacing: 1px;"
+                    onmouseover="this.style.boxShadow='0 0 20px rgba(0, 245, 255, 0.8)'"
+                    onmouseout="this.style.boxShadow='0 0 10px rgba(0, 245, 255, 0.5)'"
+                    onclick="toggleTTS()"
+                    title="Toggle Text-to-Speech"
+                  >
+                    🔇 TTS
+                  </button>
+                  <button 
+                    class="cyber-font px-3 py-1 text-sm transition-all"
+                    style="background: rgba(179, 0, 255, 0.3); color: #b300ff; border: 1px solid #b300ff; box-shadow: 0 0 10px rgba(179, 0, 255, 0.5); letter-spacing: 1px;"
+                    onmouseover="this.style.boxShadow='0 0 20px rgba(179, 0, 255, 0.8)'"
+                    onmouseout="this.style.boxShadow='0 0 10px rgba(179, 0, 255, 0.5)'"
+                    onclick="saveCheckpoint()"
+                  >
+                    SAVE_STATE
+                  </button>
+                </div>
               </div>
               
               <div class="mb-4 p-3 rounded-lg mono-font" style="background: rgba(26, 31, 58, 0.6); border-left: 3px solid #00f5ff;">
@@ -318,12 +295,39 @@ function initializeStory(): void {
 
   ;(window as any).resetStory = () => {
     if (confirm('Are you sure you want to reset the story? This will clear all progress.')) {
+      stopTTS()
       storyEngine.reset()
       historyList.clearHistory()
     }
   }
 
+  ;(window as any).toggleTTS = () => {
+    ttsEnabled = !ttsEnabled
+    const btn = document.getElementById('ttsToggle')
+    if (btn) {
+      if (ttsEnabled) {
+        btn.innerHTML = '🔊 TTS'
+        btn.style.background = 'rgba(0, 245, 255, 0.4)'
+        btn.style.boxShadow = '0 0 15px rgba(0, 245, 255, 0.8)'
+        // Speak current chapter if available
+        const { storyEngine } = window.app
+        const currentChapter = storyEngine.getCurrentChapter()
+        if (currentChapter) {
+          speakText(currentChapter.text)
+        }
+      } else {
+        btn.innerHTML = '🔇 TTS'
+        btn.style.background = 'rgba(0, 245, 255, 0.2)'
+        btn.style.boxShadow = '0 0 10px rgba(0, 245, 255, 0.5)'
+        stopTTS()
+      }
+    }
+  }
+
   ;(window as any).makeChoice = (choiceIndex: number) => {
+    // Stop any ongoing speech
+    stopTTS()
+    
     // If this is a timed decision, handle it specially
     if (storyEngine.isTimedDecisionActive()) {
       storyEngine.makeTimedChoice(choiceIndex)
@@ -395,10 +399,42 @@ function initializeStory(): void {
 let timedDecisionInterval: number | null = null
 let timedDecisionStartTime: number = 0
 let timedDecisionDuration: number = 0
+let currentTimedChapter: number | null = null
+
+// TTS Helper Functions
+function speakText(text: string): void {
+  if (!ttsEnabled || !('speechSynthesis' in window)) return
+  
+  // Stop any ongoing speech
+  stopTTS()
+  
+  // Create new utterance
+  currentUtterance = new SpeechSynthesisUtterance(text)
+  currentUtterance.rate = 1.1 // Slightly faster
+  currentUtterance.pitch = 1.0
+  currentUtterance.volume = 0.9
+  
+  // Try to use a suitable voice
+  const voices = speechSynthesis.getVoices()
+  const preferredVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Microsoft')))
+  if (preferredVoice) {
+    currentUtterance.voice = preferredVoice
+  }
+  
+  speechSynthesis.speak(currentUtterance)
+}
+
+function stopTTS(): void {
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel()
+  }
+  currentUtterance = null
+}
 
 // Timed decision handlers
 function handleTimedDecisionStart(event: any): void {
-  const { timeLimit, defaultOutcome } = event.detail
+  const { timeLimit } = event.detail
+  console.log(`[UI] Timed decision started: ${timeLimit}s`)
   const container = document.getElementById('timedDecisionContainer')
   const progressBar = document.getElementById('timedDecisionProgressBar')
   const timeLeftEl = document.getElementById('timedDecisionTimeLeft')
@@ -417,14 +453,14 @@ function handleTimedDecisionStart(event: any): void {
   // Get the current chapter to show urgency message
   const { storyEngine } = window.app
   const currentChapter = storyEngine.getCurrentChapter()
-  if (currentChapter?.timedDecision?.urgencyMessage) {
-    messageEl.textContent = currentChapter.timedDecision.urgencyMessage
+  if (currentChapter?.timed?.message) {
+    messageEl.textContent = currentChapter.timed.message
   }
 
   // Update the warning message to reflect timeout consequence
   const warningEl = container.querySelector('.text-xs.mono-font') as HTMLElement
   if (warningEl) {
-    warningEl.textContent = `Timeout will result in: ${defaultOutcome.text.substring(0, 50)}...`
+    warningEl.textContent = `Timeout will automatically advance the story...`
   }
 
   // Start the countdown animation
@@ -467,6 +503,9 @@ function handleTimedDecisionEnd(): void {
     clearInterval(timedDecisionInterval)
     timedDecisionInterval = null
   }
+  
+  // Clear the chapter tracker
+  currentTimedChapter = null
 }
 
 // Typing animation function
@@ -519,6 +558,10 @@ function updateStoryDisplay(): void {
   // Use typing animation for story text
   if (textEl) {
     typewriterEffect(textEl, currentChapter.text, 20)
+    // Speak the text if TTS is enabled
+    if (ttsEnabled) {
+      speakText(currentChapter.text)
+    }
   }
   
   if (currentChapterEl) currentChapterEl.textContent = storyEngine.getCurrentChapterNumber().toString()
@@ -561,9 +604,9 @@ function updateStoryDisplay(): void {
     }
 
     choicesEl.innerHTML = currentChapter.choices.map((choice: any, index: any) => {
-      const isDisabled = choice.requiredItem && !storyEngine.hasItem(choice.requiredItem)
-      const disabledClass = isDisabled ? 'opacity-50 cursor-not-allowed' : ''
-      const disabledText = choice.requiredItem ? ` <span style="color: #ffdd00; text-shadow: 0 0 5px #ffdd00;">[REQUIRES: ${choice.requiredItem}]</span>` : ''
+      // Note: requirement checking is already handled by getCurrentChapter
+      const disabledClass = ''
+      const disabledText = choice.requires ? ` <span style="color: #ffdd00; text-shadow: 0 0 5px #ffdd00;">[${choice.requires}]</span>` : ''
       
       return `
         <button 
@@ -572,7 +615,6 @@ function updateStoryDisplay(): void {
           onmouseover="if(!this.disabled) { this.style.background='linear-gradient(135deg, rgba(0, 245, 255, 0.2), rgba(179, 0, 255, 0.2))'; this.style.boxShadow='0 0 20px rgba(0, 245, 255, 0.5)'; this.style.transform='translateX(5px)'; }"
           onmouseout="if(!this.disabled) { this.style.background='linear-gradient(135deg, rgba(0, 245, 255, 0.1), rgba(179, 0, 255, 0.1))'; this.style.boxShadow='0 0 10px rgba(0, 245, 255, 0.3)'; this.style.transform='translateX(0)'; }"
           onclick="makeChoice(${index})"
-          ${isDisabled ? 'disabled' : ''}
         >
           <span style="color: #ff006e; text-shadow: 0 0 5px #ff006e;">&gt;</span> ${choice.text}${disabledText}
         </button>
@@ -580,69 +622,25 @@ function updateStoryDisplay(): void {
     }).join('')
   }
 
-  // Check for timed decisions
-  if (currentChapter.timedDecision) {
+  // Check for timed decisions - only start if this is a new chapter
+  if (currentChapter.timed && currentTimedChapter !== storyEngine.getCurrentChapterNumber()) {
+    currentTimedChapter = storyEngine.getCurrentChapterNumber()
     // Start timed decision after typing animation completes
     setTimeout(() => {
       storyEngine.startTimedDecision(
-        currentChapter.timedDecision!.timeLimit,
-        currentChapter.timedDecision!.defaultOutcome
+        currentChapter.timed!.seconds,
+        currentChapter.timed!.defaultNext
       )
     }, 1000) // Give typing animation time to complete
+  } else if (!currentChapter.timed) {
+    // Clear the tracked chapter when we leave a timed chapter
+    currentTimedChapter = null
   }
 }
 
 function updateStatsDisplay(): void {
-  const { storyEngine } = window.app
-  const stats = storyEngine.getPlayerStats()
-  
-  // Update stealth
-  const stealthBar = document.getElementById('stealthBar')
-  const stealthValue = document.getElementById('stealthValue')
-  if (stealthBar && stealthValue) {
-    stealthBar.style.width = `${stats.stealth}%`
-    stealthValue.textContent = `${stats.stealth}%`
-    
-    // Change color based on stealth level
-    if (stats.stealth < 30) {
-      stealthBar.style.background = 'linear-gradient(90deg, #ff006e, #cc0058)'
-      stealthBar.style.boxShadow = '0 0 10px #ff006e'
-    } else if (stats.stealth < 60) {
-      stealthBar.style.background = 'linear-gradient(90deg, #ffdd00, #cc9900)'
-      stealthBar.style.boxShadow = '0 0 10px #ffdd00'
-    }
-  }
-  
-  // Update trust
-  const trustBar = document.getElementById('trustBar')
-  const trustValue = document.getElementById('trustValue')
-  if (trustBar && trustValue) {
-    trustBar.style.width = `${stats.trust}%`
-    trustValue.textContent = `${stats.trust}%`
-  }
-  
-  // Update time
-  const timeBar = document.getElementById('timeBar')
-  const timeValue = document.getElementById('timeValue')
-  if (timeBar && timeValue) {
-    const hours = Math.floor(stats.timeRemaining / 60)
-    const minutes = stats.timeRemaining % 60
-    const percentage = (stats.timeRemaining / 480) * 100
-    
-    timeBar.style.width = `${percentage}%`
-    timeValue.textContent = `${hours}:${minutes.toString().padStart(2, '0')} hrs`
-    
-    // Change color based on time remaining
-    if (percentage < 25) {
-      timeBar.style.background = 'linear-gradient(90deg, #ff006e, #cc0058)'
-      timeBar.style.boxShadow = '0 0 10px #ff006e'
-      timeValue.style.color = '#ff006e'
-      timeValue.classList.add('pulse-effect')
-    } else if (percentage < 50) {
-      timeBar.style.background = 'linear-gradient(90deg, #ffdd00, #cc9900)'
-      timeBar.style.boxShadow = '0 0 10px #ffdd00'
-    }
-  }
+  // Simplified: No numeric stats to display
+  // The story now uses boolean flags for items/skills
 }
 
 function updateHistoryDisplay(): void {
