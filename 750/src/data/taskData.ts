@@ -1073,7 +1073,7 @@ class AppSettings {
         id: 'q3-4',
         type: 'fill-blank',
         question: 'In configuration management, mementos can be __________ to JSON for persistence.',
-        placeholder: 'serialized',
+        placeholder: 'Type your answer...',
         correctAnswer: 'serialized'
       },
       {
@@ -1267,7 +1267,7 @@ export const FINAL_ASSESSMENT_TASKS: ModuleTasks = {
         id: 'fill4-1',
         type: 'fill-blank',
         question: 'The Memento pattern is a _____ pattern that preserves encapsulation.',
-        placeholder: 'behavioral / structural / creational',
+        placeholder: 'Type your answer...',
         correctAnswer: 'behavioral'
       }
     ]

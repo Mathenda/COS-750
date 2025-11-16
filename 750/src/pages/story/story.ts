@@ -76,65 +76,6 @@ export function renderStoryPage(): void {
         <div class="grid lg:grid-cols-3 gap-8">
           <!-- Main Story Panel -->
           <div class="lg:col-span-2">
-            <!-- Player Stats Panel -->
-            <div class="rounded-lg p-6 mb-6 cyber-corner relative" style="background: linear-gradient(135deg, rgba(10, 14, 39, 0.9), rgba(26, 31, 58, 0.9)); border: 2px solid #ffdd00; box-shadow: 0 0 30px rgba(255, 221, 0, 0.3), inset 0 0 30px rgba(255, 221, 0, 0.05);">
-              <!-- Decorative corner elements -->
-              <div style="position: absolute; top: -2px; left: -2px; width: 20px; height: 20px; border-top: 3px solid #00f5ff; border-left: 3px solid #00f5ff;"></div>
-              <div style="position: absolute; bottom: -2px; right: -2px; width: 20px; height: 20px; border-bottom: 3px solid #ff006e; border-right: 3px solid #ff006e;"></div>
-              
-
-              
-              <div class="grid grid-cols-3 gap-6">
-                <!-- Stealth Meter -->
-                <div class="relative">
-                  <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center gap-2">
-                      <span style="color: #00f5ff; font-size: 18px; text-shadow: 0 0 10px #00f5ff;">◆</span>
-                      <span class="text-xs mono-font font-bold" style="color: #00f5ff; letter-spacing: 1px;">STEALTH</span>
-                    </div>
-                    <span id="stealthValue" class="text-sm mono-font font-bold" style="color: #00f5ff; text-shadow: 0 0 10px #00f5ff;">100%</span>
-                  </div>
-                  <div class="h-3 rounded-sm relative overflow-hidden" style="background: rgba(0, 245, 255, 0.1); border: 1px solid rgba(0, 245, 255, 0.3);">
-                    <div id="stealthBar" class="h-full transition-all duration-500 relative" style="width: 100%; background: linear-gradient(90deg, #00f5ff, #00ccdd, #0099cc); box-shadow: 0 0 15px #00f5ff;">
-                      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); animation: shimmer 2s infinite;"></div>
-                    </div>
-                  </div>
-                </div>
-                
-                <!-- Trust Meter -->
-                <div class="relative">
-                  <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center gap-2">
-                      <span style="color: #ff006e; font-size: 18px; text-shadow: 0 0 10px #ff006e;">◆</span>
-                      <span class="text-xs mono-font font-bold" style="color: #ff006e; letter-spacing: 1px;">TRUST</span>
-                    </div>
-                    <span id="trustValue" class="text-sm mono-font font-bold" style="color: #ff006e; text-shadow: 0 0 10px #ff006e;">50%</span>
-                  </div>
-                  <div class="h-3 rounded-sm relative overflow-hidden" style="background: rgba(255, 0, 110, 0.1); border: 1px solid rgba(255, 0, 110, 0.3);">
-                    <div id="trustBar" class="h-full transition-all duration-500 relative" style="width: 50%; background: linear-gradient(90deg, #ff006e, #dd0060, #cc0058); box-shadow: 0 0 15px #ff006e;">
-                      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);"></div>
-                    </div>
-                  </div>
-                </div>
-                
-                <!-- Time Remaining -->
-                <div class="relative">
-                  <div class="flex items-center justify-between mb-2">
-                    <div class="flex items-center gap-2">
-                      <span style="color: #ffdd00; font-size: 18px; text-shadow: 0 0 10px #ffdd00;">◆</span>
-                      <span class="text-xs mono-font font-bold" style="color: #ffdd00; letter-spacing: 1px;">TIME</span>
-                    </div>
-                    <span id="timeValue" class="text-sm mono-font font-bold" style="color: #ffdd00; text-shadow: 0 0 10px #ffdd00;">8:00 hrs</span>
-                  </div>
-                  <div class="h-3 rounded-sm relative overflow-hidden" style="background: rgba(255, 221, 0, 0.1); border: 1px solid rgba(255, 221, 0, 0.3);">
-                    <div id="timeBar" class="h-full transition-all duration-500 relative" style="width: 100%; background: linear-gradient(90deg, #ffdd00, #ddbb00, #cc9900); box-shadow: 0 0 15px #ffdd00;">
-                      <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); animation: shimmer 2s infinite;"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
             <div class="rounded-lg p-6 mb-6 cyber-border" style="background: rgba(10, 14, 39, 0.8); border: 1px solid #00f5ff; box-shadow: 0 0 20px rgba(0, 245, 255, 0.2);">
               <!-- Player Info -->
               <div class="mb-6 p-4 rounded-lg" style="background: rgba(26, 31, 58, 0.6); border-left: 3px solid #ff006e; box-shadow: inset 0 0 20px rgba(255, 0, 110, 0.1);">
