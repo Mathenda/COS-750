@@ -54,3 +54,61 @@ export function createErrorMessage(message: string): string {
     </div>
   `
 }
+
+// Mobile menu toggle function
+export function initMobileMenu(): void {
+  // Define the toggle function globally
+  ;(window as any).toggleMobileMenu = function() {
+    const menu = document.getElementById('mobile-menu')
+    const iconOpen = document.getElementById('menu-icon-open')
+    const iconClose = document.getElementById('menu-icon-close')
+    const button = document.getElementById('mobile-menu-button')
+    
+    if (!menu || !iconOpen || !iconClose) return
+    
+    const isOpen = menu.style.maxHeight !== '0px' && menu.style.maxHeight !== ''
+    
+    if (isOpen) {
+      // Close menu
+      menu.style.maxHeight = '0'
+      menu.style.opacity = '0'
+      menu.style.marginTop = '0'
+      iconOpen.style.display = 'block'
+      iconClose.style.display = 'none'
+      if (button) button.style.background = 'rgba(0, 245, 255, 0.1)'
+    } else {
+      // Open menu
+      menu.style.maxHeight = '400px'
+      menu.style.opacity = '1'
+      menu.style.marginTop = '0.5rem'
+      iconOpen.style.display = 'none'
+      iconClose.style.display = 'block'
+      if (button) button.style.background = 'rgba(0, 245, 255, 0.2)'
+    }
+  }
+  
+  // Close mobile menu when clicking outside (remove old listener first)
+  const existingListener = (window as any)._mobileMenuClickListener
+  if (existingListener) {
+    document.removeEventListener('click', existingListener)
+  }
+  
+  const clickListener = function(event: MouseEvent) {
+    const menu = document.getElementById('mobile-menu')
+    const button = document.getElementById('mobile-menu-button')
+    const nav = document.querySelector('nav')
+    
+    if (!menu || !button || !nav) return
+    
+    const isOpen = menu.style.maxHeight !== '0px' && menu.style.maxHeight !== ''
+    
+    // If menu is open and click is outside nav
+    if (isOpen && !nav.contains(event.target as Node)) {
+      ;(window as any).toggleMobileMenu()
+    }
+  }
+  
+  // Store listener reference for cleanup
+  ;(window as any)._mobileMenuClickListener = clickListener
+  document.addEventListener('click', clickListener)
+}
