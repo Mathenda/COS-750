@@ -470,7 +470,7 @@ function initializeContentPage(): void {
     delete (window as any).submitQuizModule2
     delete (window as any).submitQuizModule3
     delete (window as any).submitQuizModule4
-    delete (window as any).completeTask
+    // Note: Don't delete completeTask as it's a generic function used by all modules
     delete (window as any).checkFillBlank
     delete (window as any).checkCode
     
