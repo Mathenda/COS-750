@@ -1,4 +1,4 @@
-# 🎮 Memento Pattern Adventure
+#  Memento Pattern Adventure
 
 An interactive educational web application that teaches the **Memento Design Pattern** through an engaging Choose Your Own Adventure story. Built with TypeScript, Vite, and Tailwind CSS.
 
